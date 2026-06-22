@@ -1,0 +1,212 @@
+{
+  "user_prompt": "",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "",
+    "confidence": {
+      "lifestyle": 0.0,
+      "emotion": 0.0,
+      "materials": 0.0,
+      "hospitality": 0.0
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [],
+    "geographic_inspiration": []
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "",
+    "confidence": {
+      "lifestyle": 0.0,
+      "emotion": 0.0,
+      "materials": 0.0,
+      "hospitality": 0.0
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [],
+    "secondary_identity": [],
+    "materials_primary": [],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [],
+    "architectural_elements": [],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {},
+    "dominant_material": null,
+    "dominant_lighting": null,
+    "conflicts_resolved": [],
+    "lighting_weights": {}
+  },
+  "design_brief": {
+    "normalized_intent": "full_redesign",
+    "inferred_style": "warm_modern",
+    "room_type": "living_room",
+    "materials_primary": [
+      "warm wood",
+      "textured fabrics",
+      "natural stone"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm ambient lighting",
+      "soft shadows",
+      "natural daylight",
+      "ambient",
+      "task",
+      "accent",
+      "ambient",
+      "task",
+      "accent"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [
+      "inviting",
+      "warm",
+      "relaxed",
+      "cohesive",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient"
+    ],
+    "core_identity": [],
+    "secondary_identity": [],
+    "architectural_elements": [
+      "soft lines",
+      "layered spaces",
+      "harmonic proportions",
+      "open plan",
+      "feature wall"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": [],
+      "lighting_weights": {}
+    },
+    "missing_information_filled": true,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 0.4
+    }
+  },
+  "final_prompt": "complete living room redesign, Warm Modern interior style, finishes with teak wood, travertine stone, bouclé fabrics, matte brass, leather, warm golden hour sun, cozy low-level lamps, inviting cozy layout, clean modern lines, balanced organic shapes, maintain clean lines of the living room, preserve room layout, maintain door and window positions, architectural structure, architectural digest photography, high-end apartment design, ultra-realistic textures, 8k resolution"
+}

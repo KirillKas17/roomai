@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "roomai.fullname" . }}-api
+  labels:
+    {{- include "roomai.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  {{- if not .Values.api.autoscaling.enabled }}
+  replicas: {{ .Values.api.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "roomai.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        {{- include "roomai.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}-api
+          image: "{{ .Values.api.image.repository }}:{{ .Values.api.image.tag }}"
+          imagePullPolicy: {{ .Values.api.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: APP_ENV
+              value: {{ .Values.config.appEnv | quote }}
+            - name: DEBUG
+              value: {{ .Values.config.debug | quote }}
+            - name: LOGGING_LEVEL
+              value: {{ .Values.config.loggingLevel | quote }}
+            - name: APP_MOCK_MODE
+              value: {{ .Values.config.mockMode | quote }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: DATABASE_URL
+            - name: REDIS_ENABLED
+              value: {{ .Values.redis.enabled | quote }}
+            - name: REDIS_HOST
+              value: {{ .Values.redis.useExternal | ternary .Values.redis.host (printf "%s-redis" (include "roomai.fullname" .)) | quote }}
+            - name: REDIS_PORT
+              value: {{ .Values.redis.port | quote }}
+            - name: QUEUE_PROVIDER
+              value: "celery"
+            - name: STORAGE_PROVIDER
+              value: {{ .Values.storage.provider | quote }}
+
+            # Third-party keys
+            - name: FAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: FAL_API_KEY
+            - name: OPENROUTER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: OPENROUTER_API_KEY
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: HF_TOKEN
+
+            # Storage specific envs
+            {{- if eq .Values.storage.provider "s3" }}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: S3_BUCKET_NAME
+              value: {{ .Values.storage.s3.bucketName | quote }}
+            - name: S3_REGION_NAME
+              value: {{ .Values.storage.s3.regionName | quote }}
+            {{- if .Values.storage.s3.endpointUrl }}
+            - name: S3_ENDPOINT_URL
+              value: {{ .Values.storage.s3.endpointUrl | quote }}
+            {{- end }}
+            {{- end }}
+
+            {{- if eq .Values.storage.provider "r2" }}
+            - name: R2_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: R2_ACCESS_KEY_ID
+            - name: R2_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: R2_SECRET_ACCESS_KEY
+            - name: R2_BUCKET_NAME
+              value: {{ .Values.storage.r2.bucketName | quote }}
+            - name: R2_ACCOUNT_ID
+              value: {{ .Values.storage.r2.accountId | quote }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.api.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          volumeMounts:
+            {{- if and .Values.persistence.sharedData.enabled (eq .Values.storage.provider "local") }}
+            - name: shared-data
+              mountPath: /app/data
+            {{- end }}
+      volumes:
+        {{- if and .Values.persistence.sharedData.enabled (eq .Values.storage.provider "local") }}
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: {{ include "roomai.fullname" . }}-shared-data
+        {{- end }}

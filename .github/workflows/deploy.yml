@@ -1,0 +1,102 @@
+name: RoomAI CI/CD Production Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: roomai-api
+  EKS_CLUSTER_NAME: roomai-production-eks
+  HELM_RELEASE_NAME: roomai-prod
+
+jobs:
+  test:
+    name: Code Quality & Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-level: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Lint with Ruff
+        run: ruff check .
+
+      - name: Run Tests (Mock Mode)
+        env:
+          APP_MOCK_MODE: "true"
+          APP_ENV: "test"
+        run: pytest
+
+  build-and-deploy:
+    name: Build Docker Image & Deploy to EKS
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build, Tag, and Push Image to ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -t $ECR_REGISTRY/$ECR_REPOSITORY:latest .
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+
+      - name: Install Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: 'v3.12.0'
+
+      - name: Update Kubeconfig
+        run: |
+          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name ${{ env.EKS_CLUSTER_NAME }}
+
+      - name: Deploy to EKS using Helm
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          helm upgrade --install ${{ env.HELM_RELEASE_NAME }} ./deploy/helm/roomai \
+            --namespace roomai --create-namespace \
+            --set api.image.repository=$ECR_REGISTRY/$ECR_REPOSITORY \
+            --set api.image.tag=$IMAGE_TAG \
+            --set worker.image.repository=$ECR_REGISTRY/$ECR_REPOSITORY \
+            --set worker.image.tag=$IMAGE_TAG \
+            --set database.url="${{ secrets.PROD_DATABASE_URL }}" \
+            --set storage.s3.accessKeyId="${{ secrets.AWS_ACCESS_KEY_ID }}" \
+            --set storage.s3.secretAccessKey="${{ secrets.AWS_SECRET_ACCESS_KEY }}" \
+            --set apiKeys.falAi="${{ secrets.FAL_API_KEY }}" \
+            --set apiKeys.openRouter="${{ secrets.OPENROUTER_API_KEY }}" \
+            --set apiKeys.huggingFaceToken="${{ secrets.HF_TOKEN }}"

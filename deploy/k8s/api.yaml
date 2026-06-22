@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: roomai-api
+  namespace: roomai
+spec:
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: roomai-api
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: roomai-api
+  namespace: roomai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: roomai-api
+  template:
+    metadata:
+      labels:
+        app: roomai-api
+    spec:
+      containers:
+        - name: roomai-api
+          image: roomai-api:latest # Заменить на реальный Docker Registry путь
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://roomai:roomai_secure_password@postgres:5432/roomai_db"
+            - name: REDIS_ENABLED
+              value: "true"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: QUEUE_PROVIDER
+              value: "celery"
+            - name: APP_MOCK_MODE
+              value: "false"
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: roomai-api-hpa
+  namespace: roomai
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: roomai-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

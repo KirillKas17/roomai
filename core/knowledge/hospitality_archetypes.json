@@ -1,0 +1,51 @@
+{
+  "hotel": {
+    "materials": ["marble", "carpet", "brass", "steel", "glass", "velvet"],
+    "atmosphere": ["professional", "welcoming", "efficient"],
+    "lighting": ["ambient", "task", "accent"],
+    "architectural_language": ["clean_lines", "functional_zones", "storage_solutions"],
+    "furniture_tendencies": ["ergonomic", "multi_functional", "built_in_storage"]
+  },
+  "boutique_hotel": {
+    "materials": ["marble", "velvet", "brass", "wood", "glass"],
+    "atmosphere": ["curated", "intimate", "design_forward"],
+    "lighting": ["statement", "dimmable", "warm"],
+    "architectural_language": ["bold_forms", "accent_features", "open_plans"],
+    "furniture_tendencies": ["designer_pieces", "unique_seating", "artistic_elements"]
+  },
+  "resort": {
+    "materials": ["teak", "linen", "natural_stone", "bamboo", "rattan"],
+    "atmosphere": ["relaxed", "vacation_mode", "open_air"],
+    "lighting": ["natural_daylight", "soft_glow", "outdoor"],
+    "architectural_language": ["indoor_outdoor_flow", "open_plans", "natural_materials"],
+    "furniture_tendencies": ["low_profile", "outdoor_capable", "lightweight"]
+  },
+  "villa": {
+    "materials": ["marble", "stone", "wood", "plaster", "ironwork"],
+    "atmosphere": ["spacious", "luxurious", "private"],
+    "lighting": ["grand", "layered", "architectural"],
+    "architectural_language": ["high_ceilings", "grand_scales", "formal_proportions"],
+    "furniture_tendencies": ["proportional", "quality_basics", "formal_arrangements"]
+  },
+  "chalet": {
+    "materials": ["wood", "stone", "leather", "furs", "iron"],
+    "atmosphere": ["rustic", "cozy", "mountain"],
+    "lighting": ["firelight", "warm", "candle_like"],
+    "architectural_language": ["exposed_beams", "stone_walls", "sloped_ceilings"],
+    "furniture_tendencies": ["chunky_woods", "deep_seating", "textured_fabrics"]
+  },
+  "spa": {
+    "materials": ["stone", "wood", "linen", "glass", "bamboo"],
+    "atmosphere": ["serene", "minimal", "therapeutic"],
+    "lighting": ["soft", "dimmed", "candle"],
+    "architectural_language": ["clean_lines", "natural_light", "minimal_decoration"],
+    "furniture_tendencies": ["low_profile", "natural_textures", "built_in_storage"]
+  },
+  "penthouse": {
+    "materials": ["marble", "steel", "glass", "leather", "wood"],
+    "atmosphere": ["sophisticated", "urban", "exclusive"],
+    "lighting": ["city_views", "dramatic", "contemporary"],
+    "architectural_language": ["floor_to_ceiling", "open_plans", "urban_vistas"],
+    "furniture_tendencies": ["modern", "quality_pieces", "city_oriented"]
+  }
+}

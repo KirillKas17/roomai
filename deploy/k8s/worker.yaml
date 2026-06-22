@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: roomai-worker
+  namespace: roomai
+spec:
+  replicas: 1 # Масштабируется в зависимости от количества доступных GPU карт
+  selector:
+    matchLabels:
+      app: roomai-worker
+  template:
+    metadata:
+      labels:
+        app: roomai-worker
+    spec:
+      # Запуск воркера только на нодах с GPU
+      nodeSelector:
+        accelerator: nvidia-gpu
+      tolerations:
+        - key: "sku"
+          operator: "Equal"
+          value: "gpu"
+          effect: "NoSchedule"
+      containers:
+        - name: roomai-worker
+          image: roomai-api:latest # Тот же образ, что и для API
+          imagePullPolicy: IfNotPresent
+          command: ["celery", "-A", "core.queue.celery_app", "worker", "--loglevel=info"]
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://roomai:roomai_secure_password@postgres:5432/roomai_db"
+            - name: REDIS_ENABLED
+              value: "true"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: QUEUE_PROVIDER
+              value: "celery"
+            - name: APP_MOCK_MODE
+              value: "false"
+          resources:
+            limits:
+              cpu: "4"
+              memory: "16Gi"
+              nvidia.com/gpu: 1 # Запрос 1 физической GPU
+            requests:
+              cpu: "2"
+              memory: "8Gi"
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: shared-data
+              mountPath: /app/data
+            - name: models-cache
+              mountPath: /app/models
+      volumes:
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: roomai-shared-data-pvc
+        - name: models-cache
+          persistentVolumeClaim:
+            claimName: roomai-models-cache-pvc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: roomai-shared-data-pvc
+  namespace: roomai
+spec:
+  accessModes:
+    - ReadWriteMany # RWX требуется для совместного доступа API и воркеров к изображениям
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: roomai-models-cache-pvc
+  namespace: roomai
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi

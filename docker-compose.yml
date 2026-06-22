@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: roomai-postgres
+    environment:
+      POSTGRES_USER: roomai
+      POSTGRES_PASSWORD: roomai_password
+      POSTGRES_DB: roomai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roomai -d roomai_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: roomai-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: roomai-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://roomai:roomai_password@postgres:5432/roomai_db
+      - REDIS_ENABLED=true
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QUEUE_PROVIDER=celery
+      - APP_MOCK_MODE=true # Для быстрого тестирования в контейнере без GPU
+      - HF_HOME=/app/models/huggingface
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - model_cache:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: always
+
+  celery_worker:
+    build: .
+    container_name: roomai-worker
+    command: celery -A core.queue.celery_app worker --loglevel=info
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://roomai:roomai_password@postgres:5432/roomai_db
+      - REDIS_ENABLED=true
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QUEUE_PROVIDER=celery
+      - APP_MOCK_MODE=true
+      - HF_HOME=/app/models/huggingface
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - model_cache:/app/models
+    restart: always
+
+volumes:
+  pgdata:
+  redisdata:
+  model_cache:

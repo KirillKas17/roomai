@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RoomAI Affiliate Production Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-grid { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 20px; }
+        .sidebar { background: #121214; padding: 20px; border-radius: 12px; height: 90vh; }
+        .sidebar-item { padding: 12px; cursor: pointer; color: #94949E; border-bottom: 1px solid #1a1a1e; }
+        .sidebar-item.active { color: #A78BFA; font-weight: bold; }
+        .card { background: #121214; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .stat-card { background: #1c1c1e; padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #7C3AED; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #1a1a1e; font-size: 13px; }
+        input, select { background: #1c1c1e; color: #fff; border: 1px solid #2e2e36; padding: 8px; border-radius: 6px; }
+        .btn-primary { background: #7C3AED; color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; border: none; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 10px; text-transform: uppercase; }
+        .badge-active { background: rgba(16, 185, 129, 0.1); color: #10B981; }
+        .badge-geo { background: rgba(59, 130, 246, 0.1); color: #3B82F6; }
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="admin-grid">
+        <div class="sidebar">
+            <h3>Affiliate CMS</h3>
+            <div class="sidebar-item active">Dashboard</div>
+            <div class="sidebar-item">Contracts</div>
+            <div class="sidebar-item">Sponsored Campaigns</div>
+            <div class="sidebar-item">Import Center</div>
+            <div class="sidebar-item">Category Mapping</div>
+            <div class="sidebar-item">Geo Config</div>
+            <div class="sidebar-item">Moderation</div>
+        </div>
+
+        <div class="main-content">
+            <div id="section-dashboard">
+                <h2>Production Dashboard</h2>
+                <div class="stats-grid" id="stats-container">
+                    <div class="stat-card"><div>Active Products</div><div class="stat-value" id="stat-active">-</div></div>
+                    <div class="stat-card"><div>Total Commission</div><div class="stat-value" id="stat-revenue" style="color: #10B981;">-</div></div>
+                    <div class="stat-card"><div>Revenue Clicks</div><div class="stat-value" id="stat-clicks">-</div></div>
+                    <div class="stat-card"><div>EPC (Avg)</div><div class="stat-value" id="stat-epc" style="color: #3B82F6;">-</div></div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Live Monetization Feed</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Product</th><th>Marketplace</th><th>Commission</th><th>Visual Match</th><th>Redirect Link</th></tr>
+                        </thead>
+                        <tbody id="products-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="section-import" class="card" style="display:none;">
+                <h2>Import Center (Real API)</h2>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <select id="import-marketplace">
+                        <option value="OZON">OZON</option>
+                        <option value="WB">Wildberries</option>
+                        <option value="AliExpress">AliExpress</option>
+                    </select>
+                    <button class="btn-primary" onclick="triggerImport()">Sync with Admitad Store</button>
+                </div>
+                <div id="import-status"></div>
+            </div>
+
+            <div id="section-contracts" class="card" style="display:none;">
+                <h2>Affiliate Contracts</h2>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Marketplace</th><th>Commission Model</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="contracts-table"></tbody>
+                </table>
+            </div>
+
+            <div id="section-sponsored" class="card" style="display:none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Native Ad Campaigns (Sponsored Injection)</h2>
+                    <button class="btn-primary" onclick="showNewCampaignModal()">+ New Campaign</button>
+                </div>
+
+                <div class="grid-3" id="campaigns-list">
+                    <!-- Dynamic Campaign Cards -->
+                </div>
+
+                <div class="card" style="margin-top: 30px; background: #1c1c1e;">
+                    <h3>Injection Log (Last 24h)</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Time</th><th>Product</th><th>Style</th><th>Status</th><th>Revenue Est.</th></tr>
+                        </thead>
+                        <tbody id="injection-log-table">
+                            <tr><td colspan="5" style="text-align:center; color: #555;">No recent injections</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_TOKEN = 'ROOMAI_PROD_ADMIN_2026';
+
+        async function loadDashboard() {
+            const res = await fetch('/api/v1/admin/affiliate/dashboard', {
+                headers: { 'X-Admin-Token': ADMIN_TOKEN }
+            });
+            if (!res.ok) {
+                alert('Access Denied: Invalid Admin Token');
+                return;
+            }
+            const data = await res.json();
+            document.getElementById('stat-active').innerText = data.active_products;
+            document.getElementById('stat-revenue').innerText = `${data.commission_total_usd.toLocaleString()} $`;
+            document.getElementById('stat-clicks').innerText = data.clicks_total;
+            document.getElementById('stat-epc').innerText = `${data.epc_usd} $`;
+
+            const prodRes = await fetch('/api/v1/admin/affiliate/products', {
+                headers: { 'X-Admin-Token': ADMIN_TOKEN }
+            });
+            const products = await prodRes.json();
+            const table = document.getElementById('products-table');
+            table.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.title}</td>
+                    <td><span class="badge badge-geo">${p.marketplace}</span></td>
+                    <td>${p.commission} ₽</td>
+                    <td>
+                        <button class="btn-primary" style="padding: 4px 8px; font-size: 10px;" onclick="uploadPhoto('${p.id}')">Upload Ref</button>
+                    </td>
+                    <td style="color: #94949E; font-family: monospace;">/click/${p.id}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadContracts() {
+            const res = await fetch('/api/v1/admin/affiliate/contracts');
+            const data = await res.json();
+            const table = document.getElementById('contracts-table');
+            table.innerHTML = data.map(c => `
+                <tr>
+                    <td>${c.id}</td>
+                    <td>${c.marketplace}</td>
+                    <td>${JSON.stringify(c.commission_model)}</td>
+                    <td><span class="badge badge-active">${c.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        async function triggerImport() {
+            const marketplace = document.getElementById('import-marketplace').value;
+            const statusDiv = document.getElementById('import-status');
+            statusDiv.innerText = 'Connecting to Admitad API...';
+
+            const res = await fetch('/api/v1/admin/affiliate/import', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ marketplace, limit: 100 })
+            });
+            const data = await res.json();
+            statusDiv.innerText = `Sync complete. Imported ${data.imported} real products.`;
+            loadDashboard();
+        }
+
+        // Sidebar switching
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                const sections = ['section-dashboard', 'section-import', 'section-contracts', 'section-sponsored'];
+                sections.forEach(s => document.getElementById(s).style.display = 'none');
+
+                if (item.innerText === 'Import Center') {
+                    document.getElementById('section-import').style.display = 'block';
+                } else if (item.innerText === 'Contracts') {
+                    document.getElementById('section-contracts').style.display = 'block';
+                    loadContracts();
+                } else if (item.innerText === 'Sponsored Campaigns') {
+                    document.getElementById('section-sponsored').style.display = 'block';
+                    loadCampaigns();
+                } else {
+                    document.getElementById('section-dashboard').style.display = 'block';
+                }
+            });
+        });
+
+        async function loadCampaigns() {
+            const res = await fetch('/api/v1/admin/affiliate/campaigns', {
+                headers: { 'X-Admin-Token': ADMIN_TOKEN }
+            });
+            const data = await res.json();
+            const container = document.getElementById('campaigns-list');
+            container.innerHTML = data.map(c => `
+                <div class="card" style="background: #1c1c1e; border-left: 4px solid ${c.status === 'active' ? '#10B981' : '#EF4444'}">
+                    <div style="font-weight: bold; font-size: 16px; margin-bottom: 10px;">${c.partner_name}</div>
+                    <div style="font-size: 12px; color: #94949E; margin-bottom: 15px;">Target: ${c.category_target || 'All Categories'} | ${c.style_target || 'Any Style'}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge badge-active">${c.status}</span>
+                        <div style="text-align: right;">
+                            <div style="font-size: 10px; color: #94949E;">Freq: ${Math.round(c.injection_frequency * 100)}%</div>
+                            <div style="font-size: 14px; font-weight: bold;">${c.bid_per_click} ₽/click</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showNewCampaignModal() {
+            alert('Campaign Creation UI: \n- Partner Select\n- Style/Category Targeting\n- Injection Frequency (0-100%)\n- Bid Logic');
+        }
+
+        async function uploadPhoto(productId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                const formData = new FormData();
+                formData.append('file', file);
+
+                const res = await fetch(`/api/v1/admin/affiliate/products/${productId}/upload-photo`, {
+                    method: 'POST',
+                    headers: { 'X-Admin-Token': ADMIN_TOKEN },
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('High-quality reference photo uploaded and linked to product!');
+                    loadDashboard();
+                } else {
+                    alert('Upload failed.');
+                }
+            };
+            input.click();
+        }
+
+        loadDashboard();
+    </script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+{
+  "user_prompt": "recolor hotel lobby desk",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "warm_modern",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [
+      "hotel"
+    ],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "recolor hotel lobby desk",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [
+      "hotel"
+    ],
+    "geographic_inspiration": []
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "warm_modern",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [
+      "hotel"
+    ],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [
+      "marble",
+      "carpet",
+      "brass",
+      "steel",
+      "glass",
+      "velvet"
+    ],
+    "lighting": [
+      "ambient",
+      "task",
+      "accent"
+    ],
+    "color_palette": [],
+    "architectural_language": [
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions"
+    ],
+    "atmosphere": [
+      "professional",
+      "welcoming",
+      "efficient"
+    ],
+    "design_goal": "recolor hotel lobby desk",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "hotel",
+      "warm_modern"
+    ],
+    "secondary_identity": [
+      "recolor hotel lobby desk"
+    ],
+    "materials_primary": [
+      "marble",
+      "brass",
+      "steel",
+      "glass"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [
+      "carpet",
+      "velvet"
+    ],
+    "lighting_primary": [],
+    "lighting_secondary": [
+      "ambient",
+      "task",
+      "accent"
+    ],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [
+      "professional",
+      "welcoming",
+      "efficient"
+    ],
+    "architectural_elements": [
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions"
+    ],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {
+      "marble": 0.9,
+      "brass": 0.4,
+      "steel": 0.5,
+      "glass": 0.4,
+      "carpet": 0.6,
+      "velvet": 0.3
+    },
+    "dominant_material": "marble",
+    "dominant_lighting": null,
+    "conflicts_resolved": [],
+    "lighting_weights": {
+      "ambient": 0.6,
+      "task": 0.6,
+      "accent": 0.6
+    }
+  },
+  "design_brief": {
+    "normalized_intent": "recolor_object",
+    "inferred_style": "warm_modern",
+    "room_type": "living_room",
+    "materials_primary": [
+      "warm wood",
+      "textured fabrics",
+      "natural stone",
+      "marble",
+      "brass",
+      "steel",
+      "glass"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm ambient lighting",
+      "soft shadows",
+      "natural daylight",
+      "ambient",
+      "task",
+      "accent",
+      "ambient",
+      "task",
+      "accent"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [
+      "inviting",
+      "warm",
+      "relaxed",
+      "cohesive",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient",
+      "professional",
+      "welcoming",
+      "efficient"
+    ],
+    "core_identity": [
+      "hotel",
+      "warm_modern"
+    ],
+    "secondary_identity": [
+      "recolor hotel lobby desk"
+    ],
+    "architectural_elements": [
+      "soft lines",
+      "layered spaces",
+      "harmonic proportions",
+      "open plan",
+      "feature wall",
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions",
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "hotel",
+        "warm_modern"
+      ],
+      "secondary_identity": [
+        "recolor hotel lobby desk"
+      ],
+      "materials_primary": [
+        "marble",
+        "brass",
+        "steel",
+        "glass"
+      ],
+      "materials_secondary": [],
+      "materials_accent": [
+        "carpet",
+        "velvet"
+      ],
+      "lighting_primary": [],
+      "lighting_secondary": [
+        "ambient",
+        "task",
+        "accent"
+      ],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [
+        "professional",
+        "welcoming",
+        "efficient"
+      ],
+      "architectural_elements": [
+        "clean_lines",
+        "functional_zones",
+        "storage_solutions"
+      ],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {
+        "marble": 0.9,
+        "brass": 0.4,
+        "steel": 0.5,
+        "glass": 0.4,
+        "carpet": 0.6,
+        "velvet": 0.3
+      },
+      "dominant_material": "marble",
+      "dominant_lighting": null,
+      "conflicts_resolved": [],
+      "lighting_weights": {
+        "ambient": 0.6,
+        "task": 0.6,
+        "accent": 0.6
+      }
+    },
+    "missing_information_filled": true,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 0.4
+    }
+  },
+  "final_prompt": "desk with harmonious colors, recolored surface, warm_modern style, design hierarchy — core identity weight=1.00: hotel, warm_modern | secondary identity: recolor hotel lobby desk | primary materials weight=0.85: marble, brass, steel, glass | accent materials weight=0.30: carpet, velvet | secondary lighting weight=0.50: ambient, task, accent | supporting atmosphere weight=0.40: professional, welcoming, efficient | architectural elements: clean_lines, functional_zones, storage_solutions, visual dominance — dominant material system: marble; dominant lighting system: ambient, matching teak wood, travertine stone, bouclé fabrics, matte brass, leather, seamless blend, natural lighting, perfect edges, photorealistic finish"
+}

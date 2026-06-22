@@ -1,0 +1,3517 @@
+{
+  "Scenario_A": {
+    "user_prompt": "make my bedroom modern",
+    "pipeline_status": "completed",
+    "pipeline_metadata": {
+      "lifecycle_state": "completed",
+      "intelligence": {
+        "scene_completeness_score": 0.15,
+        "redesign_intensity_score": 0.65,
+        "geometry_preservation_score": 0.95,
+        "object_isolation_confidence": 0.0,
+        "aesthetic_enhancement_score": 0.75,
+        "degraded_mode": false,
+        "confidence_score": 1.0,
+        "actions": [
+          {
+            "action": "recolor_object",
+            "targets": [
+              "bed"
+            ],
+            "scope": "local",
+            "preserve_geometry": true,
+            "transformation_intensity": "medium"
+          }
+        ],
+        "scene_graph": {
+          "room_type": "bedroom",
+          "dominant_style": "minimal",
+          "lighting": "bright_natural",
+          "scene_type": "interior",
+          "occupancy_type": "residential",
+          "finish_state": "empty_finished_room",
+          "conservative_mode": true,
+          "objects": [
+            {
+              "object_id": "desk_1",
+              "label": "desk",
+              "confidence": 0.9,
+              "bbox": [
+                10.0,
+                10.0,
+                100.0,
+                100.0
+              ],
+              "mask_path": null,
+              "is_editable": true,
+              "parent_object_uuid": null,
+              "origin_generation_id": null,
+              "last_confirmed_revision": null,
+              "spatial_anchor": null
+            }
+          ],
+          "editable_objects": [
+            "desk"
+          ],
+          "protected_regions": [],
+          "geometry_constraints": {},
+          "metadata": {
+            "dominant_colors": [
+              "#d0d0d0",
+              "#f0f0f0",
+              "#d0b0b0",
+              "#705030"
+            ],
+            "room_confidence": 0.35,
+            "style_confidence": 0.7,
+            "lighting_confidence": 0.75,
+            "image_stats": {
+              "brightness": 0.8092197179794312,
+              "warmth": 0.04594731330871582,
+              "saturation": 0.04594749957323074,
+              "contrast": 0.13305248320102692
+            },
+            "finish_score": 1.0,
+            "finish_state": "empty_finished_room",
+            "classification_method": "heuristic",
+            "conservative_mode": true
+          }
+        },
+        "decision": {
+          "intent": "full_redesign",
+          "pipeline_type": "inpaint",
+          "provider_name": "inpaint",
+          "model_category": "inpaint",
+          "strength": 0.85,
+          "preserve_geometry": true,
+          "steps": 24,
+          "cfg": 6.0
+        }
+      },
+      "checkpoint": "COMPOSITE_COMPLETE",
+      "observability": {
+        "stage_timings": {
+          "preprocess": 0.034,
+          "prompt_parse": 0.055,
+          "prepare_depth": 0.009,
+          "mask_prepare": 6.667,
+          "generation": 0.589,
+          "postprocess": 0.025,
+          "save_results": 0.007,
+          "create_version": 0.037,
+          "complete": 0.006
+        },
+        "vram_metrics": {
+          "preprocess": {
+            "allocated_mb": 577.1,
+            "reserved_mb": 630.0
+          },
+          "prompt_parse": {
+            "allocated_mb": 577.1,
+            "reserved_mb": 630.0
+          },
+          "prepare_depth": {
+            "allocated_mb": 577.1,
+            "reserved_mb": 630.0
+          },
+          "mask_prepare": {
+            "allocated_mb": 577.1,
+            "reserved_mb": 630.0
+          },
+          "generation": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "postprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "save_results": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "create_version": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "complete": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          }
+        },
+        "best_seeds": {},
+        "best_cn_weights": {},
+        "critic_reroll_traces": [
+          {
+            "step_idx": 0,
+            "action": "recolor_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.85,
+            "should_reroll": false
+          }
+        ],
+        "critic_history": [
+          {
+            "step_idx": 0,
+            "action": "recolor_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.85,
+            "should_reroll": false
+          }
+        ]
+      },
+      "scene_analysis": {
+        "room_type": "living_room",
+        "style": "minimal",
+        "scene_type": "interior",
+        "occupancy_type": "residential",
+        "detected_objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true,
+            "parent_object_uuid": null,
+            "origin_generation_id": null,
+            "last_confirmed_revision": null,
+            "spatial_anchor": null
+          }
+        ],
+        "dominant_colors": [
+          "#d0d0d0",
+          "#f0f0f0",
+          "#d0b0b0",
+          "#705030"
+        ],
+        "lighting_type": "bright_natural",
+        "composition_balance": "bright_open",
+        "recommendations": [
+          "Определена гостиная в стиле «minimal» при яркий естественный свет.",
+          "Можно точечно заменить: desk — выделите объект и задайте intent replace_object.",
+          "Уберите лишние предметы с поверхностей — пространство станет визуально больше.",
+          "Свет уже хороший — для мягкого апгрейда хватит replace_object без полного редизайна.",
+          "Палитра комнаты: #d0d0d0, #f0f0f0, #d0b0b0 — учитывайте при выборе мебели."
+        ],
+        "finish_score": 1.0,
+        "finish_state": "empty_finished_room"
+      },
+      "scene_graph": {
+        "objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true
+          }
+        ]
+      },
+      "reflection_analysis": {
+        "mirrors_detected": false,
+        "glossy_floors": false,
+        "reflective_glass": false,
+        "chrome_detected": false,
+        "has_reflection_hazard": false,
+        "suggested_strength_cap": 1.0,
+        "controlnet_weight_override": 1.0,
+        "use_conservative_mode": false,
+        "metadata": {
+          "mirrors": false,
+          "glass": false,
+          "chrome": false,
+          "glossy_floors": false
+        }
+      },
+      "material_analysis": {
+        "detected_materials": {
+          "floor": "oak",
+          "walls": "plaster"
+        },
+        "conflicts": [],
+        "is_harmonious": true,
+        "recommendations": []
+      },
+      "layout_analysis": {
+        "is_valid": true,
+        "score": 1.0,
+        "issues": [],
+        "recommendations": []
+      },
+      "style_plan": {
+        "style_name": "warm_modern",
+        "description": "Modern sleek lines mixed with warm wood and cozy earth-toned textures.",
+        "target_palette": [
+          "warm taupe",
+          "terracotta",
+          "olive green",
+          "cream",
+          "mustard yellow",
+          "rich brown"
+        ],
+        "recommended_materials": [
+          "teak wood",
+          "travertine stone",
+          "bouclé fabrics",
+          "matte brass",
+          "leather"
+        ],
+        "clashing_materials": [
+          "neon colors",
+          "rough untreated wood",
+          "chrome",
+          "stark white minimalism"
+        ],
+        "lighting_profile": "warm golden hour sun, cozy low-level lamps",
+        "layout_rules": [
+          "Mix curved seating with geometric cabinets",
+          "Use rich layered textiles",
+          "Establish a clear focal art wall"
+        ],
+        "positive_prompts": [
+          "warm modern style, clean lines, cozy earth-toned textures",
+          "warm golden hour sun, cozy low-level lamps",
+          "teak wood texture",
+          "travertine stone texture",
+          "bouclé fabrics texture",
+          "matte brass texture",
+          "leather texture"
+        ],
+        "negative_prompts": [
+          "cluttered",
+          "deformed",
+          "poorly lit",
+          "neon colors",
+          "rough untreated wood",
+          "chrome",
+          "stark white minimalism"
+        ],
+        "furniture_vocabulary": {
+          "sofa": "curved contemporary modular sofa, beige boucle upholstery",
+          "couch": "curved contemporary modular sofa, beige boucle upholstery",
+          "chair": "mid-century modern teak lounge chair, camel leather",
+          "table": "organic travertine stone coffee table, soft rounded edges",
+          "dining table": "mid-century modern teak dining table",
+          "bed": "warm walnut wood bed frame, layered neutral linen bedding",
+          "cabinet": "floating teak sideboard, clean mid-century lines"
+        },
+        "decoration_vocabulary": {
+          "rug": "chunky knit wool rug, cream color",
+          "plant": "leafy monstera plant in textured clay planter",
+          "lamp": "sculptural brass floor lamp, warm indirect lighting",
+          "art": "warm earth-toned abstract expressionist painting",
+          "decor": "textured matte ceramic sculptures, warm wood trays"
+        }
+      },
+      "sequential_plan": [
+        {
+          "action": "recolor_object",
+          "targets": [
+            "bed"
+          ],
+          "scope": "local",
+          "preserve_geometry": true,
+          "transformation_intensity": "medium"
+        }
+      ],
+      "scene_specification": {
+        "scene_type": "full_redesign",
+        "room_type": "living_room",
+        "style": "modern",
+        "design_goal": "make my bedroom modern",
+        "architecture": {
+          "walls": "accent wall finish",
+          "floor": "wide-plank wood flooring",
+          "ceiling": "flat white plaster"
+        },
+        "materials": [
+          {
+            "name": "teak wood",
+            "application": "furniture",
+            "finish": null
+          },
+          {
+            "name": "travertine stone",
+            "application": "coffee tables",
+            "finish": null
+          },
+          {
+            "name": "bouclé fabric",
+            "application": "upholstery",
+            "finish": null
+          },
+          {
+            "name": "matte brass",
+            "application": "lamps",
+            "finish": null
+          }
+        ],
+        "lighting": {
+          "profile_name": "warm golden hour sunlight",
+          "primary_source": null,
+          "temperature_kelvin": 3200,
+          "mood": "cozy"
+        },
+        "furniture": [
+          {
+            "id": "add_modular_sofa_a61ff62c",
+            "object_type": "modular sofa",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_coffee_table_95518be7",
+            "object_type": "coffee table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_media_console_table_e97e37e2",
+            "object_type": "media console table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          }
+        ],
+        "decor": [
+          "large floor rug",
+          "minimalist floor lamp",
+          "statement indoor plant",
+          "ceramic abstract sculptures",
+          "earth-toned expressionist canvas art"
+        ],
+        "constraints": {
+          "preserve_ceiling": true,
+          "preserve_furniture_positions": true,
+          "preserve_perspective_lines": true,
+          "preserve_depth_relationships": true,
+          "preserve_room_scale": true,
+          "preserve_wall_alignment": true,
+          "preserve_floor_continuity": true
+        },
+        "camera": {
+          "shot_type": "wide_angle",
+          "lens": "35mm tilt-shift lens",
+          "perspective": "eye_level"
+        },
+        "quality_level": "premium",
+        "current_scene": {
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [],
+          "camera": {
+            "shot_type": "wide_angle",
+            "lens": "35mm tilt-shift lens",
+            "perspective": "eye_level"
+          }
+        },
+        "target_scene": {
+          "style": "modern",
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [
+            {
+              "id": "add_modular_sofa_a61ff62c",
+              "object_type": "modular sofa",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_coffee_table_95518be7",
+              "object_type": "coffee table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_media_console_table_e97e37e2",
+              "object_type": "media console table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            }
+          ]
+        },
+        "command_log": {
+          "commands": [],
+          "active_index": -1
+        },
+        "revision_dag": {
+          "nodes": {},
+          "current_node_id": null
+        }
+      },
+      "enhanced_prompt": "make my bedroom modern",
+      "depth_map": "/data/depth/depth_69059568-cf09-41d4-b99a-bf3f57a5732a.png",
+      "mask_path": "./data\\masks\\full_redesign_white_022e8e84.png",
+      "enforcement": {
+        "p0_mask_merge_used": true,
+        "p0_shadow_pass_executed": true,
+        "p0_frequency_blend_used": true
+      },
+      "object_mask_path": "./data\\masks\\full_redesign_white_022e8e84_orig_obj.png",
+      "product_discovery": {
+        "enabled": true,
+        "source_image": "/data/uploads/edit_f19ee270.png",
+        "recommendations": [
+          {
+            "object_id": "desk_1",
+            "category": "desk",
+            "source_image": "/data/uploads/edit_f19ee270.png",
+            "actions": [
+              "replace",
+              "remove",
+              "move",
+              "view_variants"
+            ],
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask": null,
+            "products": []
+          }
+        ]
+      },
+      "generation": {
+        "provider": "local_basic",
+        "seed": null,
+        "variants_count": 1,
+        "sequential_steps_completed": 1
+      },
+      "postprocess": {
+        "applied": [
+          "contrast",
+          "color",
+          "sharpness"
+        ]
+      }
+    },
+    "trace_data": {
+      "user_prompt": "make my bedroom modern",
+      "design_brain_output": {
+        "room_type": "",
+        "style_hint": "warm_modern",
+        "lifestyle": [],
+        "emotion": [],
+        "hospitality_inspiration": [],
+        "geographic_inspiration": [],
+        "luxury_level": "medium",
+        "materials": [],
+        "lighting": [],
+        "color_palette": [],
+        "architectural_language": [],
+        "atmosphere": [],
+        "design_goal": "make my bedroom modern",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.2,
+          "materials": 0.2,
+          "hospitality": 0.2
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "normalized_concepts": {
+        "hospitality_inspiration": [],
+        "geographic_inspiration": []
+      },
+      "knowledge_enrichment": {
+        "room_type": "",
+        "style_hint": "warm_modern",
+        "lifestyle": [],
+        "emotion": [],
+        "hospitality_inspiration": [],
+        "geographic_inspiration": [],
+        "luxury_level": "medium",
+        "materials": [],
+        "lighting": [],
+        "color_palette": [],
+        "architectural_language": [],
+        "atmosphere": [],
+        "design_goal": "make my bedroom modern",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.2,
+          "materials": 0.2,
+          "hospitality": 0.2
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "hierarchy": {
+        "core_identity": [
+          "warm_modern"
+        ],
+        "secondary_identity": [
+          "make my bedroom modern"
+        ],
+        "materials_primary": [],
+        "materials_secondary": [],
+        "materials_accent": [],
+        "lighting_primary": [],
+        "lighting_secondary": [],
+        "atmosphere_core": [],
+        "atmosphere_supporting": [],
+        "architectural_elements": [],
+        "stylistic_accents": []
+      },
+      "dominance": {
+        "visual_dominance": {
+          "core_identity": 1.0,
+          "materials_primary": 0.85,
+          "materials_secondary": 0.6,
+          "materials_accent": 0.3,
+          "lighting_primary": 0.95,
+          "lighting_secondary": 0.5,
+          "atmosphere_core": 0.9,
+          "atmosphere_supporting": 0.4
+        },
+        "material_weights": {},
+        "dominant_material": null,
+        "dominant_lighting": null,
+        "conflicts_resolved": [],
+        "lighting_weights": {}
+      },
+      "design_brief": {
+        "normalized_intent": "recolor_object",
+        "inferred_style": "warm_modern",
+        "room_type": "bedroom",
+        "materials_primary": [
+          "warm wood",
+          "textured fabrics",
+          "natural stone"
+        ],
+        "materials_secondary": [],
+        "materials_accent": [],
+        "lighting_primary": [
+          "warm ambient lighting",
+          "soft shadows",
+          "natural daylight"
+        ],
+        "lighting_secondary": [],
+        "atmosphere_core": [],
+        "atmosphere_supporting": [
+          "inviting",
+          "warm",
+          "relaxed",
+          "cohesive"
+        ],
+        "core_identity": [
+          "warm_modern"
+        ],
+        "secondary_identity": [
+          "make my bedroom modern"
+        ],
+        "architectural_elements": [
+          "soft lines",
+          "layered spaces",
+          "harmonic proportions",
+          "soft lighting",
+          "accent wall"
+        ],
+        "stylistic_accents": [],
+        "composition_rules": [
+          "balanced composition",
+          "natural focal points"
+        ],
+        "hierarchy_data": {
+          "core_identity": [
+            "warm_modern"
+          ],
+          "secondary_identity": [
+            "make my bedroom modern"
+          ],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {
+            "core_identity": 1.0,
+            "materials_primary": 0.85,
+            "materials_secondary": 0.6,
+            "materials_accent": 0.3,
+            "lighting_primary": 0.95,
+            "lighting_secondary": 0.5,
+            "atmosphere_core": 0.9,
+            "atmosphere_supporting": 0.4
+          },
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": [],
+          "lighting_weights": {}
+        },
+        "missing_information_filled": true,
+        "semantic_confidence_scores": {
+          "style_confidence": 0.8,
+          "room_confidence": 1.0
+        }
+      },
+      "final_prompt": "warm walnut wood bed frame, layered neutral linen bedding with harmonious colors, recolored surface, warm_modern style, design hierarchy — core identity weight=1.00: warm_modern | secondary identity: make my bedroom modern, matching teak wood, travertine stone, bouclé fabrics, matte brass, leather, seamless blend, natural lighting, perfect edges, photorealistic finish"
+    },
+    "product_matching": [
+      {
+        "product_id": "wb_sofa_nordic",
+        "title": "Скандинавский диван Нордик",
+        "category": "sofa",
+        "image": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=300&h=300&fit=crop",
+        "price": 42000,
+        "source": "wildberries",
+        "score": 0.4522,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_chair_hygge",
+        "title": "Кресло мягкое Хюгге",
+        "category": "chair",
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=300&h=300&fit=crop",
+        "price": 15500,
+        "source": "wildberries",
+        "score": 0.4317,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_bed_sleep",
+        "title": "Кровать с мягким изголовьем Сон",
+        "category": "bed",
+        "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=300&h=300&fit=crop",
+        "price": 38000,
+        "source": "wildberries",
+        "score": 0.4064,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      }
+    ],
+    "shopping_list": {
+      "room_total_price": 230000,
+      "items": [
+        {
+          "object_id": "sofa_1",
+          "object": null,
+          "product_id": "ym_rug_persia",
+          "title": "Шерстяной ковер ручной работы Персия",
+          "price": 85000,
+          "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.4931,
+          "reason": [
+            "new_discovery"
+          ],
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        {
+          "object_id": "bed_1",
+          "object": null,
+          "product_id": "ym_sofa_chester",
+          "title": "Кожаный диван Честерфилд",
+          "price": 145000,
+          "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.5206,
+          "reason": [
+            "new_discovery",
+            "style_coordinated"
+          ],
+          "color": "brown",
+          "material": "leather",
+          "style": "luxury"
+        }
+      ]
+    },
+    "feedback_loop": {
+      "id": 27572,
+      "product_id": "wb_sofa_nordic",
+      "event_type": "click",
+      "position": 1,
+      "session_id": "audit-session-ace5ac",
+      "created_at": "2026-06-12T02:09:52.955660"
+    }
+  },
+  "Scenario_B": {
+    "user_prompt": "turn this into luxury boutique hotel bedroom in Bali",
+    "pipeline_status": "completed",
+    "pipeline_metadata": {
+      "lifecycle_state": "completed",
+      "intelligence": {
+        "scene_completeness_score": 0.15,
+        "redesign_intensity_score": 0.65,
+        "geometry_preservation_score": 0.95,
+        "object_isolation_confidence": 0.0,
+        "aesthetic_enhancement_score": 0.95,
+        "degraded_mode": false,
+        "confidence_score": 1.0,
+        "actions": [
+          {
+            "action": "replace_object",
+            "targets": [
+              "bed"
+            ],
+            "scope": "local",
+            "preserve_geometry": false,
+            "transformation_intensity": "medium"
+          }
+        ],
+        "scene_graph": {
+          "room_type": "bedroom",
+          "dominant_style": "minimal",
+          "lighting": "bright_natural",
+          "scene_type": "interior",
+          "occupancy_type": "residential",
+          "finish_state": "empty_finished_room",
+          "conservative_mode": true,
+          "objects": [
+            {
+              "object_id": "desk_1",
+              "label": "desk",
+              "confidence": 0.9,
+              "bbox": [
+                10.0,
+                10.0,
+                100.0,
+                100.0
+              ],
+              "mask_path": null,
+              "is_editable": true,
+              "parent_object_uuid": null,
+              "origin_generation_id": null,
+              "last_confirmed_revision": null,
+              "spatial_anchor": null
+            }
+          ],
+          "editable_objects": [
+            "desk"
+          ],
+          "protected_regions": [],
+          "geometry_constraints": {},
+          "metadata": {
+            "dominant_colors": [
+              "#d0d0d0",
+              "#f0f0f0",
+              "#d0b0b0",
+              "#705030"
+            ],
+            "room_confidence": 0.35,
+            "style_confidence": 0.7,
+            "lighting_confidence": 0.75,
+            "image_stats": {
+              "brightness": 0.8092197179794312,
+              "warmth": 0.04594731330871582,
+              "saturation": 0.04594749957323074,
+              "contrast": 0.13305248320102692
+            },
+            "finish_score": 1.0,
+            "finish_state": "empty_finished_room",
+            "classification_method": "heuristic",
+            "conservative_mode": true
+          }
+        },
+        "decision": {
+          "intent": "full_redesign",
+          "pipeline_type": "inpaint",
+          "provider_name": "inpaint",
+          "model_category": "inpaint",
+          "strength": 0.85,
+          "preserve_geometry": true,
+          "steps": 24,
+          "cfg": 6.0
+        }
+      },
+      "checkpoint": "COMPOSITE_COMPLETE",
+      "observability": {
+        "stage_timings": {
+          "preprocess": 0.008,
+          "prompt_parse": 0.009,
+          "prepare_depth": 0.012,
+          "mask_prepare": 2.557,
+          "generation": 0.559,
+          "postprocess": 0.025,
+          "save_results": 0.01,
+          "create_version": 0.03,
+          "complete": 0.007
+        },
+        "vram_metrics": {
+          "preprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prompt_parse": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prepare_depth": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "mask_prepare": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "generation": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "postprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "save_results": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "create_version": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "complete": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          }
+        },
+        "best_seeds": {},
+        "best_cn_weights": {},
+        "critic_reroll_traces": [
+          {
+            "step_idx": 0,
+            "action": "replace_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.85,
+            "should_reroll": false
+          }
+        ],
+        "critic_history": [
+          {
+            "step_idx": 0,
+            "action": "replace_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.85,
+            "should_reroll": false
+          }
+        ]
+      },
+      "scene_analysis": {
+        "room_type": "living_room",
+        "style": "minimal",
+        "scene_type": "interior",
+        "occupancy_type": "residential",
+        "detected_objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true,
+            "parent_object_uuid": null,
+            "origin_generation_id": null,
+            "last_confirmed_revision": null,
+            "spatial_anchor": null
+          }
+        ],
+        "dominant_colors": [
+          "#d0d0d0",
+          "#f0f0f0",
+          "#d0b0b0",
+          "#705030"
+        ],
+        "lighting_type": "bright_natural",
+        "composition_balance": "bright_open",
+        "recommendations": [
+          "Определена гостиная в стиле «minimal» при яркий естественный свет.",
+          "Можно точечно заменить: desk — выделите объект и задайте intent replace_object.",
+          "Уберите лишние предметы с поверхностей — пространство станет визуально больше.",
+          "Свет уже хороший — для мягкого апгрейда хватит replace_object без полного редизайна.",
+          "Палитра комнаты: #d0d0d0, #f0f0f0, #d0b0b0 — учитывайте при выборе мебели."
+        ],
+        "finish_score": 1.0,
+        "finish_state": "empty_finished_room"
+      },
+      "scene_graph": {
+        "objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true
+          }
+        ]
+      },
+      "reflection_analysis": {
+        "mirrors_detected": false,
+        "glossy_floors": false,
+        "reflective_glass": false,
+        "chrome_detected": false,
+        "has_reflection_hazard": false,
+        "suggested_strength_cap": 1.0,
+        "controlnet_weight_override": 1.0,
+        "use_conservative_mode": false,
+        "metadata": {
+          "mirrors": false,
+          "glass": false,
+          "chrome": false,
+          "glossy_floors": false
+        }
+      },
+      "material_analysis": {
+        "detected_materials": {
+          "floor": "oak",
+          "walls": "plaster"
+        },
+        "conflicts": [],
+        "is_harmonious": true,
+        "recommendations": []
+      },
+      "layout_analysis": {
+        "is_valid": true,
+        "score": 1.0,
+        "issues": [],
+        "recommendations": []
+      },
+      "style_plan": {
+        "style_name": "luxury",
+        "description": "High-end premium materials, dramatic accent lighting, gold and brass accents.",
+        "target_palette": [
+          "deep rich tones",
+          "emerald green",
+          "royal blue",
+          "marble white",
+          "gold and brass accents"
+        ],
+        "recommended_materials": [
+          "calacatta marble",
+          "polished brass",
+          "velvet upholstery",
+          "dark walnut wood",
+          "silk"
+        ],
+        "clashing_materials": [
+          "raw concrete",
+          "rough pine",
+          "cheap plastics",
+          "distressed leather"
+        ],
+        "lighting_profile": "warm golden glow, dramatic accent lighting, sparkling reflection highlights",
+        "layout_rules": [
+          "Use symmetrical elegant layouts",
+          "Focus on statement lighting",
+          "Ensure rich layered materials"
+        ],
+        "positive_prompts": [
+          "luxury interior, premium materials, elegant decor, expensive look, marble and gold accents",
+          "warm golden glow, dramatic accent lighting, sparkling reflection highlights",
+          "calacatta marble texture",
+          "polished brass texture",
+          "velvet upholstery texture",
+          "dark walnut wood texture",
+          "silk texture"
+        ],
+        "negative_prompts": [
+          "cluttered",
+          "deformed",
+          "poorly lit",
+          "raw concrete",
+          "rough pine",
+          "cheap plastics",
+          "distressed leather"
+        ],
+        "furniture_vocabulary": {
+          "sofa": "plush curved designer sofa, rich emerald velvet upholstery",
+          "couch": "plush curved designer sofa, rich emerald velvet upholstery",
+          "chair": "elegant accent chair, polished brass base, velvet upholstery",
+          "table": "premium Calacatta marble coffee table, gold brass details",
+          "dining table": "polished marble dining table, gold brass inlay",
+          "bed": "grandiose bed, tall tufted velvet headboard, silk sheets",
+          "cabinet": "dark polished walnut credenza, inlaid brass details"
+        },
+        "decoration_vocabulary": {
+          "rug": "thick high-pile silk rug, soft sheen",
+          "plant": "luxurious white orchids in polished metallic bowl",
+          "lamp": "grand crystal chandelier or modern cascading brass pendant",
+          "art": "oil painting in ornate gold leaf frame",
+          "decor": "decorative crystal vases, polished brass accessories"
+        }
+      },
+      "sequential_plan": [
+        {
+          "action": "replace_object",
+          "targets": [
+            "bed"
+          ],
+          "scope": "local",
+          "preserve_geometry": false,
+          "transformation_intensity": "medium"
+        }
+      ],
+      "scene_specification": {
+        "scene_type": "full_redesign",
+        "room_type": "living_room",
+        "style": "luxury",
+        "design_goal": "turn this into luxury boutique hotel bedroom in Bali",
+        "architecture": {
+          "walls": "accent wall finish",
+          "floor": "wide-plank wood flooring",
+          "ceiling": "flat white plaster"
+        },
+        "materials": [
+          {
+            "name": "calacatta marble",
+            "application": "flooring",
+            "finish": null
+          },
+          {
+            "name": "polished brass",
+            "application": "accent details",
+            "finish": null
+          },
+          {
+            "name": "rich velvet",
+            "application": "upholstery",
+            "finish": null
+          },
+          {
+            "name": "dark walnut wood",
+            "application": "furniture",
+            "finish": null
+          },
+          {
+            "name": "silk",
+            "application": "textiles",
+            "finish": null
+          }
+        ],
+        "lighting": {
+          "profile_name": "warm golden glow",
+          "primary_source": null,
+          "temperature_kelvin": 3200,
+          "mood": "cozy"
+        },
+        "furniture": [
+          {
+            "id": "add_modular_sofa_83c0d1f9",
+            "object_type": "modular sofa",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_coffee_table_c40e2ece",
+            "object_type": "coffee table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_media_console_table_5442fb36",
+            "object_type": "media console table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          }
+        ],
+        "decor": [
+          "large floor rug",
+          "minimalist floor lamp",
+          "statement indoor plant",
+          "orchids in silver bowls",
+          "ornate gold leaf frames",
+          "crystal vases",
+          "decorative metal trays"
+        ],
+        "constraints": {
+          "preserve_ceiling": true,
+          "preserve_furniture_positions": true,
+          "preserve_perspective_lines": true,
+          "preserve_depth_relationships": true,
+          "preserve_room_scale": true,
+          "preserve_wall_alignment": true,
+          "preserve_floor_continuity": true
+        },
+        "camera": {
+          "shot_type": "wide_angle",
+          "lens": "35mm tilt-shift lens",
+          "perspective": "eye_level"
+        },
+        "quality_level": "premium",
+        "current_scene": {
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [],
+          "camera": {
+            "shot_type": "wide_angle",
+            "lens": "35mm tilt-shift lens",
+            "perspective": "eye_level"
+          }
+        },
+        "target_scene": {
+          "style": "luxury",
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [
+            {
+              "id": "add_modular_sofa_83c0d1f9",
+              "object_type": "modular sofa",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_coffee_table_c40e2ece",
+              "object_type": "coffee table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_media_console_table_5442fb36",
+              "object_type": "media console table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            }
+          ]
+        },
+        "command_log": {
+          "commands": [],
+          "active_index": -1
+        },
+        "revision_dag": {
+          "nodes": {},
+          "current_node_id": null
+        }
+      },
+      "enhanced_prompt": "turn this into luxury boutique hotel bedroom in Bali",
+      "depth_map": "/data/depth/depth_69059568-cf09-41d4-b99a-bf3f57a5732a.png",
+      "mask_path": "./data\\masks\\full_redesign_white_472cb742.png",
+      "enforcement": {
+        "p0_mask_merge_used": true,
+        "p0_shadow_pass_executed": true,
+        "p0_frequency_blend_used": true
+      },
+      "object_mask_path": "./data\\masks\\full_redesign_white_472cb742_orig_obj.png",
+      "product_discovery": {
+        "enabled": true,
+        "source_image": "/data/uploads/edit_ed08de97.png",
+        "recommendations": [
+          {
+            "object_id": "desk_1",
+            "category": "desk",
+            "source_image": "/data/uploads/edit_ed08de97.png",
+            "actions": [
+              "replace",
+              "remove",
+              "move",
+              "view_variants"
+            ],
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask": null,
+            "products": []
+          }
+        ]
+      },
+      "generation": {
+        "provider": "local_basic",
+        "seed": null,
+        "variants_count": 1,
+        "sequential_steps_completed": 1
+      },
+      "postprocess": {
+        "applied": [
+          "contrast",
+          "color",
+          "sharpness"
+        ]
+      }
+    },
+    "trace_data": {
+      "user_prompt": "turn this into luxury boutique hotel bedroom in Bali",
+      "design_brain_output": {
+        "room_type": "",
+        "style_hint": "luxury",
+        "lifestyle": [],
+        "emotion": [
+          "luxurious"
+        ],
+        "hospitality_inspiration": [
+          "hotel",
+          "boutique"
+        ],
+        "geographic_inspiration": [],
+        "luxury_level": "high",
+        "materials": [],
+        "lighting": [],
+        "color_palette": [],
+        "architectural_language": [],
+        "atmosphere": [],
+        "design_goal": "turn this into luxury boutique hotel bedroom in Bali",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.5,
+          "materials": 0.2,
+          "hospitality": 0.5
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "normalized_concepts": {
+        "hospitality_inspiration": [
+          "hotel",
+          "boutique",
+          "boutique_hotel"
+        ],
+        "geographic_inspiration": [
+          "bali"
+        ]
+      },
+      "knowledge_enrichment": {
+        "room_type": "",
+        "style_hint": "luxury",
+        "lifestyle": [],
+        "emotion": [
+          "luxurious"
+        ],
+        "hospitality_inspiration": [
+          "hotel",
+          "boutique",
+          "boutique_hotel"
+        ],
+        "geographic_inspiration": [
+          "bali"
+        ],
+        "luxury_level": "high",
+        "materials": [
+          "marble",
+          "carpet",
+          "brass",
+          "steel",
+          "glass",
+          "velvet",
+          "wood",
+          "teak",
+          "bamboo",
+          "natural_stone",
+          "linen",
+          "rattan"
+        ],
+        "lighting": [
+          "ambient",
+          "task",
+          "accent",
+          "statement",
+          "dimmable",
+          "warm",
+          "warm_tropical",
+          "filtered_sunlight",
+          "soft_ambient"
+        ],
+        "color_palette": [],
+        "architectural_language": [
+          "clean_lines",
+          "functional_zones",
+          "storage_solutions",
+          "bold_forms",
+          "accent_features",
+          "open_plans"
+        ],
+        "atmosphere": [
+          "professional",
+          "welcoming",
+          "efficient",
+          "curated",
+          "intimate",
+          "design_forward",
+          "resort",
+          "relaxed",
+          "tropical"
+        ],
+        "design_goal": "turn this into luxury boutique hotel bedroom in Bali",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.5,
+          "materials": 0.2,
+          "hospitality": 0.5
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "hierarchy": {
+        "core_identity": [
+          "hotel",
+          "boutique_hotel",
+          "bali",
+          "luxury"
+        ],
+        "secondary_identity": [
+          "luxurious",
+          "turn this into luxury boutique hotel bedroom in Bali"
+        ],
+        "materials_primary": [
+          "marble",
+          "brass",
+          "steel",
+          "glass",
+          "wood",
+          "natural_stone"
+        ],
+        "materials_secondary": [
+          "linen"
+        ],
+        "materials_accent": [
+          "carpet",
+          "velvet",
+          "teak",
+          "bamboo",
+          "rattan"
+        ],
+        "lighting_primary": [],
+        "lighting_secondary": [
+          "ambient",
+          "task",
+          "accent",
+          "statement",
+          "dimmable",
+          "warm",
+          "warm_tropical",
+          "filtered_sunlight",
+          "soft_ambient"
+        ],
+        "atmosphere_core": [
+          "resort"
+        ],
+        "atmosphere_supporting": [
+          "professional",
+          "welcoming",
+          "efficient",
+          "curated",
+          "intimate",
+          "design_forward",
+          "relaxed",
+          "tropical"
+        ],
+        "architectural_elements": [
+          "clean_lines",
+          "functional_zones",
+          "storage_solutions",
+          "bold_forms",
+          "accent_features",
+          "open_plans"
+        ],
+        "stylistic_accents": []
+      },
+      "dominance": {
+        "visual_dominance": {
+          "core_identity": 1.0,
+          "materials_primary": 0.85,
+          "materials_secondary": 0.6,
+          "materials_accent": 0.3,
+          "lighting_primary": 0.95,
+          "lighting_secondary": 0.5,
+          "atmosphere_core": 0.9,
+          "atmosphere_supporting": 0.4
+        },
+        "material_weights": {
+          "marble": 0.9,
+          "brass": 0.4,
+          "steel": 0.5,
+          "glass": 0.4,
+          "wood": 0.7,
+          "natural_stone": 0.7200000000000001,
+          "linen": 0.54,
+          "carpet": 0.6,
+          "velvet": 0.3,
+          "teak": 0.855,
+          "bamboo": 0.81,
+          "rattan": 0.63
+        },
+        "dominant_material": "marble",
+        "dominant_lighting": "warm_tropical",
+        "conflicts_resolved": [
+          "Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel"
+        ],
+        "lighting_weights": {
+          "ambient": 0.6,
+          "task": 0.6,
+          "accent": 0.6,
+          "statement": 0.6,
+          "dimmable": 0.6,
+          "warm": 0.6,
+          "warm_tropical": 0.9,
+          "filtered_sunlight": 0.85,
+          "soft_ambient": 0.7
+        }
+      },
+      "design_brief": {
+        "normalized_intent": "replace_object",
+        "inferred_style": "luxury",
+        "room_type": "bedroom",
+        "materials_primary": [
+          "calacatta marble",
+          "polished brass",
+          "rich velvet",
+          "dark walnut",
+          "silk",
+          "marble",
+          "brass",
+          "steel",
+          "glass",
+          "wood",
+          "natural_stone"
+        ],
+        "materials_secondary": [],
+        "materials_accent": [],
+        "lighting_primary": [
+          "warm golden glow",
+          "dramatic accent lighting",
+          "sparkling reflection highlights",
+          "ambient",
+          "task",
+          "accent",
+          "statement",
+          "dimmable",
+          "warm",
+          "warm_tropical",
+          "filtered_sunlight",
+          "soft_ambient"
+        ],
+        "lighting_secondary": [],
+        "atmosphere_core": [
+          "resort"
+        ],
+        "atmosphere_supporting": [
+          "elegant",
+          "exclusive",
+          "high end",
+          "grandiose",
+          "professional",
+          "welcoming",
+          "efficient",
+          "curated",
+          "intimate",
+          "design_forward",
+          "relaxed",
+          "tropical",
+          "professional",
+          "welcoming",
+          "efficient",
+          "curated",
+          "intimate",
+          "design_forward",
+          "resort",
+          "relaxed",
+          "tropical"
+        ],
+        "core_identity": [
+          "hotel",
+          "boutique_hotel",
+          "bali",
+          "luxury"
+        ],
+        "secondary_identity": [
+          "luxurious",
+          "turn this into luxury boutique hotel bedroom in Bali"
+        ],
+        "architectural_elements": [
+          "elegant symmetry",
+          "grandiose proportions",
+          "rich layered composition",
+          "soft lighting",
+          "accent wall",
+          "clean_lines",
+          "functional_zones",
+          "storage_solutions",
+          "bold_forms",
+          "accent_features",
+          "open_plans",
+          "clean_lines",
+          "functional_zones",
+          "storage_solutions",
+          "bold_forms",
+          "accent_features",
+          "open_plans"
+        ],
+        "stylistic_accents": [],
+        "composition_rules": [
+          "balanced composition",
+          "natural focal points"
+        ],
+        "hierarchy_data": {
+          "core_identity": [
+            "hotel",
+            "boutique_hotel",
+            "bali",
+            "luxury"
+          ],
+          "secondary_identity": [
+            "luxurious",
+            "turn this into luxury boutique hotel bedroom in Bali"
+          ],
+          "materials_primary": [
+            "marble",
+            "brass",
+            "steel",
+            "glass",
+            "wood",
+            "natural_stone"
+          ],
+          "materials_secondary": [
+            "linen"
+          ],
+          "materials_accent": [
+            "carpet",
+            "velvet",
+            "teak",
+            "bamboo",
+            "rattan"
+          ],
+          "lighting_primary": [],
+          "lighting_secondary": [
+            "ambient",
+            "task",
+            "accent",
+            "statement",
+            "dimmable",
+            "warm",
+            "warm_tropical",
+            "filtered_sunlight",
+            "soft_ambient"
+          ],
+          "atmosphere_core": [
+            "resort"
+          ],
+          "atmosphere_supporting": [
+            "professional",
+            "welcoming",
+            "efficient",
+            "curated",
+            "intimate",
+            "design_forward",
+            "relaxed",
+            "tropical"
+          ],
+          "architectural_elements": [
+            "clean_lines",
+            "functional_zones",
+            "storage_solutions",
+            "bold_forms",
+            "accent_features",
+            "open_plans"
+          ],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {
+            "core_identity": 1.0,
+            "materials_primary": 0.85,
+            "materials_secondary": 0.6,
+            "materials_accent": 0.3,
+            "lighting_primary": 0.95,
+            "lighting_secondary": 0.5,
+            "atmosphere_core": 0.9,
+            "atmosphere_supporting": 0.4
+          },
+          "material_weights": {
+            "marble": 0.9,
+            "brass": 0.4,
+            "steel": 0.5,
+            "glass": 0.4,
+            "wood": 0.7,
+            "natural_stone": 0.7200000000000001,
+            "linen": 0.54,
+            "carpet": 0.6,
+            "velvet": 0.3,
+            "teak": 0.855,
+            "bamboo": 0.81,
+            "rattan": 0.63
+          },
+          "dominant_material": "marble",
+          "dominant_lighting": "warm_tropical",
+          "conflicts_resolved": [
+            "Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel"
+          ],
+          "lighting_weights": {
+            "ambient": 0.6,
+            "task": 0.6,
+            "accent": 0.6,
+            "statement": 0.6,
+            "dimmable": 0.6,
+            "warm": 0.6,
+            "warm_tropical": 0.9,
+            "filtered_sunlight": 0.85,
+            "soft_ambient": 0.7
+          }
+        },
+        "missing_information_filled": false,
+        "semantic_confidence_scores": {
+          "style_confidence": 1.0,
+          "room_confidence": 1.0
+        }
+      },
+      "final_prompt": "a beautiful modern grandiose bed, tall tufted velvet headboard, silk sheets, turn this into luxury boutique hotel bedroom in Bali, luxury style, design hierarchy — core identity weight=1.00: hotel, boutique_hotel, bali, luxury | secondary identity: luxurious, turn this into luxury boutique hotel bedroom in Bali | primary materials weight=0.85: marble, brass, steel, glass, wood, natural_stone | secondary materials weight=0.60: linen | accent materials weight=0.30: carpet, velvet, teak, bamboo, rattan | secondary lighting weight=0.50: ambient, task, accent, statement, dimmable, warm, warm_tropical, filtered_sunlight, soft_ambient | core atmosphere weight=0.90: resort | supporting atmosphere weight=0.40: professional, welcoming, efficient, curated, intimate, design_forward, relaxed, tropical | architectural elements: clean_lines, functional_zones, storage_solutions, bold_forms, accent_features, open_plans, visual dominance — dominant material system: marble; dominant lighting system: warm_tropical; resolved conflicts: Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel, matching calacatta marble, polished brass, velvet upholstery, dark walnut wood, silk, seamless blend, natural lighting, perfect edges, photorealistic finish"
+    },
+    "product_matching": [
+      {
+        "product_id": "wb_sofa_nordic",
+        "title": "Скандинавский диван Нордик",
+        "category": "sofa",
+        "image": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=300&h=300&fit=crop",
+        "price": 42000,
+        "source": "wildberries",
+        "score": 0.4522,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_chair_hygge",
+        "title": "Кресло мягкое Хюгге",
+        "category": "chair",
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=300&h=300&fit=crop",
+        "price": 15500,
+        "source": "wildberries",
+        "score": 0.4317,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_bed_sleep",
+        "title": "Кровать с мягким изголовьем Сон",
+        "category": "bed",
+        "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=300&h=300&fit=crop",
+        "price": 38000,
+        "source": "wildberries",
+        "score": 0.4064,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      }
+    ],
+    "shopping_list": {
+      "room_total_price": 230000,
+      "items": [
+        {
+          "object_id": "sofa_1",
+          "object": null,
+          "product_id": "ym_rug_persia",
+          "title": "Шерстяной ковер ручной работы Персия",
+          "price": 85000,
+          "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.4931,
+          "reason": [
+            "new_discovery"
+          ],
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        {
+          "object_id": "bed_1",
+          "object": null,
+          "product_id": "ym_sofa_chester",
+          "title": "Кожаный диван Честерфилд",
+          "price": 145000,
+          "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.5206,
+          "reason": [
+            "new_discovery",
+            "style_coordinated"
+          ],
+          "color": "brown",
+          "material": "leather",
+          "style": "luxury"
+        }
+      ]
+    },
+    "feedback_loop": {
+      "id": 70381,
+      "product_id": "wb_sofa_nordic",
+      "event_type": "click",
+      "position": 1,
+      "session_id": "audit-session-3393f8",
+      "created_at": "2026-06-12T02:09:56.319304"
+    }
+  },
+  "Scenario_C": {
+    "user_prompt": "replace sofa with modern beige Scandinavian sofa",
+    "pipeline_status": "completed",
+    "pipeline_metadata": {
+      "lifecycle_state": "completed",
+      "intelligence": {
+        "scene_completeness_score": 0.15,
+        "redesign_intensity_score": 0.65,
+        "geometry_preservation_score": 0.95,
+        "object_isolation_confidence": 0.95,
+        "aesthetic_enhancement_score": 0.75,
+        "degraded_mode": false,
+        "confidence_score": 1.0,
+        "actions": [
+          {
+            "action": "replace_object",
+            "targets": [
+              "sofa"
+            ],
+            "scope": "local",
+            "preserve_geometry": false,
+            "transformation_intensity": "medium"
+          }
+        ],
+        "scene_graph": {
+          "room_type": "living_room",
+          "dominant_style": "minimal",
+          "lighting": "bright_natural",
+          "scene_type": "interior",
+          "occupancy_type": "residential",
+          "finish_state": "empty_finished_room",
+          "conservative_mode": true,
+          "objects": [
+            {
+              "object_id": "desk_1",
+              "label": "desk",
+              "confidence": 0.9,
+              "bbox": [
+                10.0,
+                10.0,
+                100.0,
+                100.0
+              ],
+              "mask_path": null,
+              "is_editable": true,
+              "parent_object_uuid": null,
+              "origin_generation_id": null,
+              "last_confirmed_revision": null,
+              "spatial_anchor": null
+            }
+          ],
+          "editable_objects": [
+            "desk"
+          ],
+          "protected_regions": [],
+          "geometry_constraints": {},
+          "metadata": {
+            "dominant_colors": [
+              "#d0d0d0",
+              "#f0f0f0",
+              "#d0b0b0",
+              "#705030"
+            ],
+            "room_confidence": 0.35,
+            "style_confidence": 0.7,
+            "lighting_confidence": 0.75,
+            "image_stats": {
+              "brightness": 0.8092197179794312,
+              "warmth": 0.04594731330871582,
+              "saturation": 0.04594749957323074,
+              "contrast": 0.13305248320102692
+            },
+            "finish_score": 1.0,
+            "finish_state": "empty_finished_room",
+            "classification_method": "heuristic",
+            "conservative_mode": true
+          }
+        },
+        "decision": {
+          "intent": "replace_object",
+          "pipeline_type": "inpaint",
+          "provider_name": "inpaint",
+          "model_category": "inpaint",
+          "strength": 0.95,
+          "preserve_geometry": true,
+          "steps": 24,
+          "cfg": 6.0
+        }
+      },
+      "checkpoint": "COMPOSITE_COMPLETE",
+      "observability": {
+        "stage_timings": {
+          "preprocess": 0.013,
+          "prompt_parse": 0.009,
+          "prepare_depth": 0.009,
+          "mask_prepare": 2.648,
+          "generation": 0.578,
+          "postprocess": 0.023,
+          "save_results": 0.009,
+          "create_version": 0.029,
+          "complete": 0.006
+        },
+        "vram_metrics": {
+          "preprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prompt_parse": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prepare_depth": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "mask_prepare": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "generation": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "postprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "save_results": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "create_version": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "complete": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          }
+        },
+        "best_seeds": {},
+        "best_cn_weights": {},
+        "critic_reroll_traces": [
+          {
+            "step_idx": 0,
+            "action": "replace_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.95,
+            "should_reroll": false
+          }
+        ],
+        "critic_history": [
+          {
+            "step_idx": 0,
+            "action": "replace_object",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.95,
+            "should_reroll": false
+          }
+        ]
+      },
+      "scene_analysis": {
+        "room_type": "living_room",
+        "style": "minimal",
+        "scene_type": "interior",
+        "occupancy_type": "residential",
+        "detected_objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true,
+            "parent_object_uuid": null,
+            "origin_generation_id": null,
+            "last_confirmed_revision": null,
+            "spatial_anchor": null
+          }
+        ],
+        "dominant_colors": [
+          "#d0d0d0",
+          "#f0f0f0",
+          "#d0b0b0",
+          "#705030"
+        ],
+        "lighting_type": "bright_natural",
+        "composition_balance": "bright_open",
+        "recommendations": [
+          "Определена гостиная в стиле «minimal» при яркий естественный свет.",
+          "Можно точечно заменить: desk — выделите объект и задайте intent replace_object.",
+          "Уберите лишние предметы с поверхностей — пространство станет визуально больше.",
+          "Свет уже хороший — для мягкого апгрейда хватит replace_object без полного редизайна.",
+          "Палитра комнаты: #d0d0d0, #f0f0f0, #d0b0b0 — учитывайте при выборе мебели."
+        ],
+        "finish_score": 1.0,
+        "finish_state": "empty_finished_room"
+      },
+      "scene_graph": {
+        "objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true
+          }
+        ]
+      },
+      "reflection_analysis": {
+        "mirrors_detected": false,
+        "glossy_floors": false,
+        "reflective_glass": false,
+        "chrome_detected": false,
+        "has_reflection_hazard": false,
+        "suggested_strength_cap": 1.0,
+        "controlnet_weight_override": 1.0,
+        "use_conservative_mode": false,
+        "metadata": {
+          "mirrors": false,
+          "glass": false,
+          "chrome": false,
+          "glossy_floors": false
+        }
+      },
+      "material_analysis": {
+        "detected_materials": {
+          "floor": "oak",
+          "walls": "plaster"
+        },
+        "conflicts": [],
+        "is_harmonious": true,
+        "recommendations": []
+      },
+      "layout_analysis": {
+        "is_valid": true,
+        "score": 1.0,
+        "issues": [],
+        "recommendations": []
+      },
+      "style_plan": {
+        "style_name": "scandinavian",
+        "description": "Bright, functional, light wood and hygge textiles.",
+        "target_palette": [
+          "light muted tones",
+          "soft white",
+          "grey",
+          "pale blue",
+          "warm wood accents"
+        ],
+        "recommended_materials": [
+          "light oak",
+          "pine wood",
+          "natural linen",
+          "wool knits"
+        ],
+        "clashing_materials": [
+          "dark mahogany",
+          "neon plastics",
+          "shiny chrome",
+          "cyberpunk colors"
+        ],
+        "lighting_profile": "bright natural daylight, soft diffused sun rays",
+        "layout_rules": [
+          "Keep layout open and airy",
+          "Use cozy functional furniture",
+          "Focus on clean minimalist lines"
+        ],
+        "positive_prompts": [
+          "Scandinavian style, clean lines, cozy hygge atmosphere",
+          "bright natural daylight, soft diffused sun rays",
+          "light oak texture",
+          "pine wood texture",
+          "natural linen texture",
+          "wool knits texture"
+        ],
+        "negative_prompts": [
+          "cluttered",
+          "deformed",
+          "poorly lit",
+          "dark mahogany",
+          "neon plastics",
+          "shiny chrome",
+          "cyberpunk colors"
+        ],
+        "furniture_vocabulary": {
+          "sofa": "minimalist functional wooden sofa, cozy light grey fabric",
+          "couch": "minimalist functional wooden sofa, cozy light grey fabric",
+          "chair": "Nordic designer accent chair, light wood legs",
+          "table": "light birch coffee table, clean design",
+          "dining table": "clean light wood dining table",
+          "bed": "simple wooden bed frame, light linen sheets",
+          "cabinet": "clean light wood sideboard, minimalist hardware"
+        },
+        "decoration_vocabulary": {
+          "rug": "cozy thick woven wool rug",
+          "plant": "green house plants, minimalist ceramic pots",
+          "lamp": "simple modern paper shade floor lamp",
+          "art": "minimalist line art in light wood frames",
+          "pillow": "soft knitted throw pillows"
+        }
+      },
+      "sequential_plan": [
+        {
+          "action": "replace_object",
+          "targets": [
+            "sofa"
+          ],
+          "scope": "local",
+          "preserve_geometry": false,
+          "transformation_intensity": "medium"
+        }
+      ],
+      "scene_specification": {
+        "scene_type": "replace_object",
+        "room_type": "living_room",
+        "style": "scandinavian",
+        "design_goal": "replace sofa with modern beige Scandinavian sofa",
+        "architecture": {
+          "walls": "accent wall finish",
+          "floor": "wide-plank wood flooring",
+          "ceiling": "flat white plaster"
+        },
+        "materials": [
+          {
+            "name": "light oak",
+            "application": "flooring",
+            "finish": "oiled"
+          },
+          {
+            "name": "pine wood",
+            "application": "furniture",
+            "finish": null
+          },
+          {
+            "name": "natural linen",
+            "application": "curtains/bedding",
+            "finish": null
+          },
+          {
+            "name": "wool knits",
+            "application": "rugs/throws",
+            "finish": null
+          }
+        ],
+        "lighting": {
+          "profile_name": "bright natural daylight",
+          "primary_source": null,
+          "temperature_kelvin": 5500,
+          "mood": "airy"
+        },
+        "furniture": [
+          {
+            "id": "add_modular_sofa_13523725",
+            "object_type": "modular sofa",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_coffee_table_0242252b",
+            "object_type": "coffee table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_media_console_table_f6f0aa1e",
+            "object_type": "media console table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          }
+        ],
+        "decor": [
+          "large floor rug",
+          "minimalist floor lamp",
+          "statement indoor plant",
+          "simple ceramic pots",
+          "green house plants",
+          "chunky knit throws"
+        ],
+        "constraints": {
+          "preserve_ceiling": true,
+          "preserve_furniture_positions": true,
+          "preserve_perspective_lines": true,
+          "preserve_depth_relationships": true,
+          "preserve_room_scale": true,
+          "preserve_wall_alignment": true,
+          "preserve_floor_continuity": true
+        },
+        "camera": {
+          "shot_type": "wide_angle",
+          "lens": "35mm tilt-shift lens",
+          "perspective": "eye_level"
+        },
+        "quality_level": "premium",
+        "current_scene": {
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [],
+          "camera": {
+            "shot_type": "wide_angle",
+            "lens": "35mm tilt-shift lens",
+            "perspective": "eye_level"
+          }
+        },
+        "target_scene": {
+          "style": "scandinavian",
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [
+            {
+              "id": "add_modular_sofa_13523725",
+              "object_type": "modular sofa",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_coffee_table_0242252b",
+              "object_type": "coffee table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_media_console_table_f6f0aa1e",
+              "object_type": "media console table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            }
+          ]
+        },
+        "command_log": {
+          "commands": [],
+          "active_index": -1
+        },
+        "revision_dag": {
+          "nodes": {},
+          "current_node_id": null
+        }
+      },
+      "enhanced_prompt": "replace sofa with modern beige Scandinavian sofa",
+      "depth_map": "/data/depth/depth_69059568-cf09-41d4-b99a-bf3f57a5732a.png",
+      "enforcement": {
+        "p0_mask_merge_used": true,
+        "p0_shadow_pass_executed": true,
+        "p0_frequency_blend_used": true
+      },
+      "mask_path": "data\\masks\\unified_6269a965.png",
+      "product_discovery": {
+        "enabled": true,
+        "source_image": "/data/uploads/edit_0fa70649.png",
+        "recommendations": [
+          {
+            "object_id": "desk_1",
+            "category": "desk",
+            "source_image": "/data/uploads/edit_0fa70649.png",
+            "actions": [
+              "replace",
+              "remove",
+              "move",
+              "view_variants"
+            ],
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask": null,
+            "products": []
+          }
+        ]
+      },
+      "generation": {
+        "provider": "local_basic",
+        "seed": null,
+        "variants_count": 1,
+        "sequential_steps_completed": 1
+      },
+      "postprocess": {
+        "applied": [
+          "contrast",
+          "color",
+          "sharpness"
+        ]
+      }
+    },
+    "trace_data": {
+      "user_prompt": "replace sofa with modern beige Scandinavian sofa",
+      "design_brain_output": {
+        "room_type": "",
+        "style_hint": "scandinavian",
+        "lifestyle": [],
+        "emotion": [],
+        "hospitality_inspiration": [],
+        "geographic_inspiration": [],
+        "luxury_level": "medium",
+        "materials": [],
+        "lighting": [],
+        "color_palette": [],
+        "architectural_language": [],
+        "atmosphere": [],
+        "design_goal": "replace sofa with modern beige Scandinavian sofa",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.2,
+          "materials": 0.2,
+          "hospitality": 0.2
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "normalized_concepts": {
+        "hospitality_inspiration": [],
+        "geographic_inspiration": [
+          "scandinavia"
+        ]
+      },
+      "knowledge_enrichment": {
+        "room_type": "",
+        "style_hint": "scandinavian",
+        "lifestyle": [],
+        "emotion": [],
+        "hospitality_inspiration": [],
+        "geographic_inspiration": [
+          "scandinavia"
+        ],
+        "luxury_level": "medium",
+        "materials": [
+          "light_wood",
+          "wool",
+          "linen",
+          "leather",
+          "glass"
+        ],
+        "lighting": [
+          "bright",
+          "layered",
+          "natural_maximization"
+        ],
+        "color_palette": [],
+        "architectural_language": [],
+        "atmosphere": [
+          "cozy",
+          "bright",
+          "minimal"
+        ],
+        "design_goal": "replace sofa with modern beige Scandinavian sofa",
+        "confidence": {
+          "lifestyle": 0.2,
+          "emotion": 0.2,
+          "materials": 0.2,
+          "hospitality": 0.2
+        },
+        "hierarchical_data": {
+          "core_identity": [],
+          "secondary_identity": [],
+          "materials_primary": [],
+          "materials_secondary": [],
+          "materials_accent": [],
+          "lighting_primary": [],
+          "lighting_secondary": [],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {},
+          "material_weights": {},
+          "dominant_material": null,
+          "dominant_lighting": null,
+          "conflicts_resolved": []
+        }
+      },
+      "hierarchy": {
+        "core_identity": [
+          "scandinavia",
+          "scandinavian"
+        ],
+        "secondary_identity": [
+          "replace sofa with modern beige Scandinavian sofa"
+        ],
+        "materials_primary": [
+          "light_wood",
+          "glass"
+        ],
+        "materials_secondary": [
+          "linen",
+          "leather"
+        ],
+        "materials_accent": [
+          "wool"
+        ],
+        "lighting_primary": [
+          "bright",
+          "natural_maximization"
+        ],
+        "lighting_secondary": [
+          "layered"
+        ],
+        "atmosphere_core": [],
+        "atmosphere_supporting": [
+          "cozy",
+          "bright",
+          "minimal"
+        ],
+        "architectural_elements": [],
+        "stylistic_accents": []
+      },
+      "dominance": {
+        "visual_dominance": {
+          "core_identity": 1.0,
+          "materials_primary": 0.85,
+          "materials_secondary": 0.6,
+          "materials_accent": 0.3,
+          "lighting_primary": 0.95,
+          "lighting_secondary": 0.5,
+          "atmosphere_core": 0.9,
+          "atmosphere_supporting": 0.4
+        },
+        "material_weights": {
+          "light_wood": 0.95,
+          "glass": 0.6,
+          "linen": 0.8,
+          "leather": 0.5,
+          "wool": 0.7
+        },
+        "dominant_material": "light_wood",
+        "dominant_lighting": "bright",
+        "conflicts_resolved": [],
+        "lighting_weights": {
+          "bright": 0.9,
+          "natural_maximization": 0.85,
+          "layered": 0.6
+        }
+      },
+      "design_brief": {
+        "normalized_intent": "replace_object",
+        "inferred_style": "scandinavian",
+        "room_type": "living_room",
+        "materials_primary": [
+          "light oak",
+          "pine wood",
+          "natural linen",
+          "wool knits",
+          "light_wood",
+          "glass"
+        ],
+        "materials_secondary": [],
+        "materials_accent": [],
+        "lighting_primary": [
+          "bright natural daylight",
+          "soft diffused sun rays",
+          "bright",
+          "natural_maximization"
+        ],
+        "lighting_secondary": [],
+        "atmosphere_core": [],
+        "atmosphere_supporting": [
+          "cozy",
+          "airy",
+          "warm",
+          "hygge",
+          "cozy",
+          "bright",
+          "minimal",
+          "cozy",
+          "bright",
+          "minimal"
+        ],
+        "core_identity": [
+          "scandinavia",
+          "scandinavian"
+        ],
+        "secondary_identity": [
+          "replace sofa with modern beige Scandinavian sofa"
+        ],
+        "architectural_elements": [
+          "open plan",
+          "minimal ornamentation",
+          "open plan",
+          "feature wall"
+        ],
+        "stylistic_accents": [],
+        "composition_rules": [
+          "balanced composition",
+          "natural focal points"
+        ],
+        "hierarchy_data": {
+          "core_identity": [
+            "scandinavia",
+            "scandinavian"
+          ],
+          "secondary_identity": [
+            "replace sofa with modern beige Scandinavian sofa"
+          ],
+          "materials_primary": [
+            "light_wood",
+            "glass"
+          ],
+          "materials_secondary": [
+            "linen",
+            "leather"
+          ],
+          "materials_accent": [
+            "wool"
+          ],
+          "lighting_primary": [
+            "bright",
+            "natural_maximization"
+          ],
+          "lighting_secondary": [
+            "layered"
+          ],
+          "atmosphere_core": [],
+          "atmosphere_supporting": [
+            "cozy",
+            "bright",
+            "minimal"
+          ],
+          "architectural_elements": [],
+          "stylistic_accents": []
+        },
+        "dominance_map": {
+          "visual_dominance": {
+            "core_identity": 1.0,
+            "materials_primary": 0.85,
+            "materials_secondary": 0.6,
+            "materials_accent": 0.3,
+            "lighting_primary": 0.95,
+            "lighting_secondary": 0.5,
+            "atmosphere_core": 0.9,
+            "atmosphere_supporting": 0.4
+          },
+          "material_weights": {
+            "light_wood": 0.95,
+            "glass": 0.6,
+            "linen": 0.8,
+            "leather": 0.5,
+            "wool": 0.7
+          },
+          "dominant_material": "light_wood",
+          "dominant_lighting": "bright",
+          "conflicts_resolved": [],
+          "lighting_weights": {
+            "bright": 0.9,
+            "natural_maximization": 0.85,
+            "layered": 0.6
+          }
+        },
+        "missing_information_filled": true,
+        "semantic_confidence_scores": {
+          "style_confidence": 1.0,
+          "room_confidence": 0.4
+        }
+      },
+      "final_prompt": "a beautiful modern minimalist functional wooden sofa, cozy light grey fabric, replace sofa with modern beige Scandinavian sofa, scandinavian style, design hierarchy — core identity weight=1.00: scandinavia, scandinavian | secondary identity: replace sofa with modern beige Scandinavian sofa | primary materials weight=0.85: light_wood, glass | secondary materials weight=0.60: linen, leather | accent materials weight=0.30: wool | primary lighting weight=0.95: bright, natural_maximization | secondary lighting weight=0.50: layered | supporting atmosphere weight=0.40: cozy, bright, minimal, visual dominance — dominant material system: light_wood; dominant lighting system: bright, matching light oak, pine wood, natural linen, wool knits, seamless blend, natural lighting, perfect edges, photorealistic finish"
+    },
+    "product_matching": [
+      {
+        "product_id": "wb_chair_hygge",
+        "title": "Кресло мягкое Хюгге",
+        "category": "chair",
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=300&h=300&fit=crop",
+        "price": 15500,
+        "source": "wildberries",
+        "score": 0.4317,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_bed_sleep",
+        "title": "Кровать с мягким изголовьем Сон",
+        "category": "bed",
+        "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=300&h=300&fit=crop",
+        "price": 38000,
+        "source": "wildberries",
+        "score": 0.4064,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "ym_rug_persia",
+        "title": "Шерстяной ковер ручной работы Персия",
+        "category": "rug",
+        "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+        "price": 85000,
+        "source": "yandex",
+        "score": 0.3431,
+        "reason": [
+          "material_match",
+          "new_discovery"
+        ],
+        "attributes": {
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        "brand": "yandex"
+      }
+    ],
+    "shopping_list": {
+      "room_total_price": 230000,
+      "items": [
+        {
+          "object_id": "sofa_1",
+          "object": null,
+          "product_id": "ym_rug_persia",
+          "title": "Шерстяной ковер ручной работы Персия",
+          "price": 85000,
+          "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.4931,
+          "reason": [
+            "new_discovery"
+          ],
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        {
+          "object_id": "bed_1",
+          "object": null,
+          "product_id": "ym_sofa_chester",
+          "title": "Кожаный диван Честерфилд",
+          "price": 145000,
+          "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.5206,
+          "reason": [
+            "new_discovery",
+            "style_coordinated"
+          ],
+          "color": "brown",
+          "material": "leather",
+          "style": "luxury"
+        }
+      ]
+    },
+    "feedback_loop": {
+      "id": 99632,
+      "product_id": "wb_chair_hygge",
+      "event_type": "click",
+      "position": 1,
+      "session_id": "audit-session-bafed1",
+      "created_at": "2026-06-12T02:09:59.774717"
+    }
+  },
+  "Scenario_D": {
+    "user_prompt": "modern",
+    "pipeline_status": "completed",
+    "pipeline_metadata": {
+      "lifecycle_state": "completed",
+      "intelligence": {
+        "scene_completeness_score": 0.15,
+        "redesign_intensity_score": 0.65,
+        "geometry_preservation_score": 0.85,
+        "object_isolation_confidence": 0.0,
+        "aesthetic_enhancement_score": 0.75,
+        "degraded_mode": false,
+        "confidence_score": 1.0,
+        "actions": [
+          {
+            "action": "full_redesign",
+            "targets": [],
+            "scope": "global",
+            "preserve_geometry": false,
+            "transformation_intensity": "high"
+          }
+        ],
+        "scene_graph": {
+          "room_type": "living_room",
+          "dominant_style": "minimal",
+          "lighting": "bright_natural",
+          "scene_type": "interior",
+          "occupancy_type": "residential",
+          "finish_state": "empty_finished_room",
+          "conservative_mode": true,
+          "objects": [
+            {
+              "object_id": "desk_1",
+              "label": "desk",
+              "confidence": 0.9,
+              "bbox": [
+                10.0,
+                10.0,
+                100.0,
+                100.0
+              ],
+              "mask_path": null,
+              "is_editable": true,
+              "parent_object_uuid": null,
+              "origin_generation_id": null,
+              "last_confirmed_revision": null,
+              "spatial_anchor": null
+            }
+          ],
+          "editable_objects": [
+            "desk"
+          ],
+          "protected_regions": [],
+          "geometry_constraints": {},
+          "metadata": {
+            "dominant_colors": [
+              "#d0d0d0",
+              "#f0f0f0",
+              "#d0b0b0",
+              "#705030"
+            ],
+            "room_confidence": 0.35,
+            "style_confidence": 0.7,
+            "lighting_confidence": 0.75,
+            "image_stats": {
+              "brightness": 0.8092197179794312,
+              "warmth": 0.04594731330871582,
+              "saturation": 0.04594749957323074,
+              "contrast": 0.13305248320102692
+            },
+            "finish_score": 1.0,
+            "finish_state": "empty_finished_room",
+            "classification_method": "heuristic",
+            "conservative_mode": true
+          }
+        },
+        "decision": {
+          "intent": "full_redesign",
+          "pipeline_type": "controlnet_inpaint",
+          "provider_name": "standard",
+          "model_category": "standard",
+          "strength": 0.9,
+          "preserve_geometry": true,
+          "steps": 24,
+          "cfg": 6.0
+        }
+      },
+      "checkpoint": "COMPOSITE_COMPLETE",
+      "observability": {
+        "stage_timings": {
+          "preprocess": 0.007,
+          "prompt_parse": 0.008,
+          "prepare_depth": 0.013,
+          "mask_prepare": 2.653,
+          "generation": 0.622,
+          "postprocess": 0.028,
+          "save_results": 0.009,
+          "create_version": 0.03,
+          "complete": 0.006
+        },
+        "vram_metrics": {
+          "preprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prompt_parse": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "prepare_depth": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "mask_prepare": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "generation": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "postprocess": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "save_results": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "create_version": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          },
+          "complete": {
+            "allocated_mb": 585.2,
+            "reserved_mb": 650.0
+          }
+        },
+        "best_seeds": {},
+        "best_cn_weights": {},
+        "critic_reroll_traces": [
+          {
+            "step_idx": 0,
+            "action": "full_redesign",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.9,
+            "should_reroll": false
+          }
+        ],
+        "critic_history": [
+          {
+            "step_idx": 0,
+            "action": "full_redesign",
+            "attempt": 0,
+            "final_score": 0.95,
+            "scores": {
+              "geometry": 0.95,
+              "object": 0.95,
+              "design": 0.95,
+              "lighting": 0.95,
+              "artifact": 0.95
+            },
+            "reason": "Reroll disabled by configuration",
+            "strength_used": 0.9,
+            "should_reroll": false
+          }
+        ]
+      },
+      "scene_analysis": {
+        "room_type": "living_room",
+        "style": "minimal",
+        "scene_type": "interior",
+        "occupancy_type": "residential",
+        "detected_objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true,
+            "parent_object_uuid": null,
+            "origin_generation_id": null,
+            "last_confirmed_revision": null,
+            "spatial_anchor": null
+          }
+        ],
+        "dominant_colors": [
+          "#d0d0d0",
+          "#f0f0f0",
+          "#d0b0b0",
+          "#705030"
+        ],
+        "lighting_type": "bright_natural",
+        "composition_balance": "bright_open",
+        "recommendations": [
+          "Определена гостиная в стиле «minimal» при яркий естественный свет.",
+          "Можно точечно заменить: desk — выделите объект и задайте intent replace_object.",
+          "Уберите лишние предметы с поверхностей — пространство станет визуально больше.",
+          "Свет уже хороший — для мягкого апгрейда хватит replace_object без полного редизайна.",
+          "Палитра комнаты: #d0d0d0, #f0f0f0, #d0b0b0 — учитывайте при выборе мебели."
+        ],
+        "finish_score": 1.0,
+        "finish_state": "empty_finished_room"
+      },
+      "scene_graph": {
+        "objects": [
+          {
+            "object_id": "desk_1",
+            "label": "desk",
+            "confidence": 0.9,
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask_path": null,
+            "is_editable": true
+          }
+        ]
+      },
+      "reflection_analysis": {
+        "mirrors_detected": false,
+        "glossy_floors": false,
+        "reflective_glass": false,
+        "chrome_detected": false,
+        "has_reflection_hazard": false,
+        "suggested_strength_cap": 1.0,
+        "controlnet_weight_override": 1.0,
+        "use_conservative_mode": false,
+        "metadata": {
+          "mirrors": false,
+          "glass": false,
+          "chrome": false,
+          "glossy_floors": false
+        }
+      },
+      "material_analysis": {
+        "detected_materials": {
+          "floor": "oak",
+          "walls": "plaster"
+        },
+        "conflicts": [],
+        "is_harmonious": true,
+        "recommendations": []
+      },
+      "layout_analysis": {
+        "is_valid": true,
+        "score": 1.0,
+        "issues": [],
+        "recommendations": []
+      },
+      "style_plan": {
+        "style_name": "warm_modern",
+        "description": "Modern sleek lines mixed with warm wood and cozy earth-toned textures.",
+        "target_palette": [
+          "warm taupe",
+          "terracotta",
+          "olive green",
+          "cream",
+          "mustard yellow",
+          "rich brown"
+        ],
+        "recommended_materials": [
+          "teak wood",
+          "travertine stone",
+          "bouclé fabrics",
+          "matte brass",
+          "leather"
+        ],
+        "clashing_materials": [
+          "neon colors",
+          "rough untreated wood",
+          "chrome",
+          "stark white minimalism"
+        ],
+        "lighting_profile": "warm golden hour sun, cozy low-level lamps",
+        "layout_rules": [
+          "Mix curved seating with geometric cabinets",
+          "Use rich layered textiles",
+          "Establish a clear focal art wall"
+        ],
+        "positive_prompts": [
+          "warm modern style, clean lines, cozy earth-toned textures",
+          "warm golden hour sun, cozy low-level lamps",
+          "teak wood texture",
+          "travertine stone texture",
+          "bouclé fabrics texture",
+          "matte brass texture",
+          "leather texture"
+        ],
+        "negative_prompts": [
+          "cluttered",
+          "deformed",
+          "poorly lit",
+          "neon colors",
+          "rough untreated wood",
+          "chrome",
+          "stark white minimalism"
+        ],
+        "furniture_vocabulary": {
+          "sofa": "curved contemporary modular sofa, beige boucle upholstery",
+          "couch": "curved contemporary modular sofa, beige boucle upholstery",
+          "chair": "mid-century modern teak lounge chair, camel leather",
+          "table": "organic travertine stone coffee table, soft rounded edges",
+          "dining table": "mid-century modern teak dining table",
+          "bed": "warm walnut wood bed frame, layered neutral linen bedding",
+          "cabinet": "floating teak sideboard, clean mid-century lines"
+        },
+        "decoration_vocabulary": {
+          "rug": "chunky knit wool rug, cream color",
+          "plant": "leafy monstera plant in textured clay planter",
+          "lamp": "sculptural brass floor lamp, warm indirect lighting",
+          "art": "warm earth-toned abstract expressionist painting",
+          "decor": "textured matte ceramic sculptures, warm wood trays"
+        }
+      },
+      "sequential_plan": [
+        {
+          "action": "full_redesign",
+          "targets": [],
+          "scope": "global",
+          "preserve_geometry": false,
+          "transformation_intensity": "high"
+        }
+      ],
+      "scene_specification": {
+        "scene_type": "full_redesign",
+        "room_type": "living_room",
+        "style": "modern",
+        "design_goal": "modern",
+        "architecture": {
+          "walls": "accent wall finish",
+          "floor": "wide-plank wood flooring",
+          "ceiling": "flat white plaster"
+        },
+        "materials": [
+          {
+            "name": "teak wood",
+            "application": "furniture",
+            "finish": null
+          },
+          {
+            "name": "travertine stone",
+            "application": "coffee tables",
+            "finish": null
+          },
+          {
+            "name": "bouclé fabric",
+            "application": "upholstery",
+            "finish": null
+          },
+          {
+            "name": "matte brass",
+            "application": "lamps",
+            "finish": null
+          }
+        ],
+        "lighting": {
+          "profile_name": "warm golden hour sunlight",
+          "primary_source": null,
+          "temperature_kelvin": 3200,
+          "mood": "cozy"
+        },
+        "furniture": [
+          {
+            "id": "add_modular_sofa_0011ab9c",
+            "object_type": "modular sofa",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_coffee_table_3c3195e0",
+            "object_type": "coffee table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          },
+          {
+            "id": "add_media_console_table_82590638",
+            "object_type": "media console table",
+            "color": null,
+            "material": null,
+            "action_required": "add",
+            "spatial_anchor": null
+          }
+        ],
+        "decor": [
+          "large floor rug",
+          "minimalist floor lamp",
+          "statement indoor plant",
+          "ceramic abstract sculptures",
+          "earth-toned expressionist canvas art"
+        ],
+        "constraints": {
+          "preserve_ceiling": true,
+          "preserve_furniture_positions": true,
+          "preserve_perspective_lines": true,
+          "preserve_depth_relationships": true,
+          "preserve_room_scale": true,
+          "preserve_wall_alignment": true,
+          "preserve_floor_continuity": true
+        },
+        "camera": {
+          "shot_type": "wide_angle",
+          "lens": "35mm tilt-shift lens",
+          "perspective": "eye_level"
+        },
+        "quality_level": "premium",
+        "current_scene": {
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [],
+          "camera": {
+            "shot_type": "wide_angle",
+            "lens": "35mm tilt-shift lens",
+            "perspective": "eye_level"
+          }
+        },
+        "target_scene": {
+          "style": "modern",
+          "room_type": "living_room",
+          "architecture": {},
+          "materials": [],
+          "objects": [
+            {
+              "id": "add_modular_sofa_0011ab9c",
+              "object_type": "modular sofa",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_coffee_table_3c3195e0",
+              "object_type": "coffee table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            },
+            {
+              "id": "add_media_console_table_82590638",
+              "object_type": "media console table",
+              "color": null,
+              "material": null,
+              "action_required": "add",
+              "spatial_anchor": null
+            }
+          ]
+        },
+        "command_log": {
+          "commands": [],
+          "active_index": -1
+        },
+        "revision_dag": {
+          "nodes": {},
+          "current_node_id": null
+        }
+      },
+      "enhanced_prompt": "modern",
+      "depth_map": "/data/depth/depth_69059568-cf09-41d4-b99a-bf3f57a5732a.png",
+      "mask_path": "./data\\masks\\full_redesign_white_ed0c69c1.png",
+      "enforcement": {
+        "p0_mask_merge_used": true,
+        "p0_shadow_pass_executed": true,
+        "p0_frequency_blend_used": true
+      },
+      "object_mask_path": "./data\\masks\\full_redesign_white_ed0c69c1_orig_obj.png",
+      "product_discovery": {
+        "enabled": true,
+        "source_image": "/data/uploads/edit_ccbee33f.png",
+        "recommendations": [
+          {
+            "object_id": "desk_1",
+            "category": "desk",
+            "source_image": "/data/uploads/edit_ccbee33f.png",
+            "actions": [
+              "replace",
+              "remove",
+              "move",
+              "view_variants"
+            ],
+            "bbox": [
+              10.0,
+              10.0,
+              100.0,
+              100.0
+            ],
+            "mask": null,
+            "products": []
+          }
+        ]
+      },
+      "generation": {
+        "provider": "local_basic",
+        "seed": null,
+        "variants_count": 1,
+        "sequential_steps_completed": 1
+      },
+      "postprocess": {
+        "applied": [
+          "contrast",
+          "color",
+          "sharpness"
+        ]
+      }
+    },
+    "trace_data": {},
+    "product_matching": [
+      {
+        "product_id": "wb_chair_hygge",
+        "title": "Кресло мягкое Хюгге",
+        "category": "chair",
+        "image": "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=300&h=300&fit=crop",
+        "price": 15500,
+        "source": "wildberries",
+        "score": 0.4317,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "wb_bed_sleep",
+        "title": "Кровать с мягким изголовьем Сон",
+        "category": "bed",
+        "image": "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=300&h=300&fit=crop",
+        "price": 38000,
+        "source": "wildberries",
+        "score": 0.4064,
+        "reason": [
+          "new_discovery",
+          "material_match",
+          "color_match"
+        ],
+        "attributes": {
+          "color": "beige",
+          "material": "fabric",
+          "style": "scandinavian"
+        },
+        "brand": "wildberries"
+      },
+      {
+        "product_id": "ym_rug_persia",
+        "title": "Шерстяной ковер ручной работы Персия",
+        "category": "rug",
+        "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+        "price": 85000,
+        "source": "yandex",
+        "score": 0.3431,
+        "reason": [
+          "material_match",
+          "new_discovery"
+        ],
+        "attributes": {
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        "brand": "yandex"
+      }
+    ],
+    "shopping_list": {
+      "room_total_price": 230000,
+      "items": [
+        {
+          "object_id": "sofa_1",
+          "object": null,
+          "product_id": "ym_rug_persia",
+          "title": "Шерстяной ковер ручной работы Персия",
+          "price": 85000,
+          "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.4931,
+          "reason": [
+            "new_discovery"
+          ],
+          "color": "red",
+          "material": "fabric",
+          "style": "luxury"
+        },
+        {
+          "object_id": "bed_1",
+          "object": null,
+          "product_id": "ym_sofa_chester",
+          "title": "Кожаный диван Честерфилд",
+          "price": 145000,
+          "image": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=300&h=300&fit=crop",
+          "source": "yandex",
+          "match_score": 0.5206,
+          "reason": [
+            "new_discovery",
+            "style_coordinated"
+          ],
+          "color": "brown",
+          "material": "leather",
+          "style": "luxury"
+        }
+      ]
+    },
+    "feedback_loop": {
+      "id": 78369,
+      "product_id": "wb_chair_hygge",
+      "event_type": "click",
+      "position": 1,
+      "session_id": "audit-session-0883d9",
+      "created_at": "2026-06-12T02:10:03.288435"
+    }
+  }
+}

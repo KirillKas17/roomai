@@ -1,0 +1,343 @@
+{
+  "user_prompt": "Make this room feel like a five star alpine chalet",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "warm_modern",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [
+      "chalet"
+    ],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "Make this room feel like a five star alpine chalet",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [
+      "chalet"
+    ],
+    "geographic_inspiration": [
+      "alps"
+    ]
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "warm_modern",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [
+      "chalet"
+    ],
+    "geographic_inspiration": [
+      "alps"
+    ],
+    "luxury_level": "medium",
+    "materials": [
+      "wood",
+      "stone",
+      "leather",
+      "furs",
+      "iron",
+      "wool"
+    ],
+    "lighting": [
+      "firelight",
+      "warm",
+      "candle_like",
+      "warm_firelight",
+      "candle",
+      "soft_ambient"
+    ],
+    "color_palette": [],
+    "architectural_language": [
+      "exposed_beams",
+      "stone_walls",
+      "sloped_ceilings"
+    ],
+    "atmosphere": [
+      "rustic",
+      "cozy",
+      "mountain"
+    ],
+    "design_goal": "Make this room feel like a five star alpine chalet",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "chalet",
+      "alps",
+      "warm_modern"
+    ],
+    "secondary_identity": [
+      "Make this room feel like a five star alpine chalet"
+    ],
+    "materials_primary": [
+      "wood",
+      "stone"
+    ],
+    "materials_secondary": [
+      "leather"
+    ],
+    "materials_accent": [
+      "furs",
+      "iron",
+      "wool"
+    ],
+    "lighting_primary": [],
+    "lighting_secondary": [
+      "firelight",
+      "warm",
+      "candle_like",
+      "warm_firelight",
+      "candle",
+      "soft_ambient"
+    ],
+    "atmosphere_core": [
+      "mountain"
+    ],
+    "atmosphere_supporting": [
+      "rustic",
+      "cozy"
+    ],
+    "architectural_elements": [
+      "exposed_beams",
+      "stone_walls",
+      "sloped_ceilings"
+    ],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {
+      "wood": 0.95,
+      "stone": 0.85,
+      "leather": 0.6,
+      "furs": 0.5,
+      "iron": 0.4,
+      "wool": 0.45
+    },
+    "dominant_material": "wood",
+    "dominant_lighting": "firelight",
+    "conflicts_resolved": [],
+    "lighting_weights": {
+      "firelight": 0.8,
+      "warm": 0.6,
+      "candle_like": 0.6,
+      "warm_firelight": 0.6,
+      "candle": 0.75,
+      "soft_ambient": 0.7
+    }
+  },
+  "design_brief": {
+    "normalized_intent": "full_redesign",
+    "inferred_style": "warm_modern",
+    "room_type": "living_room",
+    "materials_primary": [
+      "warm wood",
+      "textured fabrics",
+      "natural stone",
+      "wood",
+      "stone"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm ambient lighting",
+      "soft shadows",
+      "natural daylight",
+      "firelight",
+      "warm",
+      "candle_like",
+      "warm_firelight",
+      "candle",
+      "soft_ambient"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [
+      "mountain"
+    ],
+    "atmosphere_supporting": [
+      "inviting",
+      "warm",
+      "relaxed",
+      "cohesive",
+      "rustic",
+      "cozy",
+      "rustic",
+      "cozy",
+      "mountain"
+    ],
+    "core_identity": [
+      "chalet",
+      "alps",
+      "warm_modern"
+    ],
+    "secondary_identity": [
+      "Make this room feel like a five star alpine chalet"
+    ],
+    "architectural_elements": [
+      "soft lines",
+      "layered spaces",
+      "harmonic proportions",
+      "open plan",
+      "feature wall",
+      "exposed_beams",
+      "stone_walls",
+      "sloped_ceilings",
+      "exposed_beams",
+      "stone_walls",
+      "sloped_ceilings"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "chalet",
+        "alps",
+        "warm_modern"
+      ],
+      "secondary_identity": [
+        "Make this room feel like a five star alpine chalet"
+      ],
+      "materials_primary": [
+        "wood",
+        "stone"
+      ],
+      "materials_secondary": [
+        "leather"
+      ],
+      "materials_accent": [
+        "furs",
+        "iron",
+        "wool"
+      ],
+      "lighting_primary": [],
+      "lighting_secondary": [
+        "firelight",
+        "warm",
+        "candle_like",
+        "warm_firelight",
+        "candle",
+        "soft_ambient"
+      ],
+      "atmosphere_core": [
+        "mountain"
+      ],
+      "atmosphere_supporting": [
+        "rustic",
+        "cozy"
+      ],
+      "architectural_elements": [
+        "exposed_beams",
+        "stone_walls",
+        "sloped_ceilings"
+      ],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {
+        "wood": 0.95,
+        "stone": 0.85,
+        "leather": 0.6,
+        "furs": 0.5,
+        "iron": 0.4,
+        "wool": 0.45
+      },
+      "dominant_material": "wood",
+      "dominant_lighting": "firelight",
+      "conflicts_resolved": [],
+      "lighting_weights": {
+        "firelight": 0.8,
+        "warm": 0.6,
+        "candle_like": 0.6,
+        "warm_firelight": 0.6,
+        "candle": 0.75,
+        "soft_ambient": 0.7
+      }
+    },
+    "missing_information_filled": true,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 0.4
+    }
+  },
+  "final_prompt": "complete living room redesign, Make this room feel like a five star alpine chalet, Warm Modern interior style, design hierarchy — core identity weight=1.00: chalet, alps, warm_modern | secondary identity: Make this room feel like a five star alpine chalet | primary materials weight=0.85: wood, stone | secondary materials weight=0.60: leather | accent materials weight=0.30: furs, iron, wool | secondary lighting weight=0.50: firelight, warm, candle_like, warm_firelight, candle, soft_ambient | core atmosphere weight=0.90: mountain | supporting atmosphere weight=0.40: rustic, cozy | architectural elements: exposed_beams, stone_walls, sloped_ceilings, visual dominance — dominant material system: wood; dominant lighting system: firelight, finishes with teak wood, travertine stone, bouclé fabrics, matte brass, leather, warm golden hour sun, cozy low-level lamps, inviting cozy layout, clean modern lines, balanced organic shapes, maintain clean lines of the living room, preserve room layout, maintain door and window positions, architectural structure, architectural digest photography, high-end apartment design, ultra-realistic textures, 8k resolution"
+}

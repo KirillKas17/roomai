@@ -1,0 +1,147 @@
+# Default values for roomai chart.
+# This is a YAML-formatted file.
+
+global:
+  environment: production # production, staging, development
+
+# Application features & parameters
+config:
+  appEnv: "production"
+  debug: false
+  mockMode: false
+  loggingLevel: "WARNING"
+  limits:
+    maxUploadSizeMb: 10
+    maxTaskDurationSec: 300
+
+# API service configuration
+api:
+  replicaCount: 2
+  image:
+    repository: roomai-api
+    tag: latest
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: "2"
+      memory: "2Gi"
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+  service:
+    type: ClusterIP
+    port: 8000
+
+# Celery Worker configuration
+worker:
+  replicaCount: 1 # Scale based on available GPUs
+  image:
+    repository: roomai-api # Uses same image as API
+    tag: latest
+    pullPolicy: IfNotPresent
+  command: ["celery", "-A", "core.queue.celery_app", "worker", "--loglevel=warning"]
+  resources:
+    limits:
+      cpu: "4"
+      memory: "16Gi"
+      nvidia.com/gpu: 1
+    requests:
+      cpu: "2"
+      memory: "8Gi"
+      nvidia.com/gpu: 1
+  nodeSelector:
+    accelerator: nvidia-gpu
+  tolerations:
+    - key: "sku"
+      operator: "Equal"
+      value: "gpu"
+      effect: "NoSchedule"
+  # GPU scheduling parameters
+  gpu:
+    starvationPreventionTimeout: 60
+    previewPriorityEnabled: true
+    vramFragmentationThreshold: 0.15
+
+# Persistent Volume Claims for shared data and models (if local storage / local models are used)
+persistence:
+  sharedData:
+    enabled: true
+    storageClass: "" # e.g. efs-sc or longhorn (RWX needed)
+    accessMode: ReadWriteMany
+    size: 100Gi
+  modelsCache:
+    enabled: true
+    storageClass: "" # e.g. gp3 (RWO is fine)
+    accessMode: ReadWriteOnce
+    size: 50Gi
+
+# Cloud Storage configuration (S3 / R2)
+storage:
+  provider: "s3" # local, s3, r2
+  s3:
+    bucketName: "roomai-prod-assets"
+    regionName: "us-east-1"
+    endpointUrl: "" # Set if using MinIO or alternative S3
+    existingSecretName: "" # Name of existing secret containing credentials
+    accessKeyId: "change-me"
+    secretAccessKey: "change-me"
+  r2:
+    bucketName: "roomai-prod-assets"
+    accountId: "change-me"
+    existingSecretName: ""
+    accessKeyId: "change-me"
+    secretAccessKey: "change-me"
+
+# External Database (recommended for prod) or internal StatefulSet Postgres
+database:
+  useExternal: true
+  # Connection string using asyncpg driver
+  url: "postgresql+asyncpg://roomai_prod:roomai_secure_prod_password@postgres:5432/roomai_prod_db"
+  existingSecretName: "" # If provided, URL will be loaded from this secret
+
+# External Redis or internal Deployment Redis
+redis:
+  useExternal: false
+  host: "roomai-redis"
+  port: 6379
+  enabled: true
+
+# Credentials & API Keys
+apiKeys:
+  falAi: ""
+  openRouter: ""
+  huggingFaceToken: ""
+  existingSecretName: "" # Secret containing FAL_API_KEY, OPENROUTER_API_KEY, HF_TOKEN
+
+# Ingress controller configuration
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+  hosts:
+    - host: api.roomai.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  #  - secretName: roomai-tls
+  #    hosts:
+  #      - api.roomai.com
+
+# Internal PostgreSQL (for development / testing only, useExternal: false)
+postgresql:
+  enabled: true
+  auth:
+    database: "roomai_prod_db"
+    username: "roomai_prod"
+    password: "roomai_secure_prod_password"
+  persistence:
+    size: 10Gi
+    storageClass: ""

@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "roomai.fullname" . }}-worker
+  labels:
+    {{- include "roomai.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  replicas: {{ .Values.worker.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "roomai.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        {{- include "roomai.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: worker
+    spec:
+      {{- with .Values.worker.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.worker.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: {{ .Chart.Name }}-worker
+          image: "{{ .Values.worker.image.repository }}:{{ .Values.worker.image.tag }}"
+          imagePullPolicy: {{ .Values.worker.image.pullPolicy }}
+          command: {{ .Values.worker.command | toJson }}
+          env:
+            - name: APP_ENV
+              value: {{ .Values.config.appEnv | quote }}
+            - name: DEBUG
+              value: {{ .Values.config.debug | quote }}
+            - name: LOGGING_LEVEL
+              value: {{ .Values.config.loggingLevel | quote }}
+            - name: APP_MOCK_MODE
+              value: {{ .Values.config.mockMode | quote }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: DATABASE_URL
+            - name: REDIS_ENABLED
+              value: {{ .Values.redis.enabled | quote }}
+            - name: REDIS_HOST
+              value: {{ .Values.redis.useExternal | ternary .Values.redis.host (printf "%s-redis" (include "roomai.fullname" .)) | quote }}
+            - name: REDIS_PORT
+              value: {{ .Values.redis.port | quote }}
+            - name: QUEUE_PROVIDER
+              value: "celery"
+            - name: STORAGE_PROVIDER
+              value: {{ .Values.storage.provider | quote }}
+
+            # Third-party keys
+            - name: FAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: FAL_API_KEY
+            - name: OPENROUTER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: OPENROUTER_API_KEY
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: HF_TOKEN
+
+            # Storage specific envs
+            {{- if eq .Values.storage.provider "s3" }}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: AWS_ACCESS_KEY_ID
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: AWS_SECRET_ACCESS_KEY
+            - name: S3_BUCKET_NAME
+              value: {{ .Values.storage.s3.bucketName | quote }}
+            - name: S3_REGION_NAME
+              value: {{ .Values.storage.s3.regionName | quote }}
+            {{- if .Values.storage.s3.endpointUrl }}
+            - name: S3_ENDPOINT_URL
+              value: {{ .Values.storage.s3.endpointUrl | quote }}
+            {{- end }}
+            {{- end }}
+
+            {{- if eq .Values.storage.provider "r2" }}
+            - name: R2_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: R2_ACCESS_KEY_ID
+            - name: R2_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "roomai.fullname" . }}-secrets
+                  key: R2_SECRET_ACCESS_KEY
+            - name: R2_BUCKET_NAME
+              value: {{ .Values.storage.r2.bucketName | quote }}
+            - name: R2_ACCOUNT_ID
+              value: {{ .Values.storage.r2.accountId | quote }}
+            {{- end }}
+
+            # Local ML Cache & GPU tuning configs
+            - name: HF_HOME
+              value: "/app/models/huggingface"
+            - name: STARVATION_PREVENTION_TIMEOUT
+              value: {{ .Values.worker.gpu.starvationPreventionTimeout | quote }}
+            - name: PREVIEW_PRIORITY_ENABLED
+              value: {{ .Values.worker.gpu.previewPriorityEnabled | quote }}
+            - name: VRAM_FRAGMENTATION_THRESHOLD
+              value: {{ .Values.worker.gpu.vramFragmentationThreshold | quote }}
+          resources:
+            {{- toYaml .Values.worker.resources | nindent 12 }}
+          volumeMounts:
+            {{- if and .Values.persistence.sharedData.enabled (eq .Values.storage.provider "local") }}
+            - name: shared-data
+              mountPath: /app/data
+            {{- end }}
+            {{- if .Values.persistence.modelsCache.enabled }}
+            - name: models-cache
+              mountPath: /app/models
+            {{- end }}
+      volumes:
+        {{- if and .Values.persistence.sharedData.enabled (eq .Values.storage.provider "local") }}
+        - name: shared-data
+          persistentVolumeClaim:
+            claimName: {{ include "roomai.fullname" . }}-shared-data
+        {{- end }}
+        {{- if .Values.persistence.modelsCache.enabled }}
+        - name: models-cache
+          persistentVolumeClaim:
+            claimName: {{ include "roomai.fullname" . }}-models-cache
+        {{- end }}

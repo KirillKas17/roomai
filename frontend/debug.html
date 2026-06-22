@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomAI Debug Dashboard</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f4f9; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .status-ok { color: green; font-weight: bold; }
+        .status-error { color: red; font-weight: bold; }
+        pre { background: #eee; padding: 10px; overflow-x: auto; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+    <h1>RoomAI Debug Dashboard</h1>
+    <div class="grid">
+        <div class="card">
+            <h2>System Health</h2>
+            <div id="health-status">Loading...</div>
+        </div>
+        <div class="card">
+            <h2>Active Providers</h2>
+            <div id="providers-list">Loading...</div>
+        </div>
+        <div class="card">
+            <h2>VRAM Monitor</h2>
+            <div id="vram-info">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchHealth() {
+            try {
+                const response = await fetch('/api/v1/system/health');
+                const data = await response.json();
+                
+                document.getElementById('health-status').innerHTML = `
+                    <p>Backend: <span class="status-ok">${data.backend}</span></p>
+                    <p>Ollama: <span class="${data.ollama === 'ok' ? 'status-ok' : 'status-error'}">${data.ollama}</span></p>
+                    <p>Environment: <b>${data.environment}</b></p>
+                    <p>Mock Mode: <b>${data.mock_mode}</b></p>
+                `;
+
+                document.getElementById('providers-list').innerHTML = `
+                    <h3>Generation</h3>
+                    <ul>${data.providers.generation.map(p => `<li>${p}</li>`).join('')}</ul>
+                    <h3>Vision</h3>
+                    <ul>${data.providers.vision.map(p => `<li>${p}</li>`).join('')}</ul>
+                `;
+
+                document.getElementById('vram-info').innerHTML = `
+                    <p>GPU: <b>${data.gpu}</b></p>
+                    <p>VRAM: <b>${data.vram_mb} MB</b></p>
+                `;
+            } catch (err) {
+                document.getElementById('health-status').innerText = 'Error fetching health data';
+            }
+        }
+
+        fetchHealth();
+        setInterval(fetchHealth, 5000);
+    </script>
+</body>
+</html>

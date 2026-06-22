@@ -1,0 +1,461 @@
+{
+  "user_prompt": "turn this into luxury boutique hotel bedroom in Bali",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [],
+    "emotion": [
+      "luxurious"
+    ],
+    "hospitality_inspiration": [
+      "hotel",
+      "boutique"
+    ],
+    "geographic_inspiration": [],
+    "luxury_level": "high",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "turn this into luxury boutique hotel bedroom in Bali",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.5,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [
+      "hotel",
+      "boutique",
+      "boutique_hotel"
+    ],
+    "geographic_inspiration": [
+      "bali"
+    ]
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [],
+    "emotion": [
+      "luxurious"
+    ],
+    "hospitality_inspiration": [
+      "hotel",
+      "boutique",
+      "boutique_hotel"
+    ],
+    "geographic_inspiration": [
+      "bali"
+    ],
+    "luxury_level": "high",
+    "materials": [
+      "marble",
+      "carpet",
+      "brass",
+      "steel",
+      "glass",
+      "velvet",
+      "wood",
+      "teak",
+      "bamboo",
+      "natural_stone",
+      "linen",
+      "rattan"
+    ],
+    "lighting": [
+      "ambient",
+      "task",
+      "accent",
+      "statement",
+      "dimmable",
+      "warm",
+      "warm_tropical",
+      "filtered_sunlight",
+      "soft_ambient"
+    ],
+    "color_palette": [],
+    "architectural_language": [
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions",
+      "bold_forms",
+      "accent_features",
+      "open_plans"
+    ],
+    "atmosphere": [
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "resort",
+      "relaxed",
+      "tropical"
+    ],
+    "design_goal": "turn this into luxury boutique hotel bedroom in Bali",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.5,
+      "materials": 0.2,
+      "hospitality": 0.5
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "hotel",
+      "boutique_hotel",
+      "bali",
+      "luxury"
+    ],
+    "secondary_identity": [
+      "luxurious",
+      "turn this into luxury boutique hotel bedroom in Bali"
+    ],
+    "materials_primary": [
+      "marble",
+      "brass",
+      "steel",
+      "glass",
+      "wood",
+      "natural_stone"
+    ],
+    "materials_secondary": [
+      "linen"
+    ],
+    "materials_accent": [
+      "carpet",
+      "velvet",
+      "teak",
+      "bamboo",
+      "rattan"
+    ],
+    "lighting_primary": [],
+    "lighting_secondary": [
+      "ambient",
+      "task",
+      "accent",
+      "statement",
+      "dimmable",
+      "warm",
+      "warm_tropical",
+      "filtered_sunlight",
+      "soft_ambient"
+    ],
+    "atmosphere_core": [
+      "resort"
+    ],
+    "atmosphere_supporting": [
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "relaxed",
+      "tropical"
+    ],
+    "architectural_elements": [
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions",
+      "bold_forms",
+      "accent_features",
+      "open_plans"
+    ],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {
+      "marble": 0.9,
+      "brass": 0.4,
+      "steel": 0.5,
+      "glass": 0.4,
+      "wood": 0.7,
+      "natural_stone": 0.7200000000000001,
+      "linen": 0.54,
+      "carpet": 0.6,
+      "velvet": 0.3,
+      "teak": 0.855,
+      "bamboo": 0.81,
+      "rattan": 0.63
+    },
+    "dominant_material": "marble",
+    "dominant_lighting": "warm_tropical",
+    "conflicts_resolved": [
+      "Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel"
+    ],
+    "lighting_weights": {
+      "ambient": 0.6,
+      "task": 0.6,
+      "accent": 0.6,
+      "statement": 0.6,
+      "dimmable": 0.6,
+      "warm": 0.6,
+      "warm_tropical": 0.9,
+      "filtered_sunlight": 0.85,
+      "soft_ambient": 0.7
+    }
+  },
+  "design_brief": {
+    "normalized_intent": "replace_object",
+    "inferred_style": "luxury",
+    "room_type": "bedroom",
+    "materials_primary": [
+      "calacatta marble",
+      "polished brass",
+      "rich velvet",
+      "dark walnut",
+      "silk",
+      "marble",
+      "brass",
+      "steel",
+      "glass",
+      "wood",
+      "natural_stone"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm golden glow",
+      "dramatic accent lighting",
+      "sparkling reflection highlights",
+      "ambient",
+      "task",
+      "accent",
+      "statement",
+      "dimmable",
+      "warm",
+      "warm_tropical",
+      "filtered_sunlight",
+      "soft_ambient"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [
+      "resort"
+    ],
+    "atmosphere_supporting": [
+      "elegant",
+      "exclusive",
+      "high end",
+      "grandiose",
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "relaxed",
+      "tropical",
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "resort",
+      "relaxed",
+      "tropical"
+    ],
+    "core_identity": [
+      "hotel",
+      "boutique_hotel",
+      "bali",
+      "luxury"
+    ],
+    "secondary_identity": [
+      "luxurious",
+      "turn this into luxury boutique hotel bedroom in Bali"
+    ],
+    "architectural_elements": [
+      "elegant symmetry",
+      "grandiose proportions",
+      "rich layered composition",
+      "soft lighting",
+      "accent wall",
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions",
+      "bold_forms",
+      "accent_features",
+      "open_plans",
+      "clean_lines",
+      "functional_zones",
+      "storage_solutions",
+      "bold_forms",
+      "accent_features",
+      "open_plans"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "hotel",
+        "boutique_hotel",
+        "bali",
+        "luxury"
+      ],
+      "secondary_identity": [
+        "luxurious",
+        "turn this into luxury boutique hotel bedroom in Bali"
+      ],
+      "materials_primary": [
+        "marble",
+        "brass",
+        "steel",
+        "glass",
+        "wood",
+        "natural_stone"
+      ],
+      "materials_secondary": [
+        "linen"
+      ],
+      "materials_accent": [
+        "carpet",
+        "velvet",
+        "teak",
+        "bamboo",
+        "rattan"
+      ],
+      "lighting_primary": [],
+      "lighting_secondary": [
+        "ambient",
+        "task",
+        "accent",
+        "statement",
+        "dimmable",
+        "warm",
+        "warm_tropical",
+        "filtered_sunlight",
+        "soft_ambient"
+      ],
+      "atmosphere_core": [
+        "resort"
+      ],
+      "atmosphere_supporting": [
+        "professional",
+        "welcoming",
+        "efficient",
+        "curated",
+        "intimate",
+        "design_forward",
+        "relaxed",
+        "tropical"
+      ],
+      "architectural_elements": [
+        "clean_lines",
+        "functional_zones",
+        "storage_solutions",
+        "bold_forms",
+        "accent_features",
+        "open_plans"
+      ],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {
+        "marble": 0.9,
+        "brass": 0.4,
+        "steel": 0.5,
+        "glass": 0.4,
+        "wood": 0.7,
+        "natural_stone": 0.7200000000000001,
+        "linen": 0.54,
+        "carpet": 0.6,
+        "velvet": 0.3,
+        "teak": 0.855,
+        "bamboo": 0.81,
+        "rattan": 0.63
+      },
+      "dominant_material": "marble",
+      "dominant_lighting": "warm_tropical",
+      "conflicts_resolved": [
+        "Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel"
+      ],
+      "lighting_weights": {
+        "ambient": 0.6,
+        "task": 0.6,
+        "accent": 0.6,
+        "statement": 0.6,
+        "dimmable": 0.6,
+        "warm": 0.6,
+        "warm_tropical": 0.9,
+        "filtered_sunlight": 0.85,
+        "soft_ambient": 0.7
+      }
+    },
+    "missing_information_filled": false,
+    "semantic_confidence_scores": {
+      "style_confidence": 1.0,
+      "room_confidence": 1.0
+    }
+  },
+  "final_prompt": "a beautiful modern grandiose bed, tall tufted velvet headboard, silk sheets, turn this into luxury boutique hotel bedroom in Bali, luxury style, design hierarchy — core identity weight=1.00: hotel, boutique_hotel, bali, luxury | secondary identity: luxurious, turn this into luxury boutique hotel bedroom in Bali | primary materials weight=0.85: marble, brass, steel, glass, wood, natural_stone | secondary materials weight=0.60: linen | accent materials weight=0.30: carpet, velvet, teak, bamboo, rattan | secondary lighting weight=0.50: ambient, task, accent, statement, dimmable, warm, warm_tropical, filtered_sunlight, soft_ambient | core atmosphere weight=0.90: resort | supporting atmosphere weight=0.40: professional, welcoming, efficient, curated, intimate, design_forward, relaxed, tropical | architectural elements: clean_lines, functional_zones, storage_solutions, bold_forms, accent_features, open_plans, visual dominance — dominant material system: marble; dominant lighting system: warm_tropical; resolved conflicts: Dropped conflicting hospitality types: ['boutique_hotel', 'luxury'], kept: hotel, matching calacatta marble, polished brass, velvet upholstery, dark walnut wood, silk, seamless blend, natural lighting, perfect edges, photorealistic finish"
+}

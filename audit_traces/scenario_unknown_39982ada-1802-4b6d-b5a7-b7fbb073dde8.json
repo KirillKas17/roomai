@@ -1,0 +1,208 @@
+{
+  "user_prompt": "redesign the bathroom",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "redesign the bathroom",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [],
+    "geographic_inspiration": []
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "redesign the bathroom",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "luxury"
+    ],
+    "secondary_identity": [
+      "redesign the bathroom"
+    ],
+    "materials_primary": [],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [],
+    "architectural_elements": [],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {},
+    "dominant_material": null,
+    "dominant_lighting": null,
+    "conflicts_resolved": [],
+    "lighting_weights": {}
+  },
+  "design_brief": {
+    "normalized_intent": "full_redesign",
+    "inferred_style": "luxury",
+    "room_type": "bathroom",
+    "materials_primary": [
+      "calacatta marble",
+      "polished brass",
+      "rich velvet",
+      "dark walnut",
+      "silk"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm golden glow",
+      "dramatic accent lighting",
+      "sparkling reflection highlights"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [
+      "elegant",
+      "exclusive",
+      "high end",
+      "grandiose"
+    ],
+    "core_identity": [
+      "luxury"
+    ],
+    "secondary_identity": [
+      "redesign the bathroom"
+    ],
+    "architectural_elements": [
+      "elegant symmetry",
+      "grandiose proportions",
+      "rich layered composition",
+      "wet zone separation",
+      "natural light"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "luxury"
+      ],
+      "secondary_identity": [
+        "redesign the bathroom"
+      ],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": [],
+      "lighting_weights": {}
+    },
+    "missing_information_filled": false,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 1.0
+    }
+  },
+  "final_prompt": "complete bathroom redesign, redesign the bathroom, Luxury interior style, design hierarchy — core identity weight=1.00: luxury | secondary identity: redesign the bathroom, finishes with calacatta marble, polished brass, velvet upholstery, dark walnut wood, silk, warm golden glow, dramatic accent lighting, sparkling reflection highlights, elegant symmetry, grandiose proportions, rich layered composition, maintain clean lines of the bathroom, preserve room layout, maintain door and window positions, architectural structure, architectural digest photography, high-end apartment design, ultra-realistic textures, 8k resolution"
+}

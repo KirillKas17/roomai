@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: roomai-postgres-prod
+    environment:
+      POSTGRES_USER: roomai_prod
+      POSTGRES_PASSWORD: roomai_secure_prod_password
+      POSTGRES_DB: roomai_prod_db
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roomai_prod -d roomai_prod_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    container_name: roomai-redis-prod
+    volumes:
+      - redisdata_prod:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  api:
+    build: .
+    container_name: roomai-api-prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://roomai_prod:roomai_secure_prod_password@postgres:5432/roomai_prod_db
+      - REDIS_ENABLED=true
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QUEUE_PROVIDER=celery
+      - APP_MOCK_MODE=false
+      - LOGGING_LEVEL=WARNING
+      - HF_HOME=/app/models/huggingface
+    ports:
+      - "80:8000"
+    volumes:
+      - /opt/roomai/data:/app/data
+      - /opt/roomai/logs:/app/logs
+      - /opt/roomai/models:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: always
+
+  celery_worker:
+    build: .
+    container_name: roomai-worker-prod
+    command: celery -A core.queue.celery_app worker --loglevel=warning
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://roomai_prod:roomai_secure_prod_password@postgres:5432/roomai_prod_db
+      - REDIS_ENABLED=true
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - QUEUE_PROVIDER=celery
+      - APP_MOCK_MODE=false
+      - LOGGING_LEVEL=WARNING
+      - CUDA_VISIBLE_DEVICES=0
+      - HF_HOME=/app/models/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - /opt/roomai/data:/app/data
+      - /opt/roomai/logs:/app/logs
+      - /opt/roomai/models:/app/models
+    restart: always
+
+volumes:
+  pgdata_prod:
+  redisdata_prod:

@@ -1,0 +1,358 @@
+{
+  "user_prompt": "Create a Japanese spa-inspired bedroom",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "japandi",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "Create a Japanese spa-inspired bedroom",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [
+      "spa"
+    ],
+    "geographic_inspiration": [
+      "japan"
+    ]
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "japandi",
+    "lifestyle": [],
+    "emotion": [],
+    "hospitality_inspiration": [
+      "spa"
+    ],
+    "geographic_inspiration": [
+      "japan"
+    ],
+    "luxury_level": "medium",
+    "materials": [
+      "stone",
+      "wood",
+      "linen",
+      "glass",
+      "bamboo",
+      "paper",
+      "tatami"
+    ],
+    "lighting": [
+      "soft",
+      "dimmed",
+      "candle",
+      "soft_diffused",
+      "paper_shoji",
+      "minimal"
+    ],
+    "color_palette": [],
+    "architectural_language": [
+      "clean_lines",
+      "natural_light",
+      "minimal_decoration"
+    ],
+    "atmosphere": [
+      "serene",
+      "minimal",
+      "therapeutic",
+      "calm",
+      "contemplative"
+    ],
+    "design_goal": "Create a Japanese spa-inspired bedroom",
+    "confidence": {
+      "lifestyle": 0.2,
+      "emotion": 0.2,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "spa",
+      "japan",
+      "japandi"
+    ],
+    "secondary_identity": [
+      "Create a Japanese spa-inspired bedroom"
+    ],
+    "materials_primary": [
+      "stone",
+      "wood",
+      "glass"
+    ],
+    "materials_secondary": [
+      "linen"
+    ],
+    "materials_accent": [
+      "bamboo",
+      "paper",
+      "tatami"
+    ],
+    "lighting_primary": [],
+    "lighting_secondary": [
+      "soft",
+      "dimmed",
+      "candle",
+      "soft_diffused",
+      "paper_shoji",
+      "minimal"
+    ],
+    "atmosphere_core": [
+      "serene"
+    ],
+    "atmosphere_supporting": [
+      "minimal",
+      "therapeutic",
+      "calm",
+      "contemplative"
+    ],
+    "architectural_elements": [
+      "clean_lines",
+      "natural_light",
+      "minimal_decoration"
+    ],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {
+      "stone": 0.9,
+      "wood": 0.75,
+      "glass": 0.5,
+      "linen": 0.6,
+      "bamboo": 0.5,
+      "paper": 0.54,
+      "tatami": 0.45
+    },
+    "dominant_material": "stone",
+    "dominant_lighting": null,
+    "conflicts_resolved": [],
+    "lighting_weights": {
+      "soft": 0.6,
+      "dimmed": 0.6,
+      "candle": 0.75,
+      "soft_diffused": 0.6,
+      "paper_shoji": 0.6,
+      "minimal": 0.6
+    }
+  },
+  "design_brief": {
+    "normalized_intent": "replace_object",
+    "inferred_style": "japandi",
+    "room_type": "bedroom",
+    "materials_primary": [
+      "oak",
+      "bamboo",
+      "washi paper",
+      "linen",
+      "matte ceramics",
+      "stone",
+      "wood",
+      "glass"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "soft natural daylight",
+      "warm ambient lighting",
+      "soft",
+      "dimmed",
+      "candle",
+      "soft_diffused",
+      "paper_shoji",
+      "minimal"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [
+      "serene"
+    ],
+    "atmosphere_supporting": [
+      "calm",
+      "balanced",
+      "zen",
+      "wabi-sabi",
+      "minimal",
+      "therapeutic",
+      "calm",
+      "contemplative",
+      "serene",
+      "minimal",
+      "therapeutic",
+      "calm",
+      "contemplative"
+    ],
+    "core_identity": [
+      "spa",
+      "japan",
+      "japandi"
+    ],
+    "secondary_identity": [
+      "Create a Japanese spa-inspired bedroom"
+    ],
+    "architectural_elements": [
+      "clean geometry",
+      "natural materials",
+      "minimal shadow lines",
+      "soft lighting",
+      "accent wall",
+      "clean_lines",
+      "natural_light",
+      "minimal_decoration",
+      "clean_lines",
+      "natural_light",
+      "minimal_decoration"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "spa",
+        "japan",
+        "japandi"
+      ],
+      "secondary_identity": [
+        "Create a Japanese spa-inspired bedroom"
+      ],
+      "materials_primary": [
+        "stone",
+        "wood",
+        "glass"
+      ],
+      "materials_secondary": [
+        "linen"
+      ],
+      "materials_accent": [
+        "bamboo",
+        "paper",
+        "tatami"
+      ],
+      "lighting_primary": [],
+      "lighting_secondary": [
+        "soft",
+        "dimmed",
+        "candle",
+        "soft_diffused",
+        "paper_shoji",
+        "minimal"
+      ],
+      "atmosphere_core": [
+        "serene"
+      ],
+      "atmosphere_supporting": [
+        "minimal",
+        "therapeutic",
+        "calm",
+        "contemplative"
+      ],
+      "architectural_elements": [
+        "clean_lines",
+        "natural_light",
+        "minimal_decoration"
+      ],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {
+        "stone": 0.9,
+        "wood": 0.75,
+        "glass": 0.5,
+        "linen": 0.6,
+        "bamboo": 0.5,
+        "paper": 0.54,
+        "tatami": 0.45
+      },
+      "dominant_material": "stone",
+      "dominant_lighting": null,
+      "conflicts_resolved": [],
+      "lighting_weights": {
+        "soft": 0.6,
+        "dimmed": 0.6,
+        "candle": 0.75,
+        "soft_diffused": 0.6,
+        "paper_shoji": 0.6,
+        "minimal": 0.6
+      }
+    },
+    "missing_information_filled": false,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 1.0
+    }
+  },
+  "final_prompt": "a beautiful modern low-profile platform bed, raw oak frame, simple beige linens, Create a Japanese spa-inspired bedroom, japandi style, design hierarchy — core identity weight=1.00: spa, japan, japandi | secondary identity: Create a Japanese spa-inspired bedroom | primary materials weight=0.85: stone, wood, glass | secondary materials weight=0.60: linen | accent materials weight=0.30: bamboo, paper, tatami | secondary lighting weight=0.50: soft, dimmed, candle, soft_diffused, paper_shoji, minimal | core atmosphere weight=0.90: serene | supporting atmosphere weight=0.40: minimal, therapeutic, calm, contemplative | architectural elements: clean_lines, natural_light, minimal_decoration, visual dominance — dominant material system: stone; dominant lighting system: candle, matching light oak, bamboo, paper shoji texture, linen, matte ceramics, seamless blend, natural lighting, perfect edges, photorealistic finish"
+}

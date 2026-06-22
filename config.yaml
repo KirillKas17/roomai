@@ -1,0 +1,83 @@
+app:
+  name: "roomai-engine"
+  version: "1.0.0-cloud"
+  debug: false
+  mock_mode: false # Режим заглушек ОТКЛЮЧЕН
+
+database:
+  # PRODUCTION: Use PostgreSQL. Example: "postgresql+asyncpg://user:pass@localhost/roomai"
+  url: "postgresql+asyncpg://postgres:postgres@postgres-master:5432/roomai"
+  replica_url: null
+  echo: false
+
+logging:
+  level: "INFO"
+  format: "json" # Облачный формат логов
+  file: "./logs/engine.log"
+  rotation: "100 MB"
+
+storage:
+  provider: "s3" # Переход на S3 хранилище
+  root: "./data"
+  s3:
+    bucket_name: "roomai-production-assets"
+    region_name: "ru-central1" # Yandex Cloud или AWS
+    endpoint_url: "https://storage.yandexcloud.net"
+
+queue:
+  provider: "celery" # Переход на распределенную очередь
+
+ollama:
+  enabled: false # В облаке используем внешние LLM
+
+llm:
+  provider: "openrouter"
+  openrouter:
+    # Downgrade from Opus ($15/M) to Haiku (~$0.25/M) for 60x cost reduction
+    model: "anthropic/claude-3-haiku"
+  fallback: "openrouter"
+
+generation:
+  strict_mask_mode: true
+  allow_text2img_in_edit: false
+  allow_local_generation: false
+  provider: "fal_ai"
+  device: "cuda"
+  precision: "fp16"
+  low_vram_mode: false
+  enable_sequential_cpu_offload: false
+  enable_cpu_offload: false
+  attention_slicing: false
+  # Disable rerolls in production or set to 1 to protect margins
+  enable_reroll: false
+  max_rerolls: 1
+  max_resolution: 1024
+  params:
+    steps: 25 # Reduced from 30 to save FAL.ai costs
+    cfg: 7.5
+
+vision:
+  provider: "cloud" # Или использование мощных моделей в контейнерах
+  enabled: true
+  sam_model_cfg: "sam2_hiera_l.yaml" # Большая модель для точности
+  sam_checkpoint: "models/sam2_hiera_large.pt"
+  segmentation_model: "nvidia/segformer-b5-finetuned-ade-640-640"
+
+redis:
+  enabled: true
+  host: "redis-master" # Имя сервиса в K8s/Docker
+  port: 6379
+  url: "redis://redis-master:6379/0"
+
+security:
+  admin_token: "ROOMAI_PROD_ADMIN_2026" # CHANGE THIS IN SECRETS MANAGER
+  jwt_secret: "replaceme-with-long-random-string-in-production"
+  cors_allow_origins:
+    - "https://app.roomai.com"
+    - "https://admin.roomai.com"
+
+limits:
+  max_upload_size_mb: 50
+  max_task_duration_sec: 300
+  max_concurrency: 500 # Увеличиваем лимиты для облака
+  rate_limit_max_req: 100

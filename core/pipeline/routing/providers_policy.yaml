@@ -1,0 +1,84 @@
+# RoomAI Production Control Plane Declarative Policy Config
+
+policy:
+  version: "1.0"
+  environment: "production"
+
+  # 1. GEOMETRY PRESERVATION GUARANTEE (SPATIAL GATE)
+  geometry:
+    strict_mode: true
+    required_signals:
+      - mask
+      - depth
+    fallback_allowed: false
+    enforce_min_controlnet_scale: 0.85
+    default_controlnet_scale: 0.95
+    cfg_scale_bounds:
+      min: 5.0
+      max: 7.5
+
+  # 2. COST BUDGET LIMITS (HARD CAPS IN USD)
+  cost_limits:
+    vision_layer: 0.002
+    llm_layer: 0.002
+    generation_layer: 0.020
+    session_limit: 0.030
+
+  # 3. LATENCY SLA (HARD LIMITS IN SECONDS)
+  latency_sla:
+    preview_limit: 2.5
+    final_limit: 8.0
+
+# 4. PROVIDER REGISTRY & FALLBACK CHAINS
+providers:
+  vision:
+    primary:
+      name: "fal_ai"
+      model: "fal-ai/yolov8"
+      cost_per_call: 0.00010
+      latency_p95: 0.15
+    secondary:
+      name: "fal_ai"
+      model: "fal-ai/sam2"
+      cost_per_call: 0.00070
+      latency_p95: 0.80
+    tertiary:
+      name: "fal_ai"
+      model: "fal-ai/depth-anything-v2"
+      cost_per_call: 0.00040
+      latency_p95: 0.45
+
+  llm:
+    primary:
+      name: "gemini"
+      model: "gemini-2.5-flash"
+      cost_per_token: 0.000000075
+      latency_p95: 0.35
+    fallback:
+      name: "gemini"
+      model: "gemini-2.5-pro"
+      cost_per_token: 0.000000300
+      latency_p95: 0.90
+
+  generation:
+    primary:
+      name: "fal_ai"
+      model: "fal-ai/controlnet/sdxl/depth"
+      cost_per_call: 0.0050
+      latency_p95: 3.50
+    fallback:
+      name: "replicate"
+      model: "replicate/sdxl-controlnet-depth"
+      cost_per_call: 0.0120
+      latency_p95: 4.80
+
+  storage:
+    primary:
+      name: "cloudflare_r2"
+      cost_per_gb: 0.015
+      latency_p95: 0.20
+
+  idempotency:
+    primary:
+      name: "upstash_redis"
+      ttl_seconds: 60

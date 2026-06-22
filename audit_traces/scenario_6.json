@@ -1,0 +1,248 @@
+{
+  "user_prompt": "Create an elegant bedroom for a wealthy family",
+  "design_brain_output": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [
+      "family"
+    ],
+    "emotion": [
+      "luxurious"
+    ],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "Create an elegant bedroom for a wealthy family",
+    "confidence": {
+      "lifestyle": 0.5,
+      "emotion": 0.5,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "normalized_concepts": {
+    "hospitality_inspiration": [],
+    "geographic_inspiration": []
+  },
+  "knowledge_enrichment": {
+    "room_type": "",
+    "style_hint": "luxury",
+    "lifestyle": [
+      "family"
+    ],
+    "emotion": [
+      "luxurious"
+    ],
+    "hospitality_inspiration": [],
+    "geographic_inspiration": [],
+    "luxury_level": "medium",
+    "materials": [],
+    "lighting": [],
+    "color_palette": [],
+    "architectural_language": [],
+    "atmosphere": [],
+    "design_goal": "Create an elegant bedroom for a wealthy family",
+    "confidence": {
+      "lifestyle": 0.5,
+      "emotion": 0.5,
+      "materials": 0.2,
+      "hospitality": 0.2
+    },
+    "hierarchical_data": {
+      "core_identity": [],
+      "secondary_identity": [],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {},
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": []
+    }
+  },
+  "hierarchy": {
+    "core_identity": [
+      "luxury"
+    ],
+    "secondary_identity": [
+      "luxurious",
+      "family",
+      "Create an elegant bedroom for a wealthy family"
+    ],
+    "materials_primary": [],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [],
+    "architectural_elements": [],
+    "stylistic_accents": []
+  },
+  "dominance": {
+    "visual_dominance": {
+      "core_identity": 1.0,
+      "materials_primary": 0.85,
+      "materials_secondary": 0.6,
+      "materials_accent": 0.3,
+      "lighting_primary": 0.95,
+      "lighting_secondary": 0.5,
+      "atmosphere_core": 0.9,
+      "atmosphere_supporting": 0.4
+    },
+    "material_weights": {},
+    "dominant_material": null,
+    "dominant_lighting": null,
+    "conflicts_resolved": [],
+    "lighting_weights": {}
+  },
+  "design_brief": {
+    "normalized_intent": "replace_object",
+    "inferred_style": "luxury",
+    "room_type": "bedroom",
+    "materials_primary": [
+      "calacatta marble",
+      "polished brass",
+      "rich velvet",
+      "dark walnut",
+      "silk"
+    ],
+    "materials_secondary": [],
+    "materials_accent": [],
+    "lighting_primary": [
+      "warm golden glow",
+      "dramatic accent lighting",
+      "sparkling reflection highlights",
+      "ambient",
+      "task",
+      "accent",
+      "statement",
+      "dimmable",
+      "warm",
+      "warm_tropical",
+      "filtered_sunlight",
+      "soft_ambient"
+    ],
+    "lighting_secondary": [],
+    "atmosphere_core": [],
+    "atmosphere_supporting": [
+      "elegant",
+      "exclusive",
+      "high end",
+      "grandiose",
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "relaxed",
+      "tropical",
+      "professional",
+      "welcoming",
+      "efficient",
+      "curated",
+      "intimate",
+      "design_forward",
+      "resort",
+      "relaxed",
+      "tropical"
+    ],
+    "core_identity": [
+      "luxury"
+    ],
+    "secondary_identity": [
+      "luxurious",
+      "family",
+      "Create an elegant bedroom for a wealthy family"
+    ],
+    "architectural_elements": [
+      "elegant symmetry",
+      "grandiose proportions",
+      "rich layered composition",
+      "soft lighting",
+      "accent wall"
+    ],
+    "stylistic_accents": [],
+    "composition_rules": [
+      "balanced composition",
+      "natural focal points"
+    ],
+    "hierarchy_data": {
+      "core_identity": [
+        "luxury"
+      ],
+      "secondary_identity": [
+        "luxurious",
+        "family",
+        "Create an elegant bedroom for a wealthy family"
+      ],
+      "materials_primary": [],
+      "materials_secondary": [],
+      "materials_accent": [],
+      "lighting_primary": [],
+      "lighting_secondary": [],
+      "atmosphere_core": [],
+      "atmosphere_supporting": [],
+      "architectural_elements": [],
+      "stylistic_accents": []
+    },
+    "dominance_map": {
+      "visual_dominance": {
+        "core_identity": 1.0,
+        "materials_primary": 0.85,
+        "materials_secondary": 0.6,
+        "materials_accent": 0.3,
+        "lighting_primary": 0.95,
+        "lighting_secondary": 0.5,
+        "atmosphere_core": 0.9,
+        "atmosphere_supporting": 0.4
+      },
+      "material_weights": {},
+      "dominant_material": null,
+      "dominant_lighting": null,
+      "conflicts_resolved": [],
+      "lighting_weights": {}
+    },
+    "missing_information_filled": false,
+    "semantic_confidence_scores": {
+      "style_confidence": 0.8,
+      "room_confidence": 1.0
+    }
+  },
+  "final_prompt": "a beautiful modern grandiose bed, tall tufted velvet headboard, silk sheets, Create an elegant bedroom for a wealthy family, luxury style, design hierarchy — core identity weight=1.00: luxury | secondary identity: luxurious, family, Create an elegant bedroom for a wealthy family, matching calacatta marble, polished brass, velvet upholstery, dark walnut wood, silk, seamless blend, natural lighting, perfect edges, photorealistic finish"
+}

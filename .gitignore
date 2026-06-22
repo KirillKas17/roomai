@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project Specific
+/data/
+/logs/
+/models/
+/.cache/
+*.db
+*.db-journal
+.env
+config_local.yaml
+
+# Temporary
+tmp/
+temp/
+
+# JS Dependencies
+node_modules/
+
+# Next.js Build Cache
+.next/
+
+# Test Cache and Coverage
+.pytest_cache/
+.coverage
+
+# Large Model Weights
+*.pt

@@ -1,0 +1,38 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Wiitendo U';
+  font-style: normal;
+  font-weight: 500;
+  src: local('Wiitendo U'), local('Wiitendo U Medium'),
+    url('https://db.onlinewebfonts.com/t/6f6edff7b673f1206c4b8751204c2b5b.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/6f6edff7b673f1206c4b8751204c2b5b.woff') format('woff'),
+    url('https://db.onlinewebfonts.com/t/6f6edff7b673f1206c4b8751204c2b5b.ttf') format('truetype');
+}
+
+body {
+  font-family: 'Inter', system_ui, sans-serif;
+}
+
+.phone-frame {
+  box-shadow: 
+    0 0 0 12px #111,
+    0 0 0 14px #1f1f1f,
+    0 60px 140px -30px rgba(0, 0, 0, 0.95),
+    0 0 90px -20px rgba(59, 130, 246, 0.35);
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth scroll + cinematic feel */
+html {
+  scroll-behavior: smooth;
+}

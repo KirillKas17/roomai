@@ -1,0 +1,885 @@
+--- FILE STATUSES ---
+alembic/env.py: ACTIVE
+alembic/versions/b94335018756_initial_schema.py: ACTIVE
+api/__init__.py: DEAD
+api/dto/__init__.py: DEAD
+api/dto/mobile.py: ACTIVE
+api/dto/models.py: ACTIVE
+api/dto/products.py: ACTIVE
+api/middleware/geometry_validation.py: ACTIVE
+api/middleware/telemetry.py: ACTIVE
+api/middleware/yc_hardening.py: ACTIVE
+api/routes/__init__.py: ACTIVE
+api/routes/debug.py: ACTIVE
+api/routes/health.py: ACTIVE
+api/routes/logs.py: ACTIVE
+api/routes/mobile.py: ACTIVE
+api/routes/product_discovery.py: ACTIVE
+api/routes/products.py: ACTIVE
+api/routes/projects.py: ACTIVE
+api/routes/sessions.py: ACTIVE
+api/routes/system.py: ACTIVE
+api/routes/tasks.py: ACTIVE
+api/routes/upload.py: ACTIVE
+api/routes/versions.py: ACTIVE
+api/routes/vision.py: ACTIVE
+audit_design_intelligence.py: DEAD
+audit_direct_providers.py: ACTIVE
+audit_full.py: DEAD
+audit_ic_light_standalone.py: DEAD
+audit_part1.py: DEAD
+audit_phase12.py: DEAD
+audit_steps_2_4.py: DEAD
+benchmark_providers.py: DEAD
+compare_styles.py: ACTIVE
+core/__init__.py: ACTIVE
+core/cache/__init__.py: ACTIVE
+core/cache/service.py: ACTIVE
+core/config/__init__.py: ACTIVE
+core/config/loader.py: ACTIVE
+core/config/manager.py: ACTIVE
+core/critic/__init__.py: ACTIVE
+core/critic/artifact_critic.py: ACTIVE
+core/critic/design_critic.py: ACTIVE
+core/critic/geometry_critic.py: ACTIVE
+core/critic/lighting_critic.py: ACTIVE
+core/critic/object_critic.py: ACTIVE
+core/critic/reroll_orchestrator.py: ACTIVE
+core/database/__init__.py: ACTIVE
+core/database/models.py: ACTIVE
+core/database/repositories/checkpoint_repository.py: ACTIVE
+core/database/repositories/event_repository.py: ACTIVE
+core/database/repositories/product_repository.py: ACTIVE
+core/database/repositories/session_repository.py: ACTIVE
+core/database/repository.py: ACTIVE
+core/database/session.py: ACTIVE
+core/database/version_repository.py: ACTIVE
+core/design_reasoning/layout_reasoner.py: ACTIVE
+core/design_reasoning/semantic_style_reasoner.py: ACTIVE
+core/events/__init__.py: ACTIVE
+core/events/dispatcher.py: ACTIVE
+core/events/event_bus.py: ACTIVE
+core/exceptions/__init__.py: ACTIVE
+core/exceptions/base.py: ACTIVE
+core/generation/__init__.py: ACTIVE
+core/generation/execution_planner.py: ACTIVE
+core/generation/gpu_runtime_state.py: ACTIVE
+core/generation/gpu_scheduler.py: ACTIVE
+core/generation/image_processing/mask_processor.py: ACTIVE
+core/generation/image_processing/service.py: ACTIVE
+core/generation/incremental_engine.py: ACTIVE
+core/generation/inference_reservation.py: ACTIVE
+core/generation/lifecycle_manager.py: ACTIVE
+core/generation/model_manager.py: ACTIVE
+core/generation/operations.py: ACTIVE
+core/generation/presets.py: ACTIVE
+core/generation/profile_manager.py: ACTIVE
+core/generation/runtime_cache.py: ACTIVE
+core/generation/session_manager.py: ACTIVE
+core/generation/vram_orchestrator.py: ACTIVE
+core/generation/vram_stabilizer.py: ACTIVE
+core/knowledge/concept_normalizer.py: ACTIVE
+core/knowledge/knowledge_base.py: ACTIVE
+core/knowledge/knowledge_enricher.py: ACTIVE
+core/knowledge/scene_dominance_engine.py: ACTIVE
+core/knowledge/semantic_deduplicator.py: ACTIVE
+core/knowledge/semantic_hierarchy_engine.py: ACTIVE
+core/logging/__init__.py: ACTIVE
+core/logging/logger.py: ACTIVE
+core/materials/material_reasoner.py: ACTIVE
+core/observability/__init__.py: ACTIVE
+core/observability/metrics.py: ACTIVE
+core/observability/metrics_registry.py: ACTIVE
+core/observability/runtime_telemetry.py: ACTIVE
+core/observability/structured_logger.py: ACTIVE
+core/observability/tracing_runtime.py: ACTIVE
+core/pipeline/__init__.py: ACTIVE
+core/pipeline/context.py: ACTIVE
+core/pipeline/crash_recovery.py: ACTIVE
+core/pipeline/executor.py: ACTIVE
+core/pipeline/routing/contracts.py: ACTIVE
+core/pipeline/routing/observability.py: ACTIVE
+core/pipeline/routing/policy_engine.py: ACTIVE
+core/pipeline/routing/scheduler.py: ACTIVE
+core/pipeline/routing/simulator.py: ACTIVE
+core/pipeline/runtime_job_graph.py: ACTIVE
+core/pipeline/stages/__init__.py: ACTIVE
+core/pipeline/stages/base.py: ACTIVE
+core/pipeline/stages/complete.py: ACTIVE
+core/pipeline/stages/create_version.py: ACTIVE
+core/pipeline/stages/generation_stage.py: ACTIVE
+core/pipeline/stages/mask_prepare.py: ACTIVE
+core/pipeline/stages/postprocess.py: ACTIVE
+core/pipeline/stages/prepare_depth.py: ACTIVE
+core/pipeline/stages/preprocess.py: ACTIVE
+core/pipeline/stages/production_safety.py: ACTIVE
+core/pipeline/stages/prompt_parse.py: ACTIVE
+core/pipeline/stages/save_results.py: ACTIVE
+core/product_discovery/__init__.py: ACTIVE
+core/product_discovery/catalog.py: ACTIVE
+core/product_discovery/connectors.py: ACTIVE
+core/product_discovery/image_processor.py: ACTIVE
+core/product_discovery/interfaces.py: ACTIVE
+core/product_discovery/service.py: ACTIVE
+core/product_intelligence/__init__.py: ACTIVE
+core/product_intelligence/catalog.py: ACTIVE
+core/product_intelligence/composition.py: ACTIVE
+core/product_intelligence/interfaces.py: ACTIVE
+core/product_intelligence/learning.py: ACTIVE
+core/product_intelligence/manager.py: ACTIVE
+core/product_intelligence/matching.py: ACTIVE
+core/product_intelligence/ranking.py: ACTIVE
+core/product_intelligence/ranking_v2.py: ACTIVE
+core/product_intelligence/revenue.py: ACTIVE
+core/product_intelligence/style.py: ACTIVE
+core/product_intelligence/visual_matching.py: ACTIVE
+core/providers/__init__.py: ACTIVE
+core/providers/claude_design_reasoner.py: ACTIVE
+core/providers/design_reasoner_provider.py: ACTIVE
+core/providers/gemini_design_reasoner.py: ACTIVE
+core/providers/health_manager.py: ACTIVE
+core/providers/ollama_design_reasoner.py: ACTIVE
+core/providers/openai_design_reasoner.py: ACTIVE
+core/providers/openrouter_design_reasoner.py: ACTIVE
+core/providers/registry.py: ACTIVE
+core/queue/__init__.py: ACTIVE
+core/queue/base.py: ACTIVE
+core/queue/celery_app.py: ACTIVE
+core/queue/celery_queue.py: ACTIVE
+core/queue/distributed_executor.py: ACTIVE
+core/queue/heartbeat_manager.py: ACTIVE
+core/queue/manager.py: ACTIVE
+core/queue/task_claiming.py: ACTIVE
+core/queue/worker_pool.py: ACTIVE
+core/queue/worker_runtime.py: ACTIVE
+core/router/__init__.py: ACTIVE
+core/router/auto_prompt_builder.py: ACTIVE
+core/router/commands.py: ACTIVE
+core/router/delta_engine.py: ACTIVE
+core/router/design_llm_brain.py: ACTIVE
+core/router/intent_expansion_layer.py: ACTIVE
+core/router/intent_router.py: ACTIVE
+core/router/model_router.py: ACTIVE
+core/router/object_tracking.py: ACTIVE
+core/router/presets.py: ACTIVE
+core/router/projection_engine.py: ACTIVE
+core/router/prompt_composer.py: ACTIVE
+core/router/prompt_templates.py: ACTIVE
+core/router/renderers/__init__.py: ACTIVE
+core/router/renderers/base.py: ACTIVE
+core/router/renderers/flux.py: ACTIVE
+core/router/renderers/gpt.py: ACTIVE
+core/router/renderers/imagen.py: ACTIVE
+core/router/renderers/legacy.py: ACTIVE
+core/router/renderers/sdxl.py: ACTIVE
+core/router/room_program.py: ACTIVE
+core/router/scene_aware_prompt_augmenter.py: ACTIVE
+core/router/scene_specification.py: ACTIVE
+core/router/scene_specification_builder.py: ACTIVE
+core/router/service.py: ACTIVE
+core/router/style_profile.py: ACTIVE
+core/router/video_specification.py: ACTIVE
+core/runtime/lifecycle_manager.py: ACTIVE
+core/runtime/mobile_sync.py: ACTIVE
+core/scene_analysis/__init__.py: ACTIVE
+core/scene_analysis/analyzer.py: ACTIVE
+core/scene_analysis/reference_analyzer.py: ACTIVE
+core/scene_analysis/reflection_detector.py: ACTIVE
+core/scene_analysis/scene_classifier_provider.py: ACTIVE
+core/scene_analysis/scene_graph.py: ACTIVE
+core/scene_analysis/scene_graph_engine.py: ACTIVE
+core/scene_analysis/scene_graph_validator.py: ACTIVE
+core/scene_analysis/scene_inference.py: ACTIVE
+core/scene_analysis/scene_object_registry.py: ACTIVE
+core/scene_analysis/structural_detector.py: ACTIVE
+core/scene_analysis/transformation_intelligence.py: ACTIVE
+core/security/__init__.py: ACTIVE
+core/security/validator.py: ACTIVE
+core/storage/__init__.py: ACTIVE
+core/storage/artifact_lifecycle.py: ACTIVE
+core/storage/artifact_registry.py: ACTIVE
+core/storage/asset_manager.py: ACTIVE
+core/storage/asset_storage_adapter.py: ACTIVE
+core/storage/garbage_collector.py: ACTIVE
+core/storage/service.py: ACTIVE
+core/utils/translator.py: ACTIVE
+core/versioning/__init__.py: ACTIVE
+core/versioning/service.py: ACTIVE
+core/vision/__init__.py: ACTIVE
+core/vision/masking/service.py: ACTIVE
+developer_debug_visualizer.py: TEST ONLY
+main.py: ACTIVE
+migration_manager.py: ACTIVE
+providers/__init__.py: DEAD
+providers/generation/__init__.py: ACTIVE
+providers/generation/base.py: ACTIVE
+providers/generation/controlnet_provider.py: ACTIVE
+providers/generation/diffusers_provider.py: ACTIVE
+providers/generation/external_api_provider.py: ACTIVE
+providers/generation/fal_provider.py: ACTIVE
+providers/generation/flux_provider.py: ACTIVE
+providers/generation/horde_provider.py: ACTIVE
+providers/generation/huggingface_provider.py: ACTIVE
+providers/generation/ic_light_provider.py: ACTIVE
+providers/generation/juggernaut_provider.py: ACTIVE
+providers/generation/local_basic_provider.py: ACTIVE
+providers/generation/openrouter_provider.py: ACTIVE
+providers/generation/realvis_provider.py: ACTIVE
+providers/generation/sdxl_inpaint_provider.py: ACTIVE
+providers/llm/__init__.py: DEAD
+providers/llm/base.py: ACTIVE
+providers/llm/fallback_provider.py: ACTIVE
+providers/llm/ollama_provider.py: ACTIVE
+providers/llm/openrouter_provider.py: ACTIVE
+providers/provider_registry.py: ACTIVE
+providers/provider_runtime.py: ACTIVE
+providers/storage/__init__.py: DEAD
+providers/storage/base.py: ACTIVE
+providers/storage/local_provider.py: ACTIVE
+providers/storage/s3_provider.py: TEST ONLY
+providers/vision/__init__.py: ACTIVE
+providers/vision/base.py: ACTIVE
+providers/vision/depth_provider.py: ACTIVE
+providers/vision/object_detection/yolo_provider.py: ACTIVE
+providers/vision/sam_provider.py: ACTIVE
+providers/vision/scene_classifier_provider.py: ACTIVE
+providers/vision/segmentation_provider.py: ACTIVE
+providers/vision/style_provider.py: ACTIVE
+run_audit.py: DEAD
+run_end_to_end.py: DEAD
+scratch_analyze_generation_stage.py: ACTIVE
+scratch_check_gpu.py: DEAD
+scratch_check_tables.py: DEAD
+scratch_extract_reroll_generation_stage.py: ACTIVE
+scratch_extract_routing.py: DEAD
+scratch_extract_routing2.py: DEAD
+scratch_find_calls.py: DEAD
+scratch_find_compositor.py: ACTIVE
+scratch_find_reroll_calls.py: ACTIVE
+scratch_find_variants.py: DEAD
+scratch_forensic_audit_v2.py: ACTIVE
+scratch_forensic_metrics_v2.py: ACTIVE
+scratch_generate_deep_audit.py: DEAD
+scratch_list_models.py: ACTIVE
+scratch_openrouter_audit.py: DEAD
+scratch_populate_catalog.py: ACTIVE
+scratch_run_forensic_investigation.py: ACTIVE
+scratch_simulate_prompt.py: DEAD
+scratch_simulate_segformer_unload.py: DEAD
+scratch_smoke_test.py: DEAD
+scratch_test_fal.py: DEAD
+scratch_test_hf.py: DEAD
+scratch_test_hf_all_models.py: ACTIVE
+scratch_test_hf_inpaint.py: DEAD
+scratch_test_hf_t2i.py: DEAD
+scratch_test_openrouter.py: DEAD
+scratch_test_or_image.py: DEAD
+scripts/ai_selftest.py: DEAD
+scripts/check_environment.py: DEAD
+scripts/compile_final_report.py: ACTIVE
+scripts/compile_prompt_report.py: ACTIVE
+scripts/debug_network.py: DEAD
+scripts/enrichment_audit.py: DEAD
+scripts/gpu_debug.py: DEAD
+scripts/init_project.py: DEAD
+scripts/migrate_db.py: DEAD
+scripts/model_audit.py: DEAD
+scripts/phase153_validation.py: ACTIVE
+scripts/phase154_benchmark.py: DEAD
+scripts/phase166_validation.py: ACTIVE
+scripts/phase16_test.py: DEAD
+scripts/phase17_validation.py: ACTIVE
+scripts/phase18_validation.py: ACTIVE
+scripts/quick_audit.py: DEAD
+scripts/quick_test.py: DEAD
+scripts/reset_data.py: ACTIVE
+scripts/run_intent_audit.py: DEAD
+scripts/run_production_audit.py: ACTIVE
+scripts/run_prompt_quality_audit.py: DEAD
+scripts/run_runtime_validation.py: ACTIVE
+scripts/run_validation.py: ACTIVE
+scripts/run_visual_benchmark.py: DEAD
+scripts/run_visual_validation.py: ACTIVE
+scripts/runtime_validator.py: ACTIVE
+scripts/start_dev.py: DEAD
+scripts/test_hf_connection.py: ACTIVE
+scripts/test_ollama.py: DEAD
+scripts/test_product_discovery.py: DEAD
+scripts/test_proxy_direct.py: ACTIVE
+scripts/trace_audit.py: DEAD
+scripts/validate_design_brain.py: DEAD
+scripts/validate_llm_brain.py: DEAD
+test_horde_connection.py: ACTIVE
+tests/api/test_health.py: DEAD
+tests/api/test_security.py: DEAD
+tests/api/test_vision_routes.py: ACTIVE
+tests/conftest.py: DEAD
+tests/core/generation/test_adaptive_feathering.py: ACTIVE
+tests/core/generation/test_crop_inpaint.py: ACTIVE
+tests/core/generation/test_editing_sessions.py: ACTIVE
+tests/core/generation/test_execution_profiles.py: ACTIVE
+tests/core/generation/test_scene_operations.py: ACTIVE
+tests/core/storage/test_garbage_collector.py: ACTIVE
+tests/core/test_config.py: ACTIVE
+tests/core/test_interactive_editing.py: ACTIVE
+tests/core/test_model_manager_runtime.py: ACTIVE
+tests/core/test_mvp_hardening.py: ACTIVE
+tests/core/test_pipeline.py: ACTIVE
+tests/core/test_prompt_refactor.py: ACTIVE
+tests/core/test_router.py: ACTIVE
+tests/core/test_scene_inference.py: ACTIVE
+tests/core/test_version_repository.py: ACTIVE
+tests/providers/test_diffusers_provider.py: ACTIVE
+tests/providers/test_health_and_openrouter.py: DEAD
+tests/providers/test_local_basic_provider.py: ACTIVE
+tests/providers/test_sam_cache.py: DEAD
+tests/providers/test_storage_providers.py: DEAD
+tests/test_end_to_end_loop.py: DEAD
+tests/test_failure_injection.py: ACTIVE
+tests/test_geometry_enforcement.py: DEAD
+tests/test_long_session_stabilization.py: ACTIVE
+tests/test_mobile_api.py: DEAD
+tests/test_p0_features.py: ACTIVE
+tests/test_p1_visual_intelligence.py: DEAD
+tests/test_p25_hardening.py: DEAD
+tests/test_p35_runtime_isolation.py: ACTIVE
+tests/test_p3_semantic_runtime.py: ACTIVE
+tests/test_p4_distributed_runtime.py: ACTIVE
+tests/test_production_suite.py: ACTIVE
+tests/test_rpil.py: DEAD
+tests/test_version_restore.py: ACTIVE
+tests/validation/test_design_intelligence.py: ACTIVE
+tests/validation/test_failures.py: ACTIVE
+tests/validation/test_modern_generation.py: ACTIVE
+tests/validation/test_phase2_scenarios.py: ACTIVE
+tests/validation/test_pipelines.py: ACTIVE
+tests/validation/test_reasoning_engine.py: ACTIVE
+tests/validation/test_stability_stress.py: ACTIVE
+trace_style_path.py: DEAD
+validate_intent_expansion.py: ACTIVE
+validate_phase13_final.py: DEAD
+validate_phase13_full.py: DEAD
+validate_prompt_composer.py: ACTIVE
+verify_ic_light.py: DEAD
+verify_images.py: DEAD
+verify_phase13.py: DEAD
+
+--- DEAD CLASSES ---
+Class: AddObjectCommand in core/router/commands.py:101 (Refs: 2)
+Class: AddOperationRequest in api/routes/sessions.py:33 (Refs: 1)
+Class: AppFeatures in core/config/manager.py:14 (Refs: 1)
+Class: ApplyStyleCommand in core/router/commands.py:205 (Refs: 2)
+Class: AttributeMatchResult in core/product_intelligence/visual_matching.py:78 (Refs: 1)
+Class: BackgroundArtifactSystem in core/storage/artifact_lifecycle.py:10 (Refs: 1)
+Class: BackpressureScheduler in core/pipeline/routing/scheduler.py:7 (Refs: 2)
+Class: BaseDeltaOperation in core/router/delta_engine.py:27 (Refs: 1)
+Class: BaseEventBus in core/events/event_bus.py:35 (Refs: 1)
+Class: BaseExecutionStrategy in core/generation/execution_planner.py:75 (Refs: 1)
+Class: BaseSceneOperation in core/generation/operations.py:11 (Refs: 1)
+Class: BaseSessionRepository in core/database/repositories/session_repository.py:14 (Refs: 1)
+Class: BotDetector in core/product_intelligence/ranking_v2.py:823 (Refs: 1)
+Class: BoundingBox2D in core/router/scene_specification.py:48 (Refs: 2)
+Class: CatalogItemAttributesDTO in api/dto/products.py:4 (Refs: 2)
+Class: CausalUpliftModel in core/product_intelligence/ranking_v2.py:417 (Refs: 2)
+Class: CausalUpliftReconciler in core/product_intelligence/ranking_v2.py:840 (Refs: 1)
+Class: CommandLog in core/router/scene_specification.py:107 (Refs: 1)
+Class: CommandRequest in api/routes/sessions.py:58 (Refs: 1)
+Class: CommandType in core/router/scene_specification.py:97 (Refs: 1)
+Class: ConstraintsSchema in core/scene_analysis/transformation_intelligence.py:23 (Refs: 1)
+Class: ContractCompatibilityLayer in core/pipeline/routing/contracts.py:76 (Refs: 1)
+Class: CrashRecoveryEngine in core/pipeline/crash_recovery.py:14 (Refs: 1)
+Class: CreateSessionRequest in api/routes/sessions.py:30 (Refs: 1)
+Class: CropInpaintStrategy in core/generation/execution_planner.py:91 (Refs: 2)
+Class: DeepLTRRanker in core/product_intelligence/ranking_v2.py:466 (Refs: 2)
+Class: DeltaOperationType in core/router/delta_engine.py:17 (Refs: 1)
+Class: DesignDimension in core/router/intent_expansion_layer.py:25 (Refs: 0)
+Class: DeveloperDebugVisualizer in developer_debug_visualizer.py:9 (Refs: 1)
+Class: EditMode in api/dto/models.py:48 (Refs: 2)
+Class: EventBusAdapter in core/events/event_bus.py:13 (Refs: 1)
+Class: ExecutionContext in api/dto/models.py:101 (Refs: 0)
+Class: ExecutionIntent in core/generation/execution_planner.py:32 (Refs: 2)
+Class: FallbackCatalogItem in core/product_intelligence/matching.py:102 (Refs: 1)
+Class: FeedbackBatchBuffer in core/product_intelligence/learning.py:22 (Refs: 1)
+Class: FullFrameStrategy in core/generation/execution_planner.py:113 (Refs: 2)
+Class: IdempotencyManager in core/pipeline/stages/production_safety.py:101 (Refs: 1)
+Class: ImageProcessor in core/generation/image_processing/service.py:4 (Refs: 0)
+Class: InferencePipelineOrchestrator in core/product_intelligence/ranking_v2.py:854 (Refs: 1)
+Class: InferenceReservation in core/generation/inference_reservation.py:6 (Refs: 2)
+Class: IntentActionSchema in core/scene_analysis/transformation_intelligence.py:30 (Refs: 1)
+Class: JSONFormatter in core/observability/structured_logger.py:8 (Refs: 1)
+Class: JobNode in core/pipeline/runtime_job_graph.py:15 (Refs: 1)
+Class: KeyframeDeltaSpecification in core/router/video_specification.py:5 (Refs: 1)
+Class: KnowledgeEnricher in core/knowledge/knowledge_enricher.py:10 (Refs: 9)
+Class: LLMIntentSchema in core/scene_analysis/transformation_intelligence.py:38 (Refs: 1)
+Class: LearnedRoomCompatibilityModel in core/product_intelligence/ranking_v2.py:393 (Refs: 2)
+Class: LifecycleState in api/dto/models.py:17 (Refs: 0)
+Class: LightingProfile in core/scene_analysis/scene_graph.py:36 (Refs: 2)
+Class: LiveTelemetryTracker in core/pipeline/routing/observability.py:7 (Refs: 2)
+Class: LocalStorageService in core/storage/service.py:11 (Refs: 0)
+Class: MLMonitoringSystem in core/product_intelligence/ranking_v2.py:730 (Refs: 2)
+Class: MaskDTO in api/dto/models.py:68 (Refs: 0)
+Class: MaskService in core/vision/masking/service.py:6 (Refs: 0)
+Class: MaterialProfile in core/scene_analysis/scene_graph.py:28 (Refs: 2)
+Class: MigrationManager in migration_manager.py:9 (Refs: 1)
+Class: MobileSyncCoordinator in core/runtime/mobile_sync.py:8 (Refs: 2)
+Class: MockAttributeExtractor in core/product_intelligence/catalog.py:234 (Refs: 4)
+Class: MockCLIPProvider in core/product_intelligence/catalog.py:83 (Refs: 4)
+Class: ModelRouter in core/router/model_router.py:8 (Refs: 0)
+Class: MoveObjectCommand in core/router/commands.py:126 (Refs: 2)
+Class: MoveObjectOperation in core/generation/operations.py:149 (Refs: 2)
+Class: ObjectDelta in core/router/delta_engine.py:31 (Refs: 1)
+Class: ObjectDetectionInput in api/routes/product_discovery.py:16 (Refs: 1)
+Class: ObjectProductLink in core/product_discovery/catalog.py:63 (Refs: 0)
+Class: ObjectRecommendationResponse in api/routes/product_discovery.py:41 (Refs: 1)
+Class: ObjectScene in core/product_discovery/catalog.py:42 (Refs: 0)
+Class: ObjectTrackingConfig in core/router/object_tracking.py:15 (Refs: 1)
+Class: ObjectTrackingMatch in core/router/object_tracking.py:6 (Refs: 1)
+Class: PipelineConfig in core/router/intent_router.py:17 (Refs: 1)
+Class: PolicySimulator in core/pipeline/routing/simulator.py:7 (Refs: 1)
+Class: ProductCatalog in core/product_discovery/catalog.py:10 (Refs: 0)
+Class: ProductResponse in api/routes/product_discovery.py:28 (Refs: 1)
+Class: ProductionFeatureStoreClient in core/product_intelligence/ranking_v2.py:808 (Refs: 2)
+Class: ProductionRoutingEngine in core/pipeline/stages/production_safety.py:130 (Refs: 1)
+Class: PromptPlanValidator in core/router/service.py:35 (Refs: 0)
+Class: PromptRouter in core/router/service.py:9 (Refs: 1)
+Class: ProvenanceInfo in core/scene_analysis/scene_graph.py:43 (Refs: 2)
+Class: ProviderOutputContract in core/pipeline/routing/contracts.py:49 (Refs: 0)
+Class: RecolorObjectCommand in core/router/commands.py:44 (Refs: 2)
+Class: RecolorObjectOperation in core/generation/operations.py:114 (Refs: 2)
+Class: RedisEventBus in core/events/event_bus.py:170 (Refs: 1)
+Class: RedisSessionRepository in core/database/repositories/session_repository.py:187 (Refs: 3)
+Class: ReferenceAnalyzer in core/scene_analysis/reference_analyzer.py:8 (Refs: 0)
+Class: RegisterClickRequest in api/routes/sessions.py:45 (Refs: 1)
+Class: RegisteredObject in core/scene_analysis/scene_object_registry.py:10 (Refs: 1)
+Class: RelightObjectCommand in core/router/commands.py:182 (Refs: 2)
+Class: RelightRegionOperation in core/generation/operations.py:188 (Refs: 2)
+Class: RemoveObjectCommand in core/router/commands.py:84 (Refs: 2)
+Class: RemoveObjectOperation in core/generation/operations.py:41 (Refs: 2)
+Class: ReplaceObjectCommand in core/router/commands.py:21 (Refs: 2)
+Class: ReplaceObjectOperation in core/generation/operations.py:79 (Refs: 2)
+Class: RequestSchemaV1 in core/pipeline/routing/contracts.py:5 (Refs: 2)
+Class: RequestSchemaV2 in core/pipeline/routing/contracts.py:61 (Refs: 1)
+Class: RerollDecision in core/critic/reroll_orchestrator.py:71 (Refs: 1)
+Class: ResponseSchemaV1 in core/pipeline/routing/contracts.py:38 (Refs: 0)
+Class: RestyleObjectCommand in core/router/commands.py:64 (Refs: 2)
+Class: RevisionDAG in core/router/scene_specification.py:117 (Refs: 1)
+Class: RevisionNode in core/router/scene_specification.py:111 (Refs: 1)
+Class: RoomLatentState in core/product_intelligence/ranking_v2.py:31 (Refs: 1)
+Class: RoomProgram in core/router/room_program.py:6 (Refs: 1)
+Class: RotateObjectCommand in core/router/commands.py:154 (Refs: 2)
+Class: RuntimeTelemetry in core/observability/runtime_telemetry.py:9 (Refs: 0)
+Class: S3StorageProvider in providers/storage/s3_provider.py:19 (Refs: 2)
+Class: SQLAlchemySessionRepository in core/database/repositories/session_repository.py:36 (Refs: 1)
+Class: SSEEventBuffer in api/routes/tasks.py:63 (Refs: 3)
+Class: SceneDominanceEngine in core/knowledge/scene_dominance_engine.py:48 (Refs: 4)
+Class: SceneGraphDTO in api/dto/products.py:63 (Refs: 2)
+Class: SceneGraphObjectDTO in api/dto/products.py:21 (Refs: 2)
+Class: SceneGraphObjectInput in core/product_intelligence/matching.py:22 (Refs: 0)
+Class: SceneObjectData in core/scene_analysis/scene_graph_engine.py:12 (Refs: 2)
+Class: SelectObjectRequest in api/routes/sessions.py:51 (Refs: 1)
+Class: SemanticDeduplicator in core/knowledge/semantic_deduplicator.py:7 (Refs: 4)
+Class: SemanticHierarchyEngine in core/knowledge/semantic_hierarchy_engine.py:19 (Refs: 5)
+Class: Settings in core/config/loader.py:8 (Refs: 1)
+Class: SimpleInpaintRequest in api/routes/debug.py:33 (Refs: 1)
+Class: SpanContext in core/observability/tracing_runtime.py:9 (Refs: 1)
+Class: StorageException in core/exceptions/base.py:24 (Refs: 0)
+Class: StructuredLoggerWrapper in core/observability/structured_logger.py:50 (Refs: 0)
+Class: StyleProfile in core/router/style_profile.py:5 (Refs: 1)
+Class: TracingRuntime in core/observability/tracing_runtime.py:30 (Refs: 1)
+Class: URLUploadRequest in api/routes/upload.py:14 (Refs: 1)
+Class: UncertaintyPredictor in core/product_intelligence/ranking_v2.py:433 (Refs: 2)
+Class: UnreachableVisitor in scratch_generate_deep_audit.py:53 (Refs: 1)
+Class: UserEmbeddingProfile in core/product_intelligence/ranking_v2.py:21 (Refs: 1)
+Class: VideoSpecification in core/router/video_specification.py:16 (Refs: 0)
+Class: VisualDriftDetector in core/pipeline/stages/generation_stage.py:24 (Refs: 2)
+Class: WorkerPool in core/queue/worker_pool.py:9 (Refs: 0)
+Class: WorkerRuntime in core/queue/worker_runtime.py:15 (Refs: 2)
+
+--- DEAD FUNCTIONS ---
+Function: _apply_env_overrides in core/config/loader.py:26 (Refs: 1)
+Function: _build_sse_payload in api/routes/tasks.py:28 (Refs: 2)
+Function: _extract_palette_hex in core/scene_analysis/scene_inference.py:65 (Refs: 1)
+Function: _first_present in core/product_intelligence/visual_matching.py:324 (Refs: 1)
+Function: _get in core/product_intelligence/ranking_v2.py:663 (Refs: 1)
+Function: _merge_mask_arrays in core/pipeline/stages/mask_prepare.py:25 (Refs: 1)
+Function: _move_tensors in providers/vision/sam_provider.py:170 (Refs: 1)
+Function: _refine_with_sam in core/product_intelligence/visual_matching.py:153 (Refs: 1)
+Function: _resize_mask_array in core/pipeline/stages/mask_prepare.py:16 (Refs: 1)
+Function: _resolve_source_image in api/routes/product_discovery.py:10 (Refs: 1)
+Function: _save_image_to_temp_path in core/product_intelligence/visual_matching.py:146 (Refs: 1)
+Function: _update in core/product_intelligence/ranking_v2.py:719 (Refs: 1)
+Function: add_no_cache_headers in main.py:231 (Refs: 0)
+Function: add_operation in api/routes/sessions.py:359 (Refs: 0)
+Function: analyze_more_forensic_v2 in scratch_forensic_metrics_v2.py:6 (Refs: 1)
+Function: anonymize_session in api/routes/products.py:55 (Refs: 2)
+Function: apply_background_removal in core/product_intelligence/visual_matching.py:189 (Refs: 1)
+Function: apply_visual_consistency_filter in core/product_intelligence/matching.py:137 (Refs: 1)
+Function: asyncio_is_coroutine in providers/provider_runtime.py:92 (Refs: 1)
+Function: build_deep_audit in scratch_generate_deep_audit.py:6 (Refs: 1)
+Function: calculate_clip_similarity in core/critic/reroll_orchestrator.py:21 (Refs: 1)
+Function: calculate_ips_weight in core/product_intelligence/ranking_v2.py:134 (Refs: 1)
+Function: calculate_ssim in scripts/run_visual_validation.py:7 (Refs: 1)
+Function: check_environment in scripts/check_environment.py:4 (Refs: 1)
+Function: check_extraction in audit_design_intelligence.py:58 (Refs: 1)
+Function: check_generation_provider in scripts/runtime_validator.py:139 (Refs: 1)
+Function: check_gpu in scripts/runtime_validator.py:47 (Refs: 1)
+Function: check_horde in scripts/runtime_validator.py:93 (Refs: 1)
+Function: check_ollama in scripts/runtime_validator.py:72 (Refs: 1)
+Function: check_python_deps in scripts/runtime_validator.py:22 (Refs: 1)
+Function: check_sam_model in scripts/runtime_validator.py:117 (Refs: 1)
+Function: check_signal_in_text in scripts/run_intent_audit.py:110 (Refs: 1)
+Function: check_system in scripts/runtime_validator.py:11 (Refs: 1)
+Function: classify_prompt in scripts/validate_design_brain.py:102 (Refs: 1)
+Function: commit_session in api/routes/sessions.py:493 (Refs: 0)
+Function: compose_room_shopping_list in api/routes/products.py:174 (Refs: 1)
+Function: compute_debiased_feedback_boost in core/product_intelligence/ranking.py:109 (Refs: 1)
+Function: create_app in main.py:214 (Refs: 2)
+Function: create_mobile_task in api/routes/mobile.py:98 (Refs: 0)
+Function: create_project in api/routes/projects.py:14 (Refs: 0)
+Function: create_tables in core/queue/celery_app.py:124 (Refs: 1)
+Function: debug_gpu in scripts/gpu_debug.py:6 (Refs: 1)
+Function: delete_project in api/routes/projects.py:60 (Refs: 0)
+Function: detect_objects in api/routes/vision.py:250 (Refs: 2)
+Function: do_run_migrations in alembic/env.py:70 (Refs: 1)
+Function: edit_task in api/routes/tasks.py:384 (Refs: 0)
+Function: ensure_dummy_assets in scripts/run_visual_benchmark.py:22 (Refs: 1)
+Function: ensure_test_image in scripts/run_runtime_validation.py:105 (Refs: 3)
+Function: estimate_conversion_probability in core/product_intelligence/ranking_v2.py:257 (Refs: 2)
+Function: execute_command in api/routes/sessions.py:296 (Refs: 0)
+Function: execute_scenarios in scripts/run_production_audit.py:63 (Refs: 1)
+Function: expand_bbox in core/product_intelligence/visual_matching.py:117 (Refs: 1)
+Function: export_project in api/routes/tasks.py:425 (Refs: 0)
+Function: find_files_after_run in audit_phase12.py:86 (Refs: 1)
+Function: find_trace_by_prompt in scripts/compile_prompt_report.py:22 (Refs: 1)
+Function: find_word_in_files in scratch_find_reroll_calls.py:3 (Refs: 3)
+Function: get_cold_start_bonus in core/product_intelligence/ranking.py:149 (Refs: 1)
+Function: get_contextual_bandit_bonus in core/product_intelligence/ranking_v2.py:145 (Refs: 2)
+Function: get_cos_sim in core/product_intelligence/ranking.py:241 (Refs: 1)
+Function: get_db_read in core/database/session.py:69 (Refs: 0)
+Function: get_last_logs in api/routes/logs.py:29 (Refs: 0)
+Function: get_local_fallback_candidates in core/product_intelligence/matching.py:114 (Refs: 1)
+Function: get_mobile_task_status in api/routes/mobile.py:167 (Refs: 0)
+Function: get_project in api/routes/projects.py:46 (Refs: 0)
+Function: get_project_versions in api/routes/versions.py:14 (Refs: 0)
+Function: get_session_for_task in core/events/dispatcher.py:71 (Refs: 1)
+Function: get_session_helper in api/routes/sessions.py:66 (Refs: 1)
+Function: get_structured_logger in core/observability/structured_logger.py:28 (Refs: 1)
+Function: get_tables in scratch_check_tables.py:11 (Refs: 1)
+Function: get_task in api/routes/tasks.py:373 (Refs: 0)
+Function: get_template in core/router/prompt_templates.py:9 (Refs: 0)
+Function: get_version_lineage in api/routes/versions.py:31 (Refs: 0)
+Function: get_vram_usage in providers/generation/ic_light_provider.py:59 (Refs: 1)
+Function: has_any in core/knowledge/scene_dominance_engine.py:188 (Refs: 1)
+Function: ingest_product in api/routes/products.py:32 (Refs: 1)
+Function: init_project in scripts/init_project.py:4 (Refs: 1)
+Function: init_worker_env in core/queue/celery_app.py:40 (Refs: 1)
+Function: list_projects in api/routes/projects.py:33 (Refs: 0)
+Function: load_config in core/config/loader.py:34 (Refs: 3)
+Function: load_mask_array in api/routes/vision.py:157 (Refs: 1)
+Function: load_mask_b64 in api/routes/vision.py:370 (Refs: 1)
+Function: make_mock_product_url in api/routes/products.py:20 (Refs: 2)
+Function: optimize_mobile_mask in api/routes/mobile.py:217 (Refs: 0)
+Function: pixel_diff in verify_phase13.py:36 (Refs: 1)
+Function: populate in scratch_populate_catalog.py:188 (Refs: 1)
+Function: process_image in api/routes/mobile.py:55 (Refs: 1)
+Function: process_outputs in api/routes/vision.py:204 (Refs: 1)
+Function: prometheus_metrics in main.py:315 (Refs: 0)
+Function: rank_by_ltr_model in core/product_intelligence/ranking_v2.py:291 (Refs: 2)
+Function: receive in api/middleware/geometry_validation.py:29 (Refs: 2)
+Function: record_feedback in api/routes/products.py:239 (Refs: 1)
+Function: redo_last_action in api/routes/sessions.py:430 (Refs: 0)
+Function: register_click in api/routes/sessions.py:109 (Refs: 0)
+Function: remove_all in core/knowledge/scene_dominance_engine.py:196 (Refs: 1)
+Function: render_overlay in api/routes/sessions.py:155 (Refs: 1)
+Function: reset_data in scripts/reset_data.py:5 (Refs: 1)
+Function: restore_session_version in api/routes/sessions.py:446 (Refs: 0)
+Function: roomai_exception_handler in main.py:264 (Refs: 0)
+Function: run_ai_horde in benchmark_providers.py:50 (Refs: 1)
+Function: run_async_migrations in alembic/env.py:77 (Refs: 1)
+Function: run_audit in scripts/run_intent_audit.py:142 (Refs: 3)
+Function: run_benchmark in scripts/run_visual_benchmark.py:48 (Refs: 2)
+Function: run_deepinfra in benchmark_providers.py:135 (Refs: 1)
+Function: run_fal in benchmark_providers.py:173 (Refs: 1)
+Function: run_forensic_audit_v2 in scratch_forensic_audit_v2.py:6 (Refs: 1)
+Function: run_gemini in benchmark_providers.py:247 (Refs: 1)
+Function: run_huggingface in benchmark_providers.py:212 (Refs: 1)
+Function: run_inference in providers/generation/ic_light_provider.py:76 (Refs: 1)
+Function: run_investigation in scratch_run_forensic_investigation.py:10 (Refs: 1)
+Function: run_migrations_offline in alembic/env.py:46 (Refs: 1)
+Function: run_migrations_online in alembic/env.py:95 (Refs: 1)
+Function: run_prompt_audit in scripts/run_prompt_quality_audit.py:89 (Refs: 1)
+Function: run_scenario in verify_phase13.py:89 (Refs: 3)
+Function: run_single_scenario in audit_phase12.py:101 (Refs: 1)
+Function: run_trace in scripts/trace_audit.py:20 (Refs: 1)
+Function: run_validation in scripts/validate_design_brain.py:121 (Refs: 4)
+Function: safe_text in validate_prompt_composer.py:16 (Refs: 1)
+Function: score_attributes in core/product_intelligence/matching.py:52 (Refs: 1)
+Function: score_visual_quality in scripts/run_visual_validation.py:36 (Refs: 1)
+Function: segment_image in api/routes/vision.py:93 (Refs: 1)
+Function: semantic_map in api/routes/vision.py:327 (Refs: 1)
+Function: setup_test_image in verify_phase13.py:57 (Refs: 1)
+Function: shape_match_score in core/product_intelligence/visual_matching.py:302 (Refs: 1)
+Function: simple_inpaint in api/routes/debug.py:56 (Refs: 1)
+Function: ssim_approx in verify_ic_light.py:82 (Refs: 1)
+Function: start_backend in scripts/start_dev.py:5 (Refs: 1)
+Function: stream_logs in api/routes/logs.py:9 (Refs: 0)
+Function: stream_session in api/routes/sessions.py:594 (Refs: 0)
+Function: stream_task in api/routes/tasks.py:125 (Refs: 0)
+Function: trace_style_path in trace_style_path.py:12 (Refs: 2)
+Function: trigger_garbage_collector in api/routes/system.py:48 (Refs: 0)
+Function: undo_last_action in api/routes/sessions.py:394 (Refs: 0)
+Function: universal_exception_handler in main.py:284 (Refs: 0)
+Function: update_session_helper in api/routes/sessions.py:77 (Refs: 1)
+Function: upgrade in alembic/versions/b94335018756_initial_schema.py:21 (Refs: 1)
+Function: upload_file in api/routes/upload.py:43 (Refs: 0)
+Function: upload_mask in api/routes/upload.py:70 (Refs: 0)
+Function: upload_mobile_image in api/routes/mobile.py:34 (Refs: 0)
+Function: upload_reference in api/routes/upload.py:90 (Refs: 0)
+Function: upload_url in api/routes/upload.py:110 (Refs: 0)
+Function: validation_exception_handler in main.py:249 (Refs: 0)
+Function: verify_ic_light_direct in audit_steps_2_4.py:193 (Refs: 1)
+Function: verify_sync in core/storage/asset_storage_adapter.py:119 (Refs: 1)
+Function: warmup_uploaded_image in api/routes/upload.py:17 (Refs: 1)
+Function: write_sync in core/storage/asset_storage_adapter.py:79 (Refs: 1)
+
+--- DEAD METHODS ---
+Method: AIHordeProvider._headers in providers/generation/horde_provider.py:60
+Method: AIHordeProvider._image_to_base64 in providers/generation/horde_provider.py:67
+Method: AIHordeProvider._mask_to_base64 in providers/generation/horde_provider.py:84
+Method: AIHordeProvider._submit_job in providers/generation/horde_provider.py:92
+Method: AIHordeProvider._wait_for_result in providers/generation/horde_provider.py:115
+Method: AIHordeProvider._download_or_decode in providers/generation/horde_provider.py:157
+Method: ArtifactRegistry.get_artifact in core/storage/artifact_registry.py:46
+Method: ArtifactRegistry.list_task_artifacts in core/storage/artifact_registry.py:52
+Method: ArtifactRegistry.bind_to_version in core/storage/artifact_registry.py:58
+Method: AssetManager.save_bytes in core/storage/asset_manager.py:102
+Method: AssetManager.save_bytes_async in core/storage/asset_manager.py:113
+Method: AssetManager.get_asset in core/storage/asset_manager.py:117
+Method: AssetManager.sync_to_cloud_async in core/storage/asset_manager.py:150
+Method: BackgroundArtifactSystem.enforce_ttl in core/storage/artifact_lifecycle.py:18
+Method: BackgroundArtifactSystem.enforce_lru in core/storage/artifact_lifecycle.py:43
+Method: BackgroundArtifactSystem.clean_unused_dag_branches in core/storage/artifact_lifecycle.py:92
+Method: BackgroundArtifactSystem.clear_latent_cache in core/storage/artifact_lifecycle.py:129
+Method: BackpressureScheduler.acquire_execution_slot in core/pipeline/routing/scheduler.py:27
+Method: BackpressureScheduler.release_execution_slot in core/pipeline/routing/scheduler.py:53
+Method: BackpressureScheduler.get_balanced_provider in core/pipeline/routing/scheduler.py:60
+Method: BaseExecutionStrategy.evaluate_score in core/generation/execution_planner.py:77
+Method: BaseExecutionStrategy.build_intent in core/generation/execution_planner.py:84
+Method: BotDetector.detect_fraud in core/product_intelligence/ranking_v2.py:827
+Method: CausalUpliftModel.predict_uplift in core/product_intelligence/ranking_v2.py:422
+Method: CausalUpliftReconciler.attribute_conversion in core/product_intelligence/ranking_v2.py:844
+Method: CheckpointRepository.invalidate_checkpoints in core/database/repositories/checkpoint_repository.py:34
+Method: CheckpointRepository.get_all_active_checkpoints in core/database/repositories/checkpoint_repository.py:42
+Method: ConfigManager._load_all in core/config/manager.py:37
+Method: ConfigManager._deep_merge in core/config/manager.py:81
+Method: ContractCompatibilityLayer.migrate_v1_to_v2 in core/pipeline/routing/contracts.py:81
+Method: CrashRecoveryEngine.save_checkpoint in core/pipeline/crash_recovery.py:16
+Method: CrashRecoveryEngine.clean_orphan_artifacts in core/pipeline/crash_recovery.py:67
+Method: CropInpaintStrategy.evaluate_score in core/generation/execution_planner.py:92
+Method: CropInpaintStrategy.build_intent in core/generation/execution_planner.py:98
+Method: DeepLTRRanker.rank_deep in core/product_intelligence/ranking_v2.py:476
+Method: DesignLLMBrain._get_provider in core/router/design_llm_brain.py:23
+Method: DeveloperDebugVisualizer.visualize in developer_debug_visualizer.py:15
+Method: EditingSession.apply_operation in core/generation/session_manager.py:69
+Method: EditingSession.rollback_to_revision in core/generation/session_manager.py:87
+Method: EditingSessionManager.orphan_cleanup in core/generation/session_manager.py:192
+Method: EditingSessionManager.start_cleanup_worker in core/generation/session_manager.py:242
+Method: EditingSessionManager.stop_cleanup_worker in core/generation/session_manager.py:250
+Method: EditingSessionManager._cleanup_stale_sessions_loop in core/generation/session_manager.py:254
+Method: EventBusAdapter.acknowledge in core/events/event_bus.py:30
+Method: ExecutionFeatures.validate_mask_area in core/generation/execution_planner.py:19
+Method: ExecutionFeatures.validate_bbox_aspect in core/generation/execution_planner.py:26
+Method: ExecutionIntent.validate_region_mode in core/generation/execution_planner.py:41
+Method: ExecutionIntent.validate_resolution in core/generation/execution_planner.py:48
+Method: ExecutionIntent.validate_padding in core/generation/execution_planner.py:55
+Method: ExecutionIntent.validate_mask_policy in core/generation/execution_planner.py:62
+Method: ExecutionIntent.validate_compute_budget in core/generation/execution_planner.py:69
+Method: ExecutionProfileManager.set_active_profile in core/generation/profile_manager.py:78
+Method: FalAIProvider._poll_task_completion in providers/generation/fal_provider.py:48
+Method: FalAIProvider._resize_if_needed in providers/generation/fal_provider.py:136
+Method: FeedbackBatchBuffer.start_loop in core/product_intelligence/learning.py:54
+Method: FeedbackBatchBuffer.force_flush in core/product_intelligence/learning.py:65
+Method: FeedbackBatchBuffer._periodic_flush_loop in core/product_intelligence/learning.py:69
+Method: FeedbackBatchBuffer._flush_internal in core/product_intelligence/learning.py:75
+Method: FullFrameStrategy.evaluate_score in core/generation/execution_planner.py:114
+Method: FullFrameStrategy.build_intent in core/generation/execution_planner.py:120
+Method: GPUScheduler._schedule_loop in core/generation/gpu_scheduler.py:80
+Method: GenerationStage._run_variant in core/pipeline/stages/generation_stage.py:190
+Method: GenerationStage.select_preview_resolution in core/pipeline/stages/generation_stage.py:250
+Method: GenerationStage._is_edit_task in core/pipeline/stages/generation_stage.py:277
+Method: GenerationStage._has_geometry_signal in core/pipeline/stages/generation_stage.py:280
+Method: GenerationStage._final_provider_key in core/pipeline/stages/generation_stage.py:285
+Method: GenerationStage._final_provider_allowed in core/pipeline/stages/generation_stage.py:308
+Method: GenerationStage._preview_provider_allowed in core/pipeline/stages/generation_stage.py:317
+Method: GenerationStage._validate_generation_constraints in core/pipeline/stages/generation_stage.py:326
+Method: GenerationStage._check_stale in core/pipeline/stages/generation_stage.py:367
+Method: GenerationStage._get_dirty_crop_box in core/pipeline/stages/generation_stage.py:411
+Method: HeartbeatManager._loop in core/queue/heartbeat_manager.py:34
+Method: HuggingFaceProvider._resolve_api_key in providers/generation/huggingface_provider.py:54
+Method: HuggingFaceProvider._build_client in providers/generation/huggingface_provider.py:67
+Method: HuggingFaceProvider._parse_error_body in providers/generation/huggingface_provider.py:73
+Method: HuggingFaceProvider._extension_for_content_type in providers/generation/huggingface_provider.py:82
+Method: HuggingFaceProvider._query_api in providers/generation/huggingface_provider.py:89
+Method: HuggingFaceProvider._save_image in providers/generation/huggingface_provider.py:159
+Method: IdempotencyManager.acquire_lock in core/pipeline/stages/production_safety.py:111
+Method: IdempotencyManager.release_lock in core/pipeline/stages/production_safety.py:124
+Method: ImageProcessor.normalize_image in core/generation/image_processing/service.py:17
+Method: InMemoryEventBus.acknowledge in core/events/event_bus.py:87
+Method: InferencePipelineOrchestrator.rank in core/product_intelligence/ranking_v2.py:861
+Method: InferencePipelineOrchestrator.fallback_ranking in core/product_intelligence/ranking_v2.py:895
+Method: InferenceReservation.__aenter__ in core/generation/inference_reservation.py:18
+Method: InferenceReservation.__aexit__ in core/generation/inference_reservation.py:23
+Method: IntentExpansionLayer._normalize_intent in core/router/intent_expansion_layer.py:296
+Method: IntentExpansionLayer._infer_style in core/router/intent_expansion_layer.py:306
+Method: IntentExpansionLayer._normalize_room in core/router/intent_expansion_layer.py:317
+Method: IntentExpansionLayer._detect_missing_info in core/router/intent_expansion_layer.py:328
+Method: IntentExpansionLayer._style_confidence in core/router/intent_expansion_layer.py:337
+Method: IntentExpansionLayer._room_confidence in core/router/intent_expansion_layer.py:347
+Method: KnowledgeBase._load_domains in core/knowledge/knowledge_base.py:21
+Method: KnowledgeBase._validate_domain in core/knowledge/knowledge_base.py:35
+Method: KnowledgeBase.get_domains in core/knowledge/knowledge_base.py:55
+Method: KnowledgeEnricher.enrich in core/knowledge/knowledge_enricher.py:15
+Method: KnowledgeEnricher._merge_enrichment in core/knowledge/knowledge_enricher.py:53
+Method: KnowledgeEnricher._log_enrichment in core/knowledge/knowledge_enricher.py:60
+Method: LearnedRoomCompatibilityModel.predict_compatibility in core/product_intelligence/ranking_v2.py:401
+Method: LiveTelemetryTracker.track_step in core/pipeline/routing/observability.py:23
+Method: LiveTelemetryTracker.get_task_summary in core/pipeline/routing/observability.py:49
+Method: LocalStorageService._init_base_dir in core/storage/service.py:16
+Method: LocalStorageService.get_project_path in core/storage/service.py:21
+Method: LocalStorageService.resolve_asset_path in core/storage/service.py:63
+Method: LocalStorageService.get_full_path in core/storage/service.py:66
+Method: MLMonitoringSystem.track_prediction in core/product_intelligence/ranking_v2.py:743
+Method: MLMonitoringSystem.calculate_entropy in core/product_intelligence/ranking_v2.py:752
+Method: MLMonitoringSystem.detect_drift in core/product_intelligence/ranking_v2.py:761
+Method: MaskProcessor.subtract_mask in core/generation/image_processing/mask_processor.py:43
+Method: MaskProcessor.soften_mask in core/generation/image_processing/mask_processor.py:92
+Method: MaskProcessor.rle_decode in core/generation/image_processing/mask_processor.py:191
+Method: MaskProcessor.rle_encode in core/generation/image_processing/mask_processor.py:225
+Method: MaskProcessor.frequency_blend in core/generation/image_processing/mask_processor.py:270
+Method: MaskService.process_mask in core/vision/masking/service.py:8
+Method: MaskService.calculate_mask_area in core/vision/masking/service.py:26
+Method: MetricsCollector.record_provider_call in core/observability/metrics.py:47
+Method: MetricsRegistry.record_inference_latency in core/observability/metrics_registry.py:26
+Method: MetricsRegistry.record_queue_wait_time in core/observability/metrics_registry.py:33
+Method: MetricsRegistry.record_vram_fragmentation in core/observability/metrics_registry.py:38
+Method: MetricsRegistry.record_reroll_count in core/observability/metrics_registry.py:43
+Method: MetricsRegistry.record_stale_rejection_rate in core/observability/metrics_registry.py:49
+Method: MetricsRegistry.record_preview_coalescing_efficiency in core/observability/metrics_registry.py:60
+Method: MetricsRegistry.record_cache_hit_ratio in core/observability/metrics_registry.py:66
+Method: MetricsRegistry.record_gpu_residency_time in core/observability/metrics_registry.py:79
+Method: MigrationManager.initialize_database in migration_manager.py:11
+Method: MobileSyncCoordinator.generate_snapshot in core/runtime/mobile_sync.py:10
+Method: MobileSyncCoordinator.generate_delta_sync in core/runtime/mobile_sync.py:39
+Method: MobileSyncCoordinator.bandwidth_aware_payload in core/runtime/mobile_sync.py:63
+Method: MobileSyncCoordinator.optimistic_client_merge in core/runtime/mobile_sync.py:90
+Method: ModelLifecycleManager._sync_profile_limits in core/generation/lifecycle_manager.py:43
+Method: ModelLifecycleManager.get_precision in core/generation/lifecycle_manager.py:59
+Method: ModelLifecycleManager.get_model_tier in core/generation/lifecycle_manager.py:132
+Method: ModelLifecycleManager.cleanup_fragmentation in core/generation/lifecycle_manager.py:201
+Method: ModelLifecycleManager.handle_oom_emergency in core/generation/lifecycle_manager.py:212
+Method: ModelLifecycleManager._idle_eviction_loop in core/generation/lifecycle_manager.py:270
+Method: ModelManager._resolve_device in core/generation/model_manager.py:41
+Method: ModelManager._is_cuda_runtime in core/generation/model_manager.py:50
+Method: ModelManager._cuda_device_index in core/generation/model_manager.py:53
+Method: ModelManager._is_fp16_blacklisted_gpu in core/generation/model_manager.py:59
+Method: ModelManager._select_torch_dtype in core/generation/model_manager.py:93
+Method: ModelManager.get_controlnet in core/generation/model_manager.py:113
+Method: ModelRouter.get_renderer in core/router/model_router.py:9
+Method: ObjectTrackingEngine.calculate_spatial_score in core/router/object_tracking.py:36
+Method: ObjectTrackingEngine.calculate_visual_score in core/router/object_tracking.py:81
+Method: ObjectTrackingEngine.calculate_semantic_score in core/router/object_tracking.py:102
+Method: OfflineTranslator._translate_locally in core/utils/translator.py:378
+Method: OfflineTranslator._translate_online in core/utils/translator.py:392
+Method: OllamaDesignReasoner._query_ollama in core/providers/ollama_design_reasoner.py:92
+Method: OllamaDesignReasoner._retry_fallback in core/providers/ollama_design_reasoner.py:107
+Method: OllamaDesignReasoner._parse_json_response in core/providers/ollama_design_reasoner.py:121
+Method: OllamaDesignReasoner._extract_field in core/providers/ollama_design_reasoner.py:171
+Method: OllamaDesignReasoner._extract_array in core/providers/ollama_design_reasoner.py:180
+Method: OllamaDesignReasoner._infer_luxury_level in core/providers/ollama_design_reasoner.py:189
+Method: OllamaDesignReasoner._validate_confidence in core/providers/ollama_design_reasoner.py:199
+Method: OllamaDesignReasoner._rule_based_fallback in core/providers/ollama_design_reasoner.py:213
+Method: OllamaDesignReasoner._log_trace in core/providers/ollama_design_reasoner.py:242
+Method: OnlineFeatureStore._execute_redis_with_retry in core/product_intelligence/ranking_v2.py:636
+Method: OpenRouterGenerationProvider._save_image_from_b64 in providers/generation/openrouter_provider.py:51
+Method: PipelineExecutor._handle_error in core/pipeline/executor.py:219
+Method: PolicyEngine._load_policy in core/pipeline/routing/policy_engine.py:28
+Method: PolicyEngine.get_routing_targets in core/pipeline/routing/policy_engine.py:69
+Method: PolicySimulator.simulate_pipeline in core/pipeline/routing/simulator.py:13
+Method: PostgreSQLEventBus.acknowledge in core/events/event_bus.py:143
+Method: PostgreSQLEventBus._poll_db_loop in core/events/event_bus.py:146
+Method: ProductDiscoveryService._score_product in core/product_discovery/service.py:61
+Method: ProductDiscoveryService._deduplicate_products in core/product_discovery/service.py:94
+Method: ProductRepository.get_catalog_items_by_category in core/database/repositories/product_repository.py:50
+Method: ProductRepository._row_to_catalog_item in core/database/repositories/product_repository.py:56
+Method: ProductRepository.get_all_catalog_items in core/database/repositories/product_repository.py:124
+Method: ProductRepository.delete_catalog_item in core/database/repositories/product_repository.py:129
+Method: ProductRepository.get_product_feedback_history in core/database/repositories/product_repository.py:160
+Method: ProductRepository.get_all_feedback in core/database/repositories/product_repository.py:178
+Method: ProductionFeatureStoreClient.get_online_features in core/product_intelligence/ranking_v2.py:814
+Method: ProductionFeatureStoreClient.write_offline_log in core/product_intelligence/ranking_v2.py:817
+Method: ProductionRoutingEngine.validate_request_bounds in core/pipeline/stages/production_safety.py:151
+Method: PromptComposer.build_negative_prompt in core/router/prompt_composer.py:54
+Method: PromptComposer.resolve_style_conflicts in core/router/prompt_composer.py:129
+Method: PromptComposer._format_hierarchy_layer in core/router/prompt_composer.py:154
+Method: PromptComposer._format_dominance_layer in core/router/prompt_composer.py:189
+Method: PromptRouter.route_prompt in core/router/service.py:13
+Method: ProviderHealthManager.get_cooldown_remaining in core/providers/health_manager.py:74
+Method: ProviderRegistry.check_health in core/providers/registry.py:49
+Method: RedisEventBus.acknowledge in core/events/event_bus.py:223
+Method: RedisSessionRepository._get_client in core/database/repositories/session_repository.py:195
+Method: RedisSessionRepository._update_in_memory in core/database/repositories/session_repository.py:259
+Method: ReferenceAnalyzer.analyze_reference in core/scene_analysis/reference_analyzer.py:12
+Method: RequestSchemaV1.validate_spatial_gate in core/pipeline/routing/contracts.py:18
+Method: RuntimeCache._generate_key in core/generation/runtime_cache.py:28
+Method: RuntimeCache.set_latents in core/generation/runtime_cache.py:84
+Method: RuntimeCache.get_latents in core/generation/runtime_cache.py:87
+Method: RuntimeProvider.healthcheck in providers/provider_runtime.py:24
+Method: RuntimeProviderRegistry.load_all in providers/provider_registry.py:35
+Method: RuntimeProviderRegistry.unload_all in providers/provider_registry.py:39
+Method: RuntimeTelemetry.get_system_status in core/observability/runtime_telemetry.py:14
+Method: SQLAlchemySessionRepository._to_db in core/database/repositories/session_repository.py:40
+Method: SQLAlchemySessionRepository._to_model in core/database/repositories/session_repository.py:62
+Method: SSEEventBuffer.get_bus in api/routes/tasks.py:71
+Method: SSEEventBuffer.get_events_since in api/routes/tasks.py:92
+Method: SceneAnalyzer._generate_recommendations in core/scene_analysis/analyzer.py:68
+Method: SceneDominanceEngine.compute_dominance in core/knowledge/scene_dominance_engine.py:52
+Method: SceneDominanceEngine._extract_hospitality in core/knowledge/scene_dominance_engine.py:117
+Method: SceneDominanceEngine._extract_geographic in core/knowledge/scene_dominance_engine.py:125
+Method: SceneDominanceEngine._weight_materials in core/knowledge/scene_dominance_engine.py:133
+Method: SceneDominanceEngine._resolve_conflicts in core/knowledge/scene_dominance_engine.py:169
+Method: SceneGraphEngine._calculate_heuristics in core/scene_analysis/scene_graph_engine.py:55
+Method: SceneObjectRegistry._calculate_iou in core/scene_analysis/scene_object_registry.py:34
+Method: SceneObjectRegistry._calculate_centroid_distance in core/scene_analysis/scene_object_registry.py:49
+Method: SceneObjectRegistry._calculate_cosine_similarity in core/scene_analysis/scene_object_registry.py:54
+Method: SemanticConceptNormalizer._word_in_text in core/knowledge/concept_normalizer.py:86
+Method: SemanticDeduplicator.deduplicate in core/knowledge/semantic_deduplicator.py:11
+Method: SemanticDeduplicator.deduplicate_hierarchy in core/knowledge/semantic_deduplicator.py:21
+Method: SemanticDeduplicator._collapse_materials in core/knowledge/semantic_deduplicator.py:44
+Method: SemanticDeduplicator._deduplicate_exact in core/knowledge/semantic_deduplicator.py:71
+Method: SemanticDeduplicator._deduplicate_list_unique in core/knowledge/semantic_deduplicator.py:81
+Method: SemanticDeduplicator._log_hierarchy in core/knowledge/semantic_deduplicator.py:87
+Method: SemanticHierarchyEngine._normalize_hospitality in core/knowledge/semantic_hierarchy_engine.py:108
+Method: StorageGarbageCollector._normalize_path in core/storage/garbage_collector.py:118
+Method: StylePreset.to_prompt_segment in core/router/presets.py:17
+Method: TaskClaimingManager._claim_task_impl in core/queue/task_claiming.py:31
+Method: TaskQueue.cancel_stale_previews in core/queue/manager.py:23
+Method: TaskQueue.coalesce_project_previews in core/queue/manager.py:90
+Method: TaskQueue._recover_orphaned_tasks in core/queue/manager.py:229
+Method: TaskQueue._update_task_in_db in core/queue/manager.py:254
+Method: TracingRuntime.span in core/observability/tracing_runtime.py:47
+Method: TransformationIntelligence._parse_intent_with_llm in core/scene_analysis/transformation_intelligence.py:65
+Method: TransformationIntelligence._run_degraded_fallback in core/scene_analysis/transformation_intelligence.py:182
+Method: TransformationIntelligence._parse_intent_deterministically in core/scene_analysis/transformation_intelligence.py:289
+Method: UncertaintyPredictor.calculate_mc_dropout_variance in core/product_intelligence/ranking_v2.py:435
+Method: UnreachableVisitor.visit_FunctionDef in scratch_generate_deep_audit.py:57
+Method: UnreachableVisitor.visit_AsyncFunctionDef in scratch_generate_deep_audit.py:61
+Method: UnreachableVisitor.check_block in scratch_generate_deep_audit.py:65
+Method: VRAMOrchestrator.track_residency in core/generation/vram_orchestrator.py:39
+Method: VRAMOrchestrator.get_projected_vram in core/generation/vram_orchestrator.py:44
+Method: VRAMOrchestrator.calculate_pressure_scores in core/generation/vram_orchestrator.py:47
+Method: VRAMStabilizationController.record_telemetry in core/generation/vram_stabilizer.py:35
+Method: VRAMStabilizationController.check_fragmentation_and_clear in core/generation/vram_stabilizer.py:47
+Method: VisualDriftDetector.calculate_drift in core/pipeline/stages/generation_stage.py:28
+Method: WorkerPool._worker_loop in core/queue/worker_pool.py:23
+Method: WrappedRuntimeProvider.healthcheck in providers/provider_runtime.py:84
+Method: YCHardeningMiddleware._wake_next_waiter in api/middleware/yc_hardening.py:29

@@ -1,0 +1,44 @@
+{
+  "bali": {
+    "materials": ["teak", "bamboo", "natural_stone", "linen", "rattan"],
+    "colors": ["warm_neutrals", "tropical_greens", "ocean_blues", "sunset_oranges"],
+    "lighting": ["warm_tropical", "filtered_sunlight", "soft_ambient"],
+    "atmosphere": ["resort", "relaxed", "tropical"],
+    "architectural_characteristics": ["open_air", "thatched_roofs", "natural_materials", "indoor_outdoor"]
+  },
+  "japan": {
+    "materials": ["wood", "paper", "stone", "bamboo", "tatami"],
+    "colors": ["neutral_minerals", "black", "deep_red", "natural_browns"],
+    "lighting": ["soft_diffused", "paper_shoji", "minimal"],
+    "atmosphere": ["calm", "minimal", "contemplative"],
+    "architectural_characteristics": ["clean_lines", "engawa_transitions", "natural_materials"]
+  },
+  "scandinavia": {
+    "materials": ["light_wood", "wool", "linen", "leather", "glass"],
+    "colors": ["white", "light_gray", "soft_pastels", "natural_browns"],
+    "lighting": ["bright", "layered", "natural_maximization"],
+    "atmosphere": ["cozy", "bright", "minimal"],
+    "architectural_characteristics": ["clean_lines", "functional", "light_optimized"]
+  },
+  "alps": {
+    "materials": ["wood", "stone", "furs", "wool", "iron"],
+    "colors": ["forest_green", "mountain_browns", "snow_white", "wood_tones"],
+    "lighting": ["warm_firelight", "candle", "soft_ambient"],
+    "atmosphere": ["cozy", "rustic", "mountain"],
+    "architectural_characteristics": ["exposed_beams", "stone_walls", "steep_pitches"]
+  },
+  "mediterranean": {
+    "materials": ["stone", "stucco", "wood", "iron", "terra_cotta"],
+    "colors": ["terracotta", "olive_green", "sun_yellow", "azure_blue"],
+    "lighting": ["bright_sunlight", "outdoor", "warm_evening"],
+    "atmosphere": ["open_air", "relaxed", "sun_drenched"],
+    "architectural_characteristics": ["arches", "courtyards", "stucco_walls", "tile_floors"]
+  },
+  "tuscany": {
+    "materials": ["stone", "wood", "plaster", "iron", "terracotta"],
+    "colors": ["warm_earth", "sun_gold", "olive_green", "rust_red"],
+    "lighting": ["golden_hour", "warm_ambient", "outdoor_flow"],
+    "atmosphere": ["rustic_elegant", "warm", "countryside"],
+    "architectural_characteristics": ["stone_walls", "wood_beams", "arched_openings"]
+  }
+}

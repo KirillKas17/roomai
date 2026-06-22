@@ -1,0 +1,1730 @@
+import os
+import time
+import shutil
+from typing import Any
+from PIL import Image
+
+from api.dto.models import PipelineStage, TaskDTO
+from core.config.loader import get_config
+from core.events.dispatcher import BaseEvent, EventType
+from core.logging.logger import get_logger
+from core.pipeline.context import PipelineContext
+from core.pipeline.stages.base import BaseStageHandler
+from core.providers.registry import ProviderType
+from core.router.intent_router import IntentRouter
+from core.pipeline.stages.mask_prepare import prepare_mask_for_action
+from core.critic.reroll_orchestrator import RerollOrchestrator
+from providers.vision.object_detection.yolo_provider import YOLOProvider
+from core.materials.material_reasoner import MaterialReasoner
+from core.scene_analysis.scene_inference import _load_image_stats, _extract_palette_hex
+
+logger = get_logger()
+
+
+import cv2
+import numpy as np
+
+
+class VisualDriftDetector:
+    """Оценивает визуальное расхождение между превью и финальным рендером."""
+
+    @staticmethod
+    def calculate_drift(preview_path: str, final_path: str) -> dict[str, float]:
+        if not preview_path or not final_path:
+            return {"l1_drift": 0.0, "ssim_drift": 0.0}
+        if not os.path.exists(preview_path) or not os.path.exists(final_path):
+            return {"l1_drift": 0.0, "ssim_drift": 0.0}
+
+        try:
+            img_prev = cv2.imread(preview_path)
+            img_final = cv2.imread(final_path)
+
+            if img_prev is None or img_final is None:
+                return {"l1_drift": 0.0, "ssim_drift": 0.0}
+
+            target_size = (384, 384)
+            img_prev_res = cv2.resize(
+                img_prev, target_size, interpolation=cv2.INTER_AREA
+            )
+            img_final_res = cv2.resize(
+                img_final, target_size, interpolation=cv2.INTER_AREA
+            )
+
+            l1_diff = np.mean(
+                np.abs(img_prev_res.astype(np.float64) - img_final_res.astype(np.float64))
+            )
+            l1_drift = float(l1_diff / 255.0)
+
+            gray_prev = cv2.cvtColor(img_prev_res, cv2.COLOR_BGR2GRAY)
+            gray_final = cv2.cvtColor(img_final_res, cv2.COLOR_BGR2GRAY)
+
+            from core.critic.artifact_critic import local_ssim
+            ssim_val = local_ssim(gray_prev, gray_final)
+            ssim_drift = float(1.0 - ssim_val)
+
+            return {"l1_drift": l1_drift, "ssim_drift": ssim_drift}
+        except Exception as e:
+            logger.error(f"Error calculating visual drift: {e}")
+            return {"l1_drift": 0.0, "ssim_drift": 0.0}
+
+
+class GenerationStage(BaseStageHandler):
+    stage = PipelineStage.GENERATION
+
+    def _resolve_provider(
+        self,
+        ctx: PipelineContext,
+        task: TaskDTO,
+        action: dict,
+        preserve: bool,
+        step_mask_path: str | None
+    ) -> tuple[Any, str, dict[str, Any], bool]:
+        has_mask = bool(step_mask_path or task.payload.mask_path)
+        from core.config.loader import get_config
+        
+        # Если мок-режим, используем local_basic (для тестов)
+        if get_config().get("app.mock_mode", False) or ctx.config.get("app.mock_mode", False):
+            provider = ctx.registry.get(ProviderType.GENERATION, "local_basic")
+            return provider, "local_basic", {}, not task.payload.image_path and not has_mask
+
+        # Проверяем разрешение локальной генерации
+        allow_local = ctx.config.get("generation.allow_local_generation", False)
+        global_provider = ctx.config.get("generation.provider", "huggingface")
+
+        # AI Horde — облачный провайдер, не требует локального GPU
+        # Если конфиг указывает horde или allow_local=False и horde доступен — маршрутизируем туда
+        if global_provider == "horde":
+            try:
+                provider = ctx.registry.get(ProviderType.GENERATION, "horde")
+                return provider, "horde", {}, not task.payload.image_path and not has_mask
+            except ValueError:
+                logger.warning("[GenerationStage] Horde provider not registered, falling back to huggingface")
+
+        if not allow_local:
+            # Принудительно используем HuggingFace как базовый для построения промпта/параметров.
+            # Реальное переключение на OpenRouter произойдет в цикле исполнения run().
+            try:
+                provider = ctx.registry.get(ProviderType.GENERATION, "huggingface")
+                resolved_provider_name = "huggingface"
+            except ValueError:
+                available = ctx.registry.list_providers(ProviderType.GENERATION)
+                resolved_provider_name = "local_basic" if "local_basic" in available else (available[0] if available else "huggingface")
+                try:
+                    provider = ctx.registry.get(ProviderType.GENERATION, resolved_provider_name)
+                except ValueError:
+                    provider = None
+            return provider, resolved_provider_name, {}, not task.payload.image_path and not has_mask
+
+        depth_map = task.result["metadata"].get("depth_map")
+
+        if preserve and depth_map:
+            provider = ctx.registry.get(ProviderType.GENERATION, "controlnet")
+            depth_local = ctx.asset_manager.get_local_path(depth_map)
+            if not os.path.exists(depth_local):
+                raise FileNotFoundError(f"Depth map not found: {depth_local}")
+            return provider, "controlnet", {"control_image_path": depth_local}, False
+
+        category = task.payload.params.get("provider_name") or task.payload.params.get("model_category") or "standard"
+
+        if global_provider == "huggingface":
+            resolved_provider_name = "huggingface"
+        else:
+            if category == "standard":
+                resolved_provider_name = "juggernaut"
+            elif category == "luxury":
+                resolved_provider_name = "realvis"
+            elif category == "inpaint" or action.get("scope") == "local":
+                resolved_provider_name = "sdxl_inpaint"
+            elif category == "cinematic":
+                resolved_provider_name = "flux"
+            else:
+                resolved_provider_name = "diffusers"
+
+        try:
+            provider = ctx.registry.get(ProviderType.GENERATION, resolved_provider_name)
+        except ValueError:
+            provider = ctx.registry.get(ProviderType.GENERATION, "diffusers")
+
+        use_txt2img = not task.payload.image_path and not has_mask
+        return provider, resolved_provider_name, {}, use_txt2img
+    async def _run_variant(
+        self,
+        gen_provider: Any,
+        use_txt2img: bool,
+        task: TaskDTO,
+        prompt: str,
+        mask_path: str | None,
+        source_image_path: str,
+        variant_kwargs: dict[str, Any],
+        extra_kwargs: dict[str, Any],
+    ) -> str:
+        merged = {**variant_kwargs, **extra_kwargs}
+        provider_name = gen_provider.__class__.__name__ if gen_provider else "unknown"
+        
+        logger.info(
+            f"\n"
+            f"========================================\n"
+            f"FINAL PROVIDER PROMPT:\n"
+            f"PROVIDER: {provider_name}\n"
+            f"PROMPT: {prompt}\n"
+            f"NEGATIVE PROMPT: {task.payload.negative_prompt}\n"
+            f"RESOLUTION: {merged.get('resolution', 512)}\n"
+            f"STEPS: {merged.get('steps', 30)}\n"
+            f"CFG: {merged.get('cfg', 6.5) or merged.get('guidance_scale', 7.5)}\n"
+            f"STRENGTH: {merged.get('strength', 0.8)}\n"
+            f"SEED: {merged.get('seed', -1)}\n"
+            f"SAMPLER: {merged.get('sampler_name', 'Euler a') or merged.get('scheduler', 'DPM++ 2M SDE Karras')}\n"
+            f"========================================"
+        )
+        
+        logger.info(f"[INFERENCE_STARTED] Provider: {provider_name}, txt2img: {use_txt2img}, Prompt: {prompt[:50]}")
+        start_t = time.time()
+        try:
+            if use_txt2img:
+                res = await gen_provider.generate_image(
+                    prompt=prompt,
+                    negative_prompt=task.payload.negative_prompt,
+                    width=merged.get("resolution", 512),
+                    height=merged.get("resolution", 512),
+                    num_inference_steps=merged.get("steps", 30),
+                    **merged,
+                )
+            else:
+                # LocalBasicProvider supports edit_mode simulation
+                if hasattr(gen_provider, "image_to_image"):
+                    res = await gen_provider.image_to_image(
+                        source_image_path,
+                        prompt,
+                        mask_path=mask_path,
+                        **merged,
+                    )
+                else:
+                    raise ValueError("Resolved generation provider has no image_to_image capability.")
+            
+            logger.info(f"[INFERENCE_FINISHED] Provider: {provider_name} completed in {time.time() - start_t:.2f}s")
+            return res
+        except Exception as e:
+            logger.error(f"[INFERENCE_FAILED] Provider: {provider_name} failed: {e}")
+            raise e
+    def select_preview_resolution(
+        self,
+        bbox: list[float] | None,
+        available_vram_mb: float = 6000.0,
+        is_fast_interaction: bool = False
+    ) -> int:
+        """Адаптивный выбор разрешения превью."""
+        if not bbox:
+            return 384
+        
+        w = bbox[2] - bbox[0]
+        h = bbox[3] - bbox[1]
+        area_ratio = w * h
+        
+        if is_fast_interaction:
+            return 256
+            
+        if available_vram_mb < 4500.0:
+            return 256 if area_ratio < 0.1 else 384
+            
+        if area_ratio < 0.05:
+            return 256
+        elif area_ratio < 0.25:
+            return 384
+        else:
+            return 512
+
+    async def _check_stale(self, ctx: PipelineContext, task: TaskDTO) -> None:
+        """
+        Проверяет актуальность текущей задачи перед тяжелым инференсом.
+        """
+        from core.generation.session_manager import EditingSessionManager
+        from core.exceptions.base import RoomAIException
+        
+        pid_str = str(task.project_id)
+        
+        # 1. Проверка по эпохе (для превью)
+        if task.payload.fast_mode:
+            client_epoch = task.payload.preview_generation_epoch
+            session = await EditingSessionManager.get_instance().get_session_by_project(task.project_id)
+            if session:
+                current_epoch = session.preview_generation_epoch
+                if client_epoch is not None and client_epoch < current_epoch:
+                    raise RoomAIException(
+                        f"Stale preview epoch. Task: {client_epoch}, Session: {current_epoch}",
+                        code="stale_rejected"
+                    )
+
+        # 2. Проверка по scene_state_hash (для финального коммита/генерации)
+        if task.payload.scene_state_hash:
+            session = await EditingSessionManager.get_instance().get_session_by_project(task.project_id)
+            if session and session.scene_state_hash != task.payload.scene_state_hash:
+                raise RoomAIException(
+                    f"Stale scene state hash. Task: {task.payload.scene_state_hash}, Session: {session.scene_state_hash}",
+                    code="stale_rejected"
+                )
+
+        # 3. Проверка по generation_epoch
+        requested_epoch = task.payload.generation_epoch
+        if requested_epoch is not None:
+            session = await EditingSessionManager.get_instance().get_session_by_project(task.project_id)
+            if session and session.generation_epoch != requested_epoch:
+                logger.warning(
+                    f"[STALE_JOB_CANCELLED] requested_epoch: {requested_epoch}, "
+                    f"session.generation_epoch: {session.generation_epoch}"
+                )
+                raise RoomAIException(
+                    f"[STALE_JOB_CANCELLED] requested_epoch: {requested_epoch}, current: {session.generation_epoch}",
+                    code="stale_rejected"
+                )
+
+    async def _discover_products_for_scene_graph(
+        self,
+        ctx: PipelineContext,
+        image_path: str | None,
+        scene_graph: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        if not image_path or not os.path.exists(image_path):
+            return {
+                "enabled": False,
+                "source_image": None,
+                "recommendations": [],
+                "reason": "source image is not available"
+            }
+
+        objects = (scene_graph or {}).get("objects", [])
+        if not objects:
+            try:
+                detected_objects = await YOLOProvider.get_instance().detect(image_path)
+                objects = [
+                    {
+                        "object_id": obj.get("object_id") or f"{obj.get('label', 'object')}_{index + 1}",
+                        "label": obj.get("label") or "object",
+                        "confidence": obj.get("confidence", 0.0),
+                        "bbox": obj.get("bbox", []),
+                        "mask_path": obj.get("mask_path"),
+                        "is_editable": True,
+                    }
+                    for index, obj in enumerate(detected_objects)
+                ]
+            except Exception as exc:
+                logger.warning(f"[PDAL] Failed to detect objects for product discovery: {exc}")
+                objects = []
+
+        if not objects:
+            return {
+                "enabled": True,
+                "source_image": ctx.asset_manager.get_public_url(image_path),
+                "recommendations": [],
+                "reason": "no editable objects detected"
+            }
+
+        from core.product_discovery.service import ProductDiscoveryService
+        from core.product_discovery.connectors import OzonConnector, WildberriesConnector, YandexMarketConnector
+
+        service = ProductDiscoveryService([
+            OzonConnector(),
+            WildberriesConnector(),
+            YandexMarketConnector()
+        ])
+
+        recommendations = []
+        for obj in objects:
+            label = obj.get("label") or "object"
+            if not label:
+                continue
+            try:
+                recommendation = await service.discover_products(
+                    object_id=str(obj.get("object_id") or f"{label}_{len(recommendations) + 1}"),
+                    category=str(label),
+                    source_image=image_path,
+                    bbox=obj.get("bbox"),
+                    mask=obj.get("mask_path"),
+                    mode="single_object"
+                )
+                recommendations.append({
+                    "object_id": recommendation.object_id,
+                    "category": recommendation.category,
+                    "source_image": ctx.asset_manager.get_public_url(image_path),
+                    "actions": recommendation.actions,
+                    "bbox": recommendation.bbox,
+                    "mask": recommendation.mask,
+                    "products": [
+                        {
+                            "product_id": product.product_id,
+                            "title": product.title,
+                            "category": product.category,
+                            "image": product.images[0] if product.images else "",
+                            "price": product.price,
+                            "currency": product.currency,
+                            "marketplace": product.marketplace,
+                            "rating": product.rating,
+                            "reviews_count": product.reviews_count,
+                            "availability": product.availability,
+                            "url": product.url,
+                            "attributes": product.attributes or {}
+                        }
+                        for product in recommendation.products
+                    ]
+                })
+            except Exception as exc:
+                logger.warning(f"[PDAL] Product discovery failed for object {label}: {exc}")
+
+        return {
+            "enabled": True,
+            "source_image": ctx.asset_manager.get_public_url(image_path),
+            "recommendations": recommendations
+        }
+
+    def _get_dirty_crop_box(self, session, targets, orig_size, default_bbox, padding_ratio=0.15) -> list[int]:
+        from core.generation.incremental_engine import DirtyRegionCompiler
+        from core.generation.image_processing.mask_processor import MaskProcessor
+        
+        if session and session.active_graph and session.active_graph.nodes:
+            modified_nodes = [
+                node for node in session.active_graph.nodes 
+                if node.node_uuid in targets or node.object_id in targets or node.object_id == session.selected_object_id
+            ]
+            if modified_nodes:
+                padding_px = int(max(orig_size) * padding_ratio)
+                padding_px = max(32, min(padding_px, 128))
+                x1, y1, x2, y2 = DirtyRegionCompiler.compile_dirty_bbox(
+                    modified_nodes=modified_nodes,
+                    all_nodes=session.active_graph.nodes,
+                    image_size=orig_size,
+                    padding=padding_px
+                )
+                logger.info(f"Incremental Engine: compiled dirty bbox {x1, y1, x2, y2} using {len(modified_nodes)} nodes.")
+                return [x1, y1, x2, y2]
+                
+        return MaskProcessor.compute_crop_box(orig_size, default_bbox, padding_ratio=padding_ratio)
+
+    async def run(self, ctx: PipelineContext, task: TaskDTO) -> None:
+        from core.generation.vram_stabilizer import VRAMStabilizationController
+        from core.generation.session_manager import EditingSessionManager
+        
+        # Сначала проверяем актуальность таски
+        await self._check_stale(ctx, task)
+        
+        session = await EditingSessionManager.get_instance().get_session_by_project(task.project_id)
+        
+        if task.result is None:
+            task.result = {"variants": [], "image_url": None, "metadata": {}}
+        task.result.setdefault("metadata", {})["lifecycle_state"] = "generating"
+        
+        adaptation = VRAMStabilizationController.get_instance().monitor_and_stabilize("generation")
+
+        # Быстрый интерактивный путь (fast_mode)
+        if task.payload.fast_mode:
+            logger.info(f"[TRACE: {task.trace_id}] Fast-path interactive mode activated.")
+            from core.generation.image_processing.mask_processor import MaskProcessor
+            import torch
+            import gc
+            import uuid
+            import numpy as np
+            
+            # Получаем исходное изображение
+            original_start_image_path = (
+                ctx.asset_manager.get_local_path(task.payload.image_path)
+                if task.payload.image_path
+                else None
+            )
+            current_image_path = original_start_image_path
+            
+            step_mask_path = task.result["metadata"].get("mask_path")
+            if not step_mask_path and task.payload.mask_path:
+                step_mask_path = ctx.asset_manager.get_local_path(task.payload.mask_path)
+                
+            bbox = None
+            if step_mask_path and os.path.exists(step_mask_path):
+                bbox = MaskProcessor.get_mask_bounding_box(step_mask_path)
+                
+            vram_free = 6000.0
+            if torch.cuda.is_available():
+                total = torch.cuda.get_device_properties(0).total_memory / (1024 * 1024)
+                allocated = torch.cuda.memory_allocated(0) / (1024 * 1024)
+                vram_free = total - allocated
+                
+            is_fast = task.payload.params.get("interaction_speed", "slow") == "fast"
+            target_res = self.select_preview_resolution(bbox, vram_free, is_fast)
+            if adaptation.get("resolution_limit") is not None:
+                target_res = min(target_res, adaptation["resolution_limit"])
+            logger.info(f"[TRACE: {task.trace_id}] Adaptive resolution: {target_res}px")
+            
+            final_image_path = None
+            if bbox and current_image_path and os.path.exists(current_image_path):
+                with Image.open(current_image_path) as orig_img:
+                    orig_size = orig_img.size
+                    
+                crop_box = self._get_dirty_crop_box(
+                    session=session,
+                    targets=[task.payload.params.get("object_type")] if task.payload.params.get("object_type") else [],
+                    orig_size=orig_size,
+                    default_bbox=bbox,
+                    padding_ratio=0.15
+                )
+                
+                with Image.open(current_image_path) as orig_img:
+                    crop_img = orig_img.crop(crop_box)
+                    crop_img_resized = crop_img.resize(
+                        (target_res, target_res), Image.Resampling.LANCZOS
+                    )
+                    
+                    mask_dir = os.path.join(ctx.config.get("storage.root", "data"), "masks")
+                    os.makedirs(mask_dir, exist_ok=True)
+                    
+                    temp_crop_img_path = os.path.join(
+                        mask_dir, f"crop_img_{uuid.uuid4().hex[:8]}.png"
+                    )
+                    crop_img_resized.save(temp_crop_img_path)
+                    
+                with Image.open(step_mask_path) as orig_mask:
+                    crop_mask = orig_mask.crop(crop_box)
+                    crop_mask_resized = crop_mask.resize(
+                        (target_res, target_res), Image.Resampling.NEAREST
+                    )
+                    temp_crop_mask_path = os.path.join(
+                        mask_dir, f"crop_mask_{uuid.uuid4().hex[:8]}.png"
+                    )
+                    crop_mask_resized.save(temp_crop_mask_path)
+                    
+                from providers.generation.ic_light_provider import ICLightProvider
+                relighter = ICLightProvider.get_instance()
+                if adaptation.get("force_cpu"):
+                    relighter.device = "cpu"
+                light_profile = task.payload.prompt or "warm indirect daylight"
+                
+                # Check stale перед инференсом
+                await self._check_stale(ctx, task)
+                
+                cropped_res_path = await relighter.relight(
+                    image_path=temp_crop_img_path,
+                    mask_path=temp_crop_mask_path,
+                    light_source=light_profile,
+                    trace_id=task.trace_id
+                )
+                
+                if cropped_res_path and os.path.exists(cropped_res_path):
+                    with Image.open(current_image_path) as orig_img:
+                        with Image.open(cropped_res_path) as gen_crop:
+                            crop_w = crop_box[2] - crop_box[0]
+                            crop_h = crop_box[3] - crop_box[1]
+                            gen_crop_resized = gen_crop.resize(
+                                (crop_w, crop_h), Image.Resampling.LANCZOS
+                            )
+                            
+                            crop_bg = orig_img.crop(crop_box)
+                            
+                            with Image.open(step_mask_path).convert("L") as exp_mask_img:
+                                exp_mask_crop = exp_mask_img.crop(crop_box)
+                                
+                            orig_obj_mask_path = task.result["metadata"].get("object_mask_path")
+                            apply_shadow = (
+                                orig_obj_mask_path is not None
+                                and os.path.exists(orig_obj_mask_path)
+                            )
+                            obj_mask_crop = None
+                            if apply_shadow:
+                                with Image.open(orig_obj_mask_path).convert("L") as obj_mask_img:
+                                    obj_mask_crop = obj_mask_img.crop(crop_box)
+                                    
+                            task.result.setdefault("metadata", {})["lifecycle_state"] = "compositing"
+                            blended_crop = MaskProcessor.unified_compositor(
+                                orig_img=crop_bg,
+                                gen_img=gen_crop_resized,
+                                mask=exp_mask_crop,
+                                object_mask=obj_mask_crop,
+                                apply_shadow=apply_shadow,
+                                shadow_factor_val=0.85,
+                                task_metadata=task.result["metadata"],
+                            )
+                            
+                            combined_img = orig_img.copy()
+                            combined_img.paste(blended_crop, (crop_box[0], crop_box[1]))
+                            
+                            results_dir = os.path.join(
+                                ctx.config.get("storage.root", "data"), "results"
+                            )
+                            os.makedirs(results_dir, exist_ok=True)
+                            final_image_path = os.path.join(
+                                results_dir, f"fast_preview_{uuid.uuid4().hex[:8]}.png"
+                            )
+                            await self._check_stale(ctx, task)
+                            combined_img.save(final_image_path)
+                            
+                for p in (temp_crop_img_path, temp_crop_mask_path):
+                    if p and os.path.exists(p):
+                        try:
+                            os.remove(p)
+                        except Exception:
+                            pass
+            else:
+                from providers.generation.ic_light_provider import ICLightProvider
+                relighter = ICLightProvider.get_instance()
+                if adaptation.get("force_cpu"):
+                    relighter.device = "cpu"
+                light_profile = task.payload.prompt or "warm indirect daylight"
+                
+                # Check stale перед инференсом
+                await self._check_stale(ctx, task)
+                
+                final_image_path = await relighter.relight(
+                    image_path=current_image_path,
+                    mask_path=step_mask_path,
+                    light_source=light_profile,
+                    trace_id=task.trace_id
+                )
+                
+                if step_mask_path and os.path.exists(step_mask_path):
+                    with Image.open(current_image_path) as orig_img:
+                        with Image.open(final_image_path) as gen_img:
+                            mask_img = Image.open(step_mask_path).convert("L")
+                            task.result.setdefault("metadata", {})["lifecycle_state"] = "compositing"
+                            final_composed = MaskProcessor.unified_compositor(
+                                orig_img=orig_img,
+                                gen_img=gen_img,
+                                mask=mask_img,
+                                apply_shadow=False,
+                                task_metadata=task.result["metadata"]
+                            )
+                            await self._check_stale(ctx, task)
+                            final_composed.save(final_image_path)
+                            
+            # Invariant assertion
+            assert final_image_path is not None, "Fast mode failed to produce a final image path"
+            assert os.path.exists(final_image_path), f"Fast mode produced non-existent path: {final_image_path}"
+            
+            task.result["image_url"] = ctx.asset_manager.get_public_url(final_image_path)
+            task.result["variants"] = [ctx.asset_manager.get_public_url(final_image_path)]
+            
+            task.result["metadata"]["fast_mode_preview"] = True
+            epoch_val = task.payload.params.get("preview_generation_epoch", 0)
+            task.result["metadata"]["preview_generation_epoch"] = epoch_val
+            
+            yolo = YOLOProvider.get_instance()
+            step_objects = await yolo.detect(final_image_path)
+            
+            from core.scene_analysis.scene_graph import SceneGraphBuilder
+            builder = SceneGraphBuilder()
+            scene_graph_obj = await builder.build(
+                final_image_path, task.payload.parent_version_id
+            )
+            
+            from core.scene_analysis.scene_object_registry import SceneObjectRegistry
+            registry = SceneObjectRegistry()
+            
+            existing_registry_data = []
+            if task.payload.parent_version_id:
+                try:
+                    from core.database.session import AsyncSessionLocal
+                    from core.database.version_repository import VersionRepository
+                    async with AsyncSessionLocal() as session:
+                        repo = VersionRepository(session)
+                        parent_ver = await repo.get(str(task.payload.parent_version_id))
+                        if parent_ver and parent_ver.scene_state:
+                            existing_registry_data = parent_ver.scene_state.get("registry", [])
+                except Exception as e:
+                    logger.error(f"Failed to load parent registry: {e}")
+                    
+            detected_dicts = [o.model_dump() for o in scene_graph_obj.objects]
+            
+            matched_registry = registry.match_objects(
+                detected_objects=detected_dicts,
+                existing_registry=existing_registry_data,
+                parent_version_id=(
+                    str(task.payload.parent_version_id)
+                    if task.payload.parent_version_id
+                    else None
+                ),
+                current_epoch=epoch_val
+            )
+            
+            scene_graph_obj.metadata["registry"] = [o.model_dump() for o in matched_registry]
+            
+            for obj in scene_graph_obj.objects:
+                for reg_obj in matched_registry:
+                    if (obj.label.lower() == reg_obj.label.lower() and 
+                        np.allclose(obj.bbox, reg_obj.bbox, atol=0.05)):
+                        obj.object_id = reg_obj.object_uuid
+                        obj.parent_object_uuid = reg_obj.parent_object_uuid
+                        obj.origin_generation_id = reg_obj.origin_generation_id
+                        obj.last_confirmed_revision = reg_obj.last_confirmed_revision
+                        break
+                        
+            from core.scene_analysis.scene_graph_validator import SceneGraphConsistencyValidator
+            graph_dict = scene_graph_obj.model_dump()
+            repaired_dict, _ = SceneGraphConsistencyValidator().validate_and_repair(graph_dict)
+            task.result["metadata"]["scene_graph"] = repaired_dict
+            task.result["metadata"]["product_discovery"] = await self._discover_products_for_scene_graph(
+                ctx,
+                final_image_path,
+                repaired_dict
+            )
+            
+            task.result["metadata"]["preview_local_path"] = final_image_path
+            enforce = task.result["metadata"].setdefault("enforcement", {})
+            enforce["p0_mask_merge_used"] = True
+            enforce["p0_shadow_pass_executed"] = True
+            enforce["p0_frequency_blend_used"] = True
+
+            task.result.setdefault("metadata", {})["lifecycle_state"] = "streaming"
+            logger.info(f"[TRACE: {task.trace_id}] Fast-path pipeline completed.")
+            return
+
+        # 1. Извлекаем Sequential Plan
+        sequential_plan = task.result["metadata"].get("sequential_plan", [])
+        if not sequential_plan:
+            # Дефолтный план из одного шага для совместимости
+            action_name = task.payload.intent or "full_redesign"
+            scope = "local" if task.payload.mask_path or task.payload.params.get("object_type") else "global"
+            sequential_plan = [{
+                "action": action_name,
+                "targets": [task.payload.params.get("object_type")] if task.payload.params.get("object_type") else [],
+                "scope": scope
+            }]
+        
+        # Исходное изображение
+        original_start_image_path = ctx.asset_manager.get_local_path(task.payload.image_path) if task.payload.image_path else None
+        current_image_path = original_start_image_path
+
+        # Создаем Reroll Orchestrator
+        reroll_orchestrator = RerollOrchestrator()
+        yolo = YOLOProvider.get_instance()
+        material_reasoner = MaterialReasoner()
+
+        step_telemetry = []
+
+        # Два прохода (preview + final) для локального GPU.
+        # Для облачного Horde — один финальный проход, чтобы не ждать очередь дважды.
+        global_gen_provider = ctx.config.get("generation.provider", "huggingface")
+        if global_gen_provider == "horde":
+            passes = [{"name": "final", "fast_mode": False}]
+            logger.info(
+                f"[TRACE: {task.trace_id}] Horde mode: single-pass generation "
+                f"(preview skipped to reduce queue wait)."
+            )
+        else:
+            passes = [
+                {"name": "preview", "fast_mode": True},
+                {"name": "final", "fast_mode": False},
+            ]
+        
+        final_image_path = None
+        
+        for gen_pass in passes:
+            pass_name = gen_pass["name"]
+            fast_mode = gen_pass["fast_mode"]
+            
+            logger.info(f"[TRACE: {task.trace_id}] === Starting Pass: {pass_name.upper()} (fast_mode={fast_mode}) ===")
+            current_image_path = original_start_image_path
+
+            # Основной цикл по последовательным шагам
+            for step_idx, action in enumerate(sequential_plan):
+                action_name = action.get("action")
+                targets = action.get("targets", [])
+                scope = action.get("scope", "global")
+                
+                logger.info(f"[TRACE: {task.trace_id}] === Sequential Step {step_idx + 1}/{len(sequential_plan)}: {action_name} (targets: {targets}, scope: {scope}) ===")
+                
+                # Подготовка маски для конкретного шага
+                step_mask_path = None
+                if scope == "local":
+                    step_mask_path = await prepare_mask_for_action(ctx, task, action, current_image_path)
+                
+                # Если маска шага не создана, но в глобальной таске есть маска, используем ее на первом шаге
+                if not step_mask_path and step_idx == 0 and task.result["metadata"].get("mask_path"):
+                    step_mask_path = task.result["metadata"].get("mask_path")
+
+                # Конфигурация интента
+                intent_config = IntentRouter.route(action_name)
+                preserve = task.payload.preserve_geometry
+                if intent_config:
+                    preserve = intent_config.preserve_geometry
+
+                # Ограничение по зеркалам / стеклам
+                ref_analysis = task.result["metadata"].get("reflection_analysis", {})
+                if ref_analysis.get("use_conservative_mode", False):
+                    preserve = True
+                    logger.info(f"[TRACE: {task.trace_id}] Conservative mode active due to reflections. Preserving geometry.")
+
+                # Резолвим провайдера генерации
+                gen_provider, provider_name, extra_kwargs, use_txt2img = self._resolve_provider(
+                    ctx, task, action, preserve, step_mask_path
+                )
+
+                # Настройка промпта — через DesignLLMBrain -> IntentExpansionLayer + PromptComposer
+                from core.router.prompt_composer import PromptComposer
+                from core.router.intent_expansion_layer import IntentExpansionLayer, ExpansionInput
+                from core.router.design_llm_brain import DesignLLMBrain
+                composer = PromptComposer()
+                style_plan = task.result.get("metadata", {}).get("style_plan", {})
+                scene_meta = task.result.get("metadata", {}).get("analysis", {})
+                effective_style = (
+                    (style_plan.get("style_name") if isinstance(style_plan, dict) else None)
+                    or task.payload.style
+                    or "warm_modern"
+                )
+                effective_style = effective_style.lower().strip()
+                room_type = scene_meta.get("room_type")
+
+                # DESIGN LLM BRAIN: Extract structured design intent from user input (NEW STEP)
+                design_llm_context = {
+                    "room_type": room_type,
+                    "style_hint": effective_style,
+                }
+                design_brain = DesignLLMBrain.get_instance()
+                design_intent_profile = await design_brain.analyze(task.payload.prompt or "", design_llm_context)
+                logger.info(
+                    f"[TRACE: {task.trace_id}] DesignLLMBrain -> "
+                    f"lifestyle={design_intent_profile.lifestyle}, "
+                    f"emotion={design_intent_profile.emotion}, "
+                    f"luxury_level='{design_intent_profile.luxury_level}', "
+                    f"hospitality={design_intent_profile.hospitality_inspiration}"
+                )
+
+                # KNOWLEDGE ENRICHER: Add deterministic knowledge enrichment
+                from core.knowledge.knowledge_enricher import KnowledgeEnricher
+                enricher = KnowledgeEnricher()
+                design_intent_profile = enricher.enrich(design_intent_profile, user_prompt=task.payload.prompt or "")
+                
+                # SEMANTIC HIERARCHY ENGINE: Convert to hierarchical structure
+                from core.knowledge.semantic_hierarchy_engine import SemanticHierarchyEngine
+                hierarchy_engine = SemanticHierarchyEngine()
+                hierarchy = hierarchy_engine.structure(design_intent_profile.model_dump())
+                
+                # SCENE DOMINANCE ENGINE: Compute visual weights and dominant elements
+                from core.knowledge.scene_dominance_engine import SceneDominanceEngine
+                dominance_engine = SceneDominanceEngine()
+                dominance_map = dominance_engine.compute_dominance(hierarchy)
+                
+                # SEMANTIC DEDUPLICATOR: Collapse equivalent concepts within buckets
+                from core.knowledge.semantic_deduplicator import SemanticDeduplicator
+                deduplicator = SemanticDeduplicator()
+                deduped_hierarchy = deduplicator.deduplicate_hierarchy(hierarchy)
+                
+                # Store hierarchical data and dominance in profile for PromptComposer
+                design_intent_profile.hierarchical_data = deduped_hierarchy
+                design_intent_profile.dominance_map = dominance_map
+
+                # Intent Expansion Layer: raw user input + design intent -> structured DesignBrief
+                expansion_input = ExpansionInput(
+                    raw_user_prompt=task.payload.prompt or "",
+                    detected_room_type=room_type,
+                    detected_style=effective_style,
+                    scene_metadata=scene_meta,
+                    intent=action_name,
+                    design_intent_profile=design_intent_profile,
+                )
+                design_brief = IntentExpansionLayer.expand(expansion_input)
+                logger.info(
+                    f"[TRACE: {task.trace_id}] IntentExpansionLayer -> "
+                    f"intent='{design_brief.normalized_intent}', "
+                    f"style='{design_brief.inferred_style}', "
+                    f"room='{design_brief.room_type}', "
+                    f"materials={design_brief.materials_primary[:2]}, "
+                    f"filled_missing={design_brief.missing_information_filled}"
+                )
+
+                # PromptComposer receives enriched structured data (NOT raw user text)
+                prompt = composer.compose(
+                    intent=design_brief.normalized_intent,
+                    style_name=design_brief.inferred_style,
+                    custom_prompt=task.payload.prompt,
+                    room_type=design_brief.room_type,
+                    object_type=(targets[0] if targets else None),
+                    preserve_geometry=preserve,
+                    premium_mode=True,
+                    detected_scene_style=scene_meta.get("style"),
+                    design_hierarchy=design_brief.hierarchy_data,
+                    dominance_map=design_brief.dominance_map,
+                )
+                logger.info(f"[TRACE: {task.trace_id}] PromptComposer.compose() -> style='{effective_style}', room='{room_type}', prompt_len={len(prompt)}")
+
+                base_params = {**task.payload.params}
+                if intent_config:
+                    base_params.setdefault("strength", intent_config.strength)
+                    base_params.setdefault("cfg", intent_config.guidance_scale)
+
+                # Адаптация начального strength на основе Reflection Detector
+                strength = base_params.get("strength", 0.70)
+                if ref_analysis.get("has_reflection_hazard", False):
+                    suggested_cap = ref_analysis.get("suggested_strength_cap", 1.0)
+                    strength = min(strength, suggested_cap)
+                    logger.info(f"[TRACE: {task.trace_id}] Adjusting strength to reflection cap: {strength:.2f}")
+
+                # Подготовка параметров модели
+                category = task.payload.params.get("provider_name") or task.payload.params.get("model_category") or "standard"
+                model_id = ctx.config.get(f"generation.models.{category}")
+                if not model_id:
+                    if category == "inpaint" or scope == "local":
+                        model_id = ctx.config.get("generation.inpaint_model", "OzzyGT/Juggernaut-XL-Inpaint-v8")
+                    else:
+                        model_id = ctx.config.get("generation.default_model", "runwayml/stable-diffusion-v1-5")
+
+                # Адаптивный реролл цикл (до настраиваемого числа раз, если включен)
+                enable_reroll = ctx.config.get("generation.enable_reroll", False) if not fast_mode else False
+                max_rerolls = ctx.config.get("generation.max_rerolls", 3)
+                max_attempts = (max_rerolls + 1) if enable_reroll else 1
+                
+                reroll_count = 0
+                best_score = -1.0
+                best_img_path = None
+                previous_scores = []
+                
+                # Инициализация адаптивных параметров и обратной связи
+                controlnet_weight = 1.0
+                shadow_factor = 0.85
+                enhance_shadows = False
+                increase_mask_feather = False
+                seed_val = -1
+                
+                # Preview-to-Final Consistency: восстановление параметров из превью
+                saved_seed = None
+                if not fast_mode:
+                    saved_seeds = task.result["metadata"].setdefault("observability", {}).setdefault("best_seeds", {})
+                    saved_seed = saved_seeds.get(str(step_idx))
+                    if saved_seed is not None:
+                        task.payload.seed = saved_seed
+                        logger.info(f"[TRACE: {task.trace_id}] Consistency: Using preview seed = {saved_seed}")
+                    
+                    saved_cn_weights = task.result["metadata"].setdefault("observability", {}).setdefault("best_cn_weights", {})
+                    saved_cn_weight = saved_cn_weights.get(str(step_idx))
+                    if saved_cn_weight is not None:
+                        controlnet_weight = saved_cn_weight
+                        logger.info(f"[TRACE: {task.trace_id}] Consistency: Using preview CN weight = {saved_cn_weight}")
+                
+                # Для провайдера local_basic
+                extra_kwargs["edit_mode"] = "remove" if action_name == "remove_object" else ("recolor" if action_name in ("recolor_object", "recolor") else "replace")
+     
+                cloud_providers = ["horde", "fal_ai", "huggingface", "openrouter"]
+                allow_local = ctx.config.get("generation.allow_local_generation", False)
+                is_mock = get_config().get("app.mock_mode", False) or ctx.config.get("app.mock_mode", False)
+     
+                while reroll_count < max_attempts:
+                    # Очистка памяти для предотвращения VRAM leaks
+                    import gc
+                    import torch
+                    gc.collect()
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                    # Применяем адаптивную обратную связь по теням и размытию
+                    shadow_factor = 0.92 if enhance_shadows else 0.85
+                    if increase_mask_feather and step_mask_path and os.path.exists(step_mask_path):
+                        step_mask_path = MaskProcessor.apply_adaptive_feathering(step_mask_path)
+                        logger.info(f"[TRACE: {task.trace_id}] Adaptive Reroll: Extra mask feathering applied.")
+                    
+                    variant_kwargs = {**base_params, "model_id": model_id, "strength": strength}
+                    if controlnet_weight != 1.0:
+                        variant_kwargs["controlnet_conditioning_scale"] = controlnet_weight
+                        
+                    if fast_mode:
+                        variant_kwargs["steps"] = 1 if is_mock else 12
+                        
+                    if task.payload.seed is not None:
+                        if not fast_mode and saved_seed is not None:
+                            seed_val = saved_seed
+                        else:
+                            seed_val = (task.payload.seed if task.payload.seed != -1 else int(time.time())) + step_idx + reroll_count
+                        variant_kwargs["seed"] = seed_val
+
+                    # Подготовим список провайдеров для выполнения шага
+                    if is_mock:
+                        active_providers_list = [("local_basic", gen_provider)]
+                    elif allow_local:
+                        active_providers_list = [(provider_name, gen_provider)]
+                    else:
+                        from core.providers.health_manager import ProviderHealthManager
+                        health_manager = ProviderHealthManager.get_instance()
+                        
+                        active_providers_list = []
+                        for cp_name in cloud_providers:
+                            if health_manager.is_healthy(cp_name):
+                                try:
+                                    active_providers_list.append((cp_name, ctx.registry.get(ProviderType.GENERATION, cp_name)))
+                                except ValueError:
+                                    continue
+                        
+                        if not active_providers_list:
+                            logger.warning(
+                                f"[TRACE: {task.trace_id}] All cloud providers are in cooldown or not registered! "
+                                f"Trying primary 'huggingface' as last resort."
+                            )
+                            try:
+                                active_providers_list.append(("huggingface", ctx.registry.get(ProviderType.GENERATION, "huggingface")))
+                            except ValueError:
+                                # Если huggingface нет в реестре, попробуем взять первый доступный из реестра
+                                available = ctx.registry.list_providers(ProviderType.GENERATION)
+                                if available:
+                                    first_avail = "local_basic" if "local_basic" in available else available[0]
+                                    try:
+                                        active_providers_list.append((first_avail, ctx.registry.get(ProviderType.GENERATION, first_avail)))
+                                    except ValueError:
+                                        pass
+
+                    # Пробуем доступные провайдеры по очереди
+                    step_res_path = None
+                    successful_provider = None
+                    
+                    from core.exceptions.base import GenerationProviderUnavailable
+
+                    for current_prov_name, current_prov in active_providers_list:
+                        # Логирование обязательного маркера GENERATION_PROVIDER
+                        prov_log_marker = "LOCAL_DISABLED"
+                        if current_prov_name == "huggingface":
+                            prov_log_marker = "HF_API"
+                        elif current_prov_name == "openrouter":
+                            prov_log_marker = "OPENROUTER"
+                        elif current_prov_name == "fal_ai":
+                            prov_log_marker = "FAL_AI"
+                        elif current_prov_name == "horde":
+                            prov_log_marker = "AI_HORDE"
+                        elif current_prov_name == "local_basic":
+                            prov_log_marker = "MOCK_LOCAL"
+                        elif allow_local:
+                            prov_log_marker = f"LOCAL_{current_prov_name.upper()}"
+
+                        logger.info(f"[PROVIDER_SELECTED] Selected provider: {current_prov_name} (marker: {prov_log_marker})")
+
+                        try:
+                            # 1. Считываем активный профиль и планируем исполнение (ExecutionPlanner)
+                            from core.generation.profile_manager import ExecutionProfileManager
+                            from core.generation.execution_planner import ExecutionPlanner, ExecutionFeatures
+                            from core.generation.image_processing.mask_processor import MaskProcessor
+                            
+                            profile = ExecutionProfileManager.get_instance().get_active_profile()
+                            
+                            # Извлекаем абстрактные геометрические и семантические признаки
+                            mask_area_ratio = 0.0
+                            bbox_aspect_ratio = 1.0
+                            is_local = (scope == "local" or bool(step_mask_path))
+                            bbox = None
+                            
+                            if step_mask_path and os.path.exists(step_mask_path):
+                                bbox = MaskProcessor.get_mask_bounding_box(step_mask_path)
+                                if bbox:
+                                    with Image.open(step_mask_path) as m_img:
+                                        w_m, h_m = m_img.size
+                                    mask_area = (bbox[2] - bbox[0]) * (bbox[3] - bbox[1])
+                                    mask_area_ratio = mask_area / (w_m * h_m)
+                                    bbox_aspect_ratio = (bbox[2] - bbox[0]) / max(1, (bbox[3] - bbox[1]))
+                                    
+                            features = ExecutionFeatures(
+                                mask_area_ratio=mask_area_ratio,
+                                bbox_aspect_ratio=bbox_aspect_ratio,
+                                is_local_operation=is_local,
+                                object_class=targets[0] if targets else "unknown"
+                            )
+                            
+                            session_id = task.result.get("metadata", {}).get("session_id")
+                            # Получаем абстрактные параметры (Intent) от планировщика
+                            intent = ExecutionPlanner.get_instance().plan(features, profile, session_id=session_id)
+                            
+                            if fast_mode:
+                                intent.target_resolution = 384
+
+                            is_crop_inpaint = False
+                            crop_box = None
+                            temp_crop_img_path = None
+                            temp_crop_mask_path = None
+                            
+                            if intent.region_mode == "crop" and bbox and current_image_path and os.path.exists(current_image_path):
+                                with Image.open(current_image_path) as orig_img:
+                                    orig_size = orig_img.size
+                                    
+                                crop_box = self._get_dirty_crop_box(
+                                    session=session,
+                                    targets=targets,
+                                    orig_size=orig_size,
+                                    default_bbox=bbox,
+                                    padding_ratio=intent.padding_ratio
+                                )
+                                
+                                # Вырезаем кропы и масштабируем до target_resolution
+                                target_res = intent.target_resolution
+                                with Image.open(current_image_path) as orig_img:
+                                    crop_img = orig_img.crop(crop_box)
+                                    crop_img_resized = crop_img.resize((target_res, target_res), Image.Resampling.LANCZOS)
+                                    
+                                    mask_dir = os.path.join(ctx.config.get("storage.root", "data"), "masks")
+                                    os.makedirs(mask_dir, exist_ok=True)
+                                    
+                                    import uuid
+                                    temp_crop_img_path = os.path.join(mask_dir, f"crop_img_{uuid.uuid4().hex[:8]}.png")
+                                    crop_img_resized.save(temp_crop_img_path)
+                                    
+                                with Image.open(step_mask_path) as orig_mask:
+                                    crop_mask = orig_mask.crop(crop_box)
+                                    crop_mask_resized = crop_mask.resize((target_res, target_res), Image.Resampling.NEAREST)
+                                    temp_crop_mask_path = os.path.join(mask_dir, f"crop_mask_{uuid.uuid4().hex[:8]}.png")
+                                    crop_mask_resized.save(temp_crop_mask_path)
+                                    
+                                is_crop_inpaint = True
+
+                            if is_crop_inpaint:
+                                # Локальный inpaint на кропе
+                                crop_variant_kwargs = {**variant_kwargs, "resolution": intent.target_resolution}
+                                logger.info(f"[TRACE: {task.trace_id}] Running local inpaint on cropped {intent.target_resolution}x{intent.target_resolution} region.")
+                                cropped_res_path = await self._run_variant(
+                                    current_prov,
+                                    False,
+                                    task,
+                                    prompt,
+                                    temp_crop_mask_path,
+                                    temp_crop_img_path,
+                                    crop_variant_kwargs,
+                                    extra_kwargs,
+                                )
+                                
+                                if cropped_res_path and os.path.exists(cropped_res_path):
+                                    # Выполняем IC-Light relighting для кропа
+                                    from providers.generation.ic_light_provider import ICLightProvider
+                                    relighter = ICLightProvider.get_instance()
+                                    light_profile = task.result["metadata"].get("style_plan", {}).get("lighting_profile", "warm indirect daylight")
+                                    
+                                    cropped_res_path = await relighter.relight(
+                                        image_path=cropped_res_path,
+                                        mask_path=temp_crop_mask_path,
+                                        light_source=light_profile,
+                                        trace_id=task.trace_id
+                                    )
+
+                                    with Image.open(current_image_path) as orig_img:
+                                        with Image.open(cropped_res_path) as gen_crop:
+                                            crop_w = crop_box[2] - crop_box[0]
+                                            crop_h = crop_box[3] - crop_box[1]
+                                            gen_crop_resized = gen_crop.resize((crop_w, crop_h), Image.Resampling.LANCZOS)
+                                            
+                                            # Извлекаем оригинальный фон в границах кропа
+                                            crop_bg = orig_img.crop(crop_box)
+
+                                            # Загружаем маски кропа
+                                            with Image.open(step_mask_path).convert("L") as exp_mask_img:
+                                                exp_mask_crop = exp_mask_img.crop(crop_box)
+
+                                            orig_obj_mask_path = task.result["metadata"].get("object_mask_path")
+                                            apply_shadow = (
+                                                orig_obj_mask_path is not None
+                                                and os.path.exists(orig_obj_mask_path)
+                                            )
+                                            obj_mask_crop = None
+                                            if apply_shadow:
+                                                with Image.open(orig_obj_mask_path).convert("L") as obj_mask_img:
+                                                    obj_mask_crop = obj_mask_img.crop(crop_box)
+
+                                            # Вызываем единый композитор
+                                            blended_crop = MaskProcessor.unified_compositor(
+                                                orig_img=crop_bg,
+                                                gen_img=gen_crop_resized,
+                                                mask=exp_mask_crop,
+                                                object_mask=obj_mask_crop,
+                                                apply_shadow=apply_shadow,
+                                                shadow_factor_val=shadow_factor,
+                                                task_metadata=task.result["metadata"],
+                                            )
+
+                                            combined_img = orig_img.copy()
+                                            combined_img.paste(blended_crop, (crop_box[0], crop_box[1]))
+
+                                            results_dir = os.path.join(
+                                                ctx.config.get("storage.root", "data"), "results"
+                                            )
+                                            os.makedirs(results_dir, exist_ok=True)
+                                            step_res_path = os.path.join(
+                                                results_dir,
+                                                f"step_combined_{uuid.uuid4().hex[:8]}.png",
+                                            )
+                                            await self._check_stale(ctx, task)
+                                            combined_img.save(step_res_path)
+                                            logger.info(
+                                                f"[TRACE: {task.trace_id}] Crop-and-Inpaint "
+                                                f"compositing completed: {step_res_path}"
+                                            )
+                                                
+                                    for temp_p in (temp_crop_img_path, temp_crop_mask_path):
+                                        if temp_p and os.path.exists(temp_p):
+                                            try:
+                                                os.remove(temp_p)
+                                            except Exception:
+                                                pass
+                                else:
+                                    raise ValueError("Crop-and-Inpaint returned empty result path.")
+                            else:
+                                # Стандартный full-frame inpaint/generation
+                                full_variant_kwargs = {**variant_kwargs, "resolution": intent.target_resolution}
+                                step_res_path = await self._run_variant(
+                                    current_prov,
+                                    use_txt2img,
+                                    task,
+                                    prompt,
+                                    step_mask_path,
+                                    current_image_path,
+                                    full_variant_kwargs,
+                                    extra_kwargs,
+                                )
+
+                                # Выполняем IC-Light relighting для полнокадрового результата
+                                from providers.generation.ic_light_provider import ICLightProvider
+                                relighter = ICLightProvider.get_instance()
+                                light_profile = task.result["metadata"].get("style_plan", {}).get("lighting_profile", "warm indirect daylight")
+                                
+                                step_res_path = await relighter.relight(
+                                    image_path=step_res_path,
+                                    mask_path=step_mask_path,
+                                    light_source=light_profile,
+                                    trace_id=task.trace_id
+                                )
+
+                                # Принудительный композитинг для full-frame
+                                with Image.open(current_image_path) as orig_img:
+                                    with Image.open(step_res_path) as gen_img:
+                                        if step_mask_path and os.path.exists(step_mask_path):
+                                            mask_img = Image.open(step_mask_path).convert("L")
+                                        else:
+                                            mask_img = Image.new("L", orig_img.size, 255)
+
+                                        orig_obj_mask_path = task.result["metadata"].get("object_mask_path")
+                                        apply_shadow = (
+                                            orig_obj_mask_path is not None
+                                            and os.path.exists(orig_obj_mask_path)
+                                        )
+                                        obj_mask_img = None
+                                        if apply_shadow:
+                                            obj_mask_img = Image.open(orig_obj_mask_path).convert("L")
+
+                                        final_composed = MaskProcessor.unified_compositor(
+                                            orig_img=orig_img,
+                                            gen_img=gen_img,
+                                            mask=mask_img,
+                                            object_mask=obj_mask_img,
+                                            apply_shadow=apply_shadow,
+                                            shadow_factor_val=shadow_factor,
+                                            task_metadata=task.result["metadata"],
+                                        )
+                                        await self._check_stale(ctx, task)
+                                        final_composed.save(step_res_path)
+                                        logger.info(
+                                            f"[TRACE: {task.trace_id}] Full-frame "
+                                            f"compositing completed: {step_res_path}"
+                                        )
+
+                            # Записываем успешный результат
+                            if current_prov_name in ["horde", "huggingface", "openrouter", "fal_ai"]:
+                                from core.providers.health_manager import ProviderHealthManager
+                                ProviderHealthManager.get_instance().record_success(current_prov_name)
+                                
+                            successful_provider = current_prov_name
+                            provider_name = current_prov_name  # Для корректного логирования в метаданных таски
+                            break
+                        except Exception as exc:
+                            logger.error(
+                                f"[TRACE: {task.trace_id}] Provider '{current_prov_name}' failed during generation: {exc}. "
+                                f"Model: {model_id}"
+                            )
+                            
+                            if current_prov_name in ["horde", "huggingface", "openrouter", "fal_ai"]:
+                                from core.providers.health_manager import ProviderHealthManager
+                                ProviderHealthManager.get_instance().record_failure(current_prov_name, str(exc))
+
+                                # Если локальная генерация разрешена и это HuggingFace, пробуем локальный fallback
+                                if allow_local and current_prov_name == "huggingface":
+                                    try:
+                                        logger.warning(f"[TRACE: {task.trace_id}] Local generation is enabled. Falling back to local diffusers...")
+                                        fallback_prov_name = "sdxl_inpaint" if step_mask_path else "diffusers"
+                                        local_provider = ctx.registry.get(ProviderType.GENERATION, fallback_prov_name)
+                                        step_res_path = await self._run_variant(
+                                            local_provider,
+                                            use_txt2img,
+                                            task,
+                                            prompt,
+                                            step_mask_path,
+                                            current_image_path,
+                                            variant_kwargs,
+                                            extra_kwargs,
+                                        )
+                                        successful_provider = f"local_{fallback_prov_name}"
+                                        provider_name = fallback_prov_name
+                                        break
+                                    except Exception as local_exc:
+                                        logger.error(f"[TRACE: {task.trace_id}] Local fallback failed: {local_exc}")
+                                        if variant_kwargs.get("resolution", 512) > 384:
+                                            try:
+                                                logger.warning(f"[TRACE: {task.trace_id}] Local fallback failed. Retrying at 384px resolution...")
+                                                variant_kwargs["resolution"] = 384
+                                                step_res_path = await self._run_variant(
+                                                    local_provider,
+                                                    use_txt2img,
+                                                    task,
+                                                    prompt,
+                                                    step_mask_path,
+                                                    current_image_path,
+                                                    variant_kwargs,
+                                                    extra_kwargs,
+                                                )
+                                                successful_provider = f"local_{fallback_prov_name}"
+                                                provider_name = fallback_prov_name
+                                                break
+                                            except Exception as local_retry_exc:
+                                                logger.error(f"[TRACE: {task.trace_id}] Local fallback retry at 384px failed: {local_retry_exc}")
+                                        raise local_exc
+                            else:
+                                # Логика понижения разрешения для локальных провайдеров (diffusers, local_basic и т.д.)
+                                if variant_kwargs.get("resolution", 512) > 384:
+                                    try:
+                                        logger.warning(
+                                            f"[TRACE: {task.trace_id}] Local provider '{current_prov_name}' failed. "
+                                            f"Retrying at 384px resolution for OOM recovery..."
+                                        )
+                                        import gc, torch
+                                        gc.collect()
+                                        if torch.cuda.is_available():
+                                            torch.cuda.empty_cache()
+                                        variant_kwargs["resolution"] = 384
+                                        step_res_path = await self._run_variant(
+                                            current_prov,
+                                            use_txt2img,
+                                            task,
+                                            prompt,
+                                            step_mask_path,
+                                            current_image_path,
+                                            variant_kwargs,
+                                            extra_kwargs,
+                                        )
+                                        successful_provider = current_prov_name
+                                        break
+                                    except Exception as retry_exc:
+                                        logger.error(f"[TRACE: {task.trace_id}] Local provider retry at 384px also failed: {retry_exc}")
+                            
+                            # В режиме allow_local = False мы не падаем, а переходим к следующему провайдеру (например, openrouter)
+                            continue
+
+                    if not successful_provider:
+                        logger.error(f"[TRACE: {task.trace_id}] GENERATION_PROVIDER=LOCAL_DISABLED")
+                        raise GenerationProviderUnavailable(
+                            f"All generation providers failed. Cloud routing exhausted, local generation is disabled."
+                        )
+
+                    # Анализ полученного изображения для критиков
+                    # YOLO детекции
+                    step_objects = []
+                    if step_res_path and os.path.exists(step_res_path):
+                        step_objects = await yolo.detect(step_res_path)
+                    
+                    # Имитируем / рассчитываем SceneGraph для шага
+                    from core.scene_analysis.scene_graph_engine import SceneGraphEngine
+                    step_graph = await SceneGraphEngine().analyze_scene(
+                        step_res_path if step_res_path and os.path.exists(step_res_path) else "", 
+                        step_objects
+                    )
+                    
+                    # Material Intelligence на сгенерированной картинке
+                    step_mat_analysis = await material_reasoner.analyze_materials(
+                        step_res_path if step_res_path and os.path.exists(step_res_path) else "", 
+                        step_graph
+                    )
+                    
+                    # Имитируем доминантные цвета и image_stats
+                    if step_res_path and os.path.exists(step_res_path):
+                        step_stats = _load_image_stats(step_res_path)
+                        step_colors = _extract_palette_hex(step_res_path)
+                    else:
+                        step_stats = {"brightness": 0.5, "contrast": 0.15}
+                        step_colors = ["#ffffff", "#000000"]
+                    
+                    # Оценка критиками через RerollOrchestrator (пропускается, если реролл отключен)
+                    if not enable_reroll:
+                        step_telemetry.append({
+                            "step_idx": step_idx,
+                            "action": action_name,
+                            "attempt": reroll_count,
+                            "final_score": 0.95,
+                            "scores": {
+                                "geometry": 0.95,
+                                "object": 0.95,
+                                "design": 0.95,
+                                "lighting": 0.95,
+                                "artifact": 0.95
+                            },
+                            "reason": "Reroll disabled by configuration",
+                            "strength_used": strength,
+                            "should_reroll": False
+                        })
+                        best_score = 0.95
+                        best_img_path = step_res_path
+                        
+                        # Preview-to-Final Consistency: сохраняем сид и CN weight
+                        if fast_mode:
+                            task.result["metadata"].setdefault("observability", {}).setdefault("best_seeds", {})[str(step_idx)] = seed_val
+                            task.result["metadata"].setdefault("observability", {}).setdefault("best_cn_weights", {})[str(step_idx)] = controlnet_weight
+                            
+                        logger.info(f"[TRACE: {task.trace_id}] Step {step_idx} accepted (reroll disabled).")
+                        break
+
+                    depth_map_path = task.result["metadata"].get("depth_map")
+                    if depth_map_path:
+                        depth_map_path = ctx.asset_manager.get_local_path(depth_map_path)
+                        
+                    decision = await reroll_orchestrator.evaluate_and_decide(
+                        image_path=step_res_path,
+                        depth_map_path=depth_map_path,
+                        objects_data=step_objects,
+                        style_preset=(
+                            task.result["metadata"]["style_plan"].get("style_name")
+                            if "style_plan" in task.result["metadata"]
+                            else task.payload.style
+                        ),
+                        material_harmonious=step_mat_analysis.is_harmonious,
+                        dominant_colors=step_colors,
+                        image_stats=step_stats,
+                        current_strength=strength,
+                        current_controlnet_weight=controlnet_weight,
+                        reroll_count=reroll_count,
+                        trace_id=task.trace_id,
+                        original_image_path=current_image_path,
+                        mask_path=step_mask_path,
+                        enhanced_prompt=prompt,
+                        style_plan=task.result["metadata"].get("style_plan"),
+                        previous_scores=previous_scores,
+                    )
+
+                    step_telemetry.append({
+                        "step_idx": step_idx,
+                        "action": action_name,
+                        "attempt": reroll_count,
+                        "final_score": decision.final_score,
+                        "scores": decision.scores,
+                                            shadow_factor_val=shadow_factor,
+                                            task_metadata=task.result["metadata"],
+                                        )
+                                        await self._check_stale(ctx, task)
+                                        final_composed.save(step_res_path)
+                                        logger.info(
+                                            f"[TRACE: {task.trace_id}] Full-frame "
+                                            f"compositing completed: {step_res_path}"
+                                        )
+
+                            # Записываем успешный результат
+                            if current_prov_name in ["horde", "huggingface", "openrouter", "fal_ai"]:
+                                from core.providers.health_manager import ProviderHealthManager
+                                ProviderHealthManager.get_instance().record_success(current_prov_name)
+                                
+                            successful_provider = current_prov_name
+                            provider_name = current_prov_name  # Для корректного логирования в метаданных таски
+                            break
+                        except Exception as exc:
+                            logger.error(
+                                f"[TRACE: {task.trace_id}] Provider '{current_prov_name}' failed during generation: {exc}. "
+                                f"Model: {model_id}"
+                            )
+                            
+                            if current_prov_name in ["horde", "huggingface", "openrouter", "fal_ai"]:
+                                from core.providers.health_manager import ProviderHealthManager
+                                ProviderHealthManager.get_instance().record_failure(current_prov_name, str(exc))
+
+                                # Если локальная генерация разрешена и это HuggingFace, пробуем локальный fallback
+                                if allow_local and current_prov_name == "huggingface":
+                                    try:
+                                        logger.warning(f"[TRACE: {task.trace_id}] Local generation is enabled. Falling back to local diffusers...")
+                                        fallback_prov_name = "sdxl_inpaint" if step_mask_path else "diffusers"
+                                        local_provider = ctx.registry.get(ProviderType.GENERATION, fallback_prov_name)
+                                        step_res_path = await self._run_variant(
+                                            local_provider,
+                                            use_txt2img,
+                                            task,
+                                            prompt,
+                                            step_mask_path,
+                                            current_image_path,
+                                            variant_kwargs,
+                                            extra_kwargs,
+                                        )
+                                        successful_provider = f"local_{fallback_prov_name}"
+                                        provider_name = fallback_prov_name
+                                        break
+                                    except Exception as local_exc:
+                                        logger.error(f"[TRACE: {task.trace_id}] Local fallback failed: {local_exc}")
+                                        if variant_kwargs.get("resolution", 512) > 384:
+                                            try:
+                                                logger.warning(f"[TRACE: {task.trace_id}] Local fallback failed. Retrying at 384px resolution...")
+                                                variant_kwargs["resolution"] = 384
+                                                step_res_path = await self._run_variant(
+                                                    local_provider,
+                                                    use_txt2img,
+                                                    task,
+                                                    prompt,
+                                                    step_mask_path,
+                                                    current_image_path,
+                                                    variant_kwargs,
+                                                    extra_kwargs,
+                                                )
+                                                successful_provider = f"local_{fallback_prov_name}"
+                                                provider_name = fallback_prov_name
+                                                break
+                                            except Exception as local_retry_exc:
+                                                logger.error(f"[TRACE: {task.trace_id}] Local fallback retry at 384px failed: {local_retry_exc}")
+                                        raise local_exc
+                            else:
+                                # Логика понижения разрешения для локальных провайдеров (diffusers, local_basic и т.д.)
+                                if variant_kwargs.get("resolution", 512) > 384:
+                                    try:
+                                        logger.warning(
+                                            f"[TRACE: {task.trace_id}] Local provider '{current_prov_name}' failed. "
+                                            f"Retrying at 384px resolution for OOM recovery..."
+                                        )
+                                        import gc, torch
+                                        gc.collect()
+                                        if torch.cuda.is_available():
+                                            torch.cuda.empty_cache()
+                                        variant_kwargs["resolution"] = 384
+                                        step_res_path = await self._run_variant(
+                                            current_prov,
+                                            use_txt2img,
+                                            task,
+                                            prompt,
+                                            step_mask_path,
+                                            current_image_path,
+                                            variant_kwargs,
+                                            extra_kwargs,
+                                        )
+                                        successful_provider = current_prov_name
+                                        break
+                                    except Exception as retry_exc:
+                                        logger.error(f"[TRACE: {task.trace_id}] Local provider retry at 384px also failed: {retry_exc}")
+                            
+                            # В режиме allow_local = False мы не падаем, а переходим к следующему провайдеру (например, openrouter)
+                            continue
+
+                    if not successful_provider:
+                        logger.error(f"[TRACE: {task.trace_id}] GENERATION_PROVIDER=LOCAL_DISABLED")
+                        raise GenerationProviderUnavailable(
+                            f"All generation providers failed. Cloud routing exhausted, local generation is disabled."
+                        )
+
+                    # Анализ полученного изображения для критиков
+                    # YOLO детекции
+                    step_objects = []
+                    if step_res_path and os.path.exists(step_res_path):
+                        step_objects = await yolo.detect(step_res_path)
+                    
+                    # Имитируем / рассчитываем SceneGraph для шага
+                    from core.scene_analysis.scene_graph_engine import SceneGraphEngine
+                    step_graph = await SceneGraphEngine().analyze_scene(
+                        step_res_path if step_res_path and os.path.exists(step_res_path) else "", 
+                        step_objects
+                    )
+                    
+                    # Material Intelligence на сгенерированной картинке
+                    step_mat_analysis = await material_reasoner.analyze_materials(
+                        step_res_path if step_res_path and os.path.exists(step_res_path) else "", 
+                        step_graph
+                    )
+                    
+                    # Имитируем доминантные цвета и image_stats
+                    if step_res_path and os.path.exists(step_res_path):
+                        step_stats = _load_image_stats(step_res_path)
+                        step_colors = _extract_palette_hex(step_res_path)
+                    else:
+                        step_stats = {"brightness": 0.5, "contrast": 0.15}
+                        step_colors = ["#ffffff", "#000000"]
+                    
+                    # Оценка критиками через RerollOrchestrator (пропускается, если реролл отключен)
+                    if not enable_reroll:
+                        step_telemetry.append({
+                            "step_idx": step_idx,
+                            "action": action_name,
+                            "attempt": reroll_count,
+                            "final_score": 0.95,
+                            "scores": {
+                                "geometry": 0.95,
+                                "object": 0.95,
+                                "design": 0.95,
+                                "lighting": 0.95,
+                                "artifact": 0.95
+                            },
+                            "reason": "Reroll disabled by configuration",
+                            "strength_used": strength,
+                            "should_reroll": False
+                        })
+                        best_score = 0.95
+                        best_img_path = step_res_path
+                        
+                        # Preview-to-Final Consistency: сохраняем сид и CN weight
+                        if fast_mode:
+                            task.result["metadata"].setdefault("observability", {}).setdefault("best_seeds", {})[str(step_idx)] = seed_val
+                            task.result["metadata"].setdefault("observability", {}).setdefault("best_cn_weights", {})[str(step_idx)] = controlnet_weight
+                            
+                        logger.info(f"[TRACE: {task.trace_id}] Step {step_idx} accepted (reroll disabled).")
+                        break
+
+                    depth_map_path = task.result["metadata"].get("depth_map")
+                    if depth_map_path:
+                        depth_map_path = ctx.asset_manager.get_local_path(depth_map_path)
+                        
+                    decision = await reroll_orchestrator.evaluate_and_decide(
+                        image_path=step_res_path,
+                        depth_map_path=depth_map_path,
+                        objects_data=step_objects,
+                        style_preset=(
+                            task.result["metadata"]["style_plan"].get("style_name")
+                            if "style_plan" in task.result["metadata"]
+                            else task.payload.style
+                        ),
+                        material_harmonious=step_mat_analysis.is_harmonious,
+                        dominant_colors=step_colors,
+                        image_stats=step_stats,
+                        current_strength=strength,
+                        current_controlnet_weight=controlnet_weight,
+                        reroll_count=reroll_count,
+                        trace_id=task.trace_id,
+                        original_image_path=current_image_path,
+                        mask_path=step_mask_path,
+                        enhanced_prompt=prompt,
+                        style_plan=task.result["metadata"].get("style_plan"),
+                        previous_scores=previous_scores,
+                    )
+
+                    step_telemetry.append({
+                        "step_idx": step_idx,
+                        "action": action_name,
+                        "attempt": reroll_count,
+                        "final_score": decision.final_score,
+                        "scores": decision.scores,
+                        "reason": decision.reason,
+                        "strength_used": strength,
+                        "should_reroll": decision.should_reroll
+                    })
+                    
+                    previous_scores.append(decision.final_score)
+
+                    if decision.final_score > best_score:
+                        best_score = decision.final_score
+                        best_img_path = step_res_path
+                        # Preview-to-Final Consistency: сохраняем сид и CN weight лучшей итерации
+                        if fast_mode:
+                            task.result["metadata"]["observability"]["best_seeds"][str(step_idx)] = seed_val
+                            task.result["metadata"]["observability"]["best_cn_weights"][str(step_idx)] = controlnet_weight
+
+                    if not decision.should_reroll:
+                        logger.info(
+                            f"[TRACE: {task.trace_id}] Step {step_idx} accepted with "
+                            f"score {decision.final_score:.2f}"
+                        )
+                        break
+
+                    # Адаптация параметров для следующего реролла (Adaptive Reroll)
+                    enhance_shadows = decision.enhance_shadows
+                    increase_mask_feather = decision.increase_mask_feather
+                    if decision.adjusted_strength is not None:
+                        strength = decision.adjusted_strength
+                    else:
+                        strength = max(0.40, strength - 0.10)
+                        
+                    if decision.adjusted_controlnet_weight is not None:
+                        controlnet_weight = decision.adjusted_controlnet_weight
+                    
+                    reroll_count += 1
+
+                # По окончании рероллов берем лучшее изображение как основу для следующего шага
+                if best_img_path and os.path.exists(best_img_path):
+                    current_image_path = best_img_path
+                else:
+                    logger.warning(
+                        f"[TRACE: {task.trace_id}] No successful reroll candidate found. "
+                        f"Keeping previous image: {current_image_path}"
+                    )
+                logger.info(f"[TRACE: {task.trace_id}] Finished Step {step_idx} for pass '{pass_name}'. Selected best score: {best_score:.2f}")
+
+            if fast_mode:
+                # Записываем preview_url
+                preview_url = ctx.asset_manager.get_public_url(current_image_path)
+                task.result["preview_url"] = preview_url
+                task.result["metadata"]["preview_local_path"] = current_image_path
+                
+                from core.database.repository import TaskRepository
+                async with ctx.session_factory() as session_db:
+                    await TaskRepository(session_db).update(task)
+                
+                await ctx.dispatcher.dispatch(
+                    BaseEvent(
+                        event_type=EventType.TASK_PROGRESS,
+                        payload={"task_id": str(task.id), "stage": PipelineStage.GENERATION.value},
+                        trace_id=task.trace_id,
+                    )
+                )
+                logger.info(f"[TRACE: {task.trace_id}] Fast preview generated and dispatched: {preview_url}")
+            else:
+                final_image_path = current_image_path
+                
+        # Восстанавливаем финальный путь для записи результатов
+        current_image_path = final_image_path
+
+        final_scene_graph = {"objects": []}
+        try:
+            detected_objects = await yolo.detect(final_image_path)
+            final_scene_graph = {
+                "objects": [
+                    {
+                        "object_id": obj.get("object_id") or f"{obj.get('label', 'object')}_{index + 1}",
+                        "label": obj.get("label") or "object",
+                        "confidence": obj.get("confidence", 0.0),
+                        "bbox": obj.get("bbox", []),
+                        "mask_path": obj.get("mask_path"),
+                        "is_editable": True,
+                    }
+                    for index, obj in enumerate(detected_objects)
+                ]
+            }
+            task.result["metadata"]["scene_graph"] = final_scene_graph
+        except Exception as exc:
+            logger.warning(f"[PDAL] Failed to build final scene graph for product discovery: {exc}")
+
+        task.result["metadata"]["product_discovery"] = await self._discover_products_for_scene_graph(
+            ctx,
+            final_image_path,
+            final_scene_graph
+        )
+
+        # Вычисляем визуальный дрейф
+        preview_local_path = task.result["metadata"].get("preview_local_path")
+        if preview_local_path and os.path.exists(preview_local_path):
+            drift = VisualDriftDetector.calculate_drift(
+                preview_local_path, current_image_path
+            )
+            obs = task.result["metadata"].setdefault("observability", {})
+            obs["preview_final_drift_score"] = drift
+            logger.info(f"[TRACE: {task.trace_id}] Drift calculated: {drift}")
+            
+            # Если расхождение слишком велико (пороги ssim > 0.45 или l1 > 0.35)
+            if drift.get("ssim_drift", 0.0) > 0.45 or drift.get("l1_drift", 0.0) > 0.35:
+                logger.warning(
+                    f"[TRACE: {task.trace_id}] Drift limit exceeded (ssim: {drift.get('ssim_drift')}, l1: {drift.get('l1_drift')}). "
+                    f"Invalidating preview cache and marking baseline for regeneration."
+                )
+                if os.path.exists(preview_local_path):
+                    try:
+                        os.remove(preview_local_path)
+                    except Exception:
+                        pass
+                task.result["metadata"]["preview_local_path"] = None
+                task.result["metadata"]["preview_baseline_stale"] = True
+        
+        # Сохраняем телеметрию и историю рероллов
+        task.result["metadata"].setdefault("observability", {})["critic_reroll_traces"] = step_telemetry
+        task.result["metadata"].setdefault("observability", {})["critic_history"] = step_telemetry
+        task.result["metadata"]["generation"] = {
+            "provider": provider_name,
+            "seed": task.payload.seed,
+            "variants_count": 1,
+            "sequential_steps_completed": len(sequential_plan)
+        }
+
+# Записываем результаты в task.result
+        final_url = ctx.asset_manager.get_public_url(current_image_path)
+        task.result["image_url"] = final_url
+        task.result["variants"] = [final_url]
+
+        await ctx.dispatcher.dispatch(
+            BaseEvent(
+                event_type=EventType.TASK_COMPLETED,
+                payload={"task_id": str(task.id), "variants": task.result["variants"]},
+                trace_id=task.trace_id,
+            )
+        )

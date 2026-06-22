@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RoomAI Log Console</title>
+    <style>
+        body { background: #1e1e1e; color: #d4d4d4; font-family: 'Consolas', monospace; padding: 20px; }
+        #console { background: #000; padding: 10px; height: 80vh; overflow-y: auto; border: 1px solid #333; }
+        .info { color: #569cd6; }
+        .error { color: #f44747; font-weight: bold; }
+        .warning { color: #ce9178; }
+        .success { color: #6a9955; }
+        .header { margin-bottom: 10px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>RoomAI Live Logs</h1>
+        <button onclick="clearLogs()" style="padding: 5px 15px; cursor: pointer;">Clear</button>
+    </div>
+    <div id="console"></div>
+
+    <script>
+        const consoleEl = document.getElementById('console');
+
+        function appendLog(text) {
+            const line = document.createElement('div');
+            line.innerText = text;
+            if (text.includes('| ERROR |')) line.className = 'error';
+            else if (text.includes('| WARNING |')) line.className = 'warning';
+            else if (text.includes('| INFO |')) line.className = 'info';
+            
+            consoleEl.appendChild(line);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        async function streamLogs() {
+            try {
+                const response = await fetch('/api/v1/logs/');
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value);
+                    chunk.split('\n').forEach(appendLog);
+                }
+            } catch (err) {
+                appendLog('--- CONNECTION LOST. RETRYING... ---');
+                setTimeout(streamLogs, 2000);
+            }
+        }
+
+        function clearLogs() {
+            consoleEl.innerHTML = '';
+        }
+
+        appendLog('--- CONNECTING TO LOG STREAM... ---');
+        streamLogs();
+    </script>
+</body>
+</html>

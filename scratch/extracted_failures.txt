@@ -1,0 +1,1112 @@
+================================== FAILURES ===================================
+_______________________ test_api_interactive_endpoints ________________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75C2DF0D0>
+
+    @pytest.mark.asyncio
+    async def test_api_interactive_endpoints(db_session):
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            project_id = str(uuid.uuid4())
+    
+            # 1. Create session
+            res = await ac.post("/api/v1/sessions", json={"project_id": project_id})
+>           assert res.status_code == 200
+E           assert 307 == 200
+E            +  where 307 = <Response [307 Temporary Redirect]>.status_code
+
+tests\core\test_interactive_editing.py:220: AssertionError
+________________________ test_mask_corruption_fallback ________________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75C6D7070>
+tmp_path = WindowsPath('C:/Users/1/AppData/Local/Temp/pytest-of-1/pytest-871/test_mask_corruption_fallback0')
+
+    @pytest.mark.asyncio
+    async def test_mask_corruption_fallback(db_session, tmp_path):
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            project_id = str(uuid.uuid4())
+    
+            # 1. � �
+            res = await ac.post("/api/v1/sessions", json={"project_id": project_id})
+>           assert res.status_code == 200
+E           assert 307 == 200
+E            +  where 307 = <Response [307 Temporary Redirect]>.status_code
+
+tests\core\test_mvp_hardening.py:90: AssertionError
+____________________ test_concurrent_purchase_verification ____________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75C7A0B20>
+
+    @pytest.mark.asyncio
+    async def test_concurrent_purchase_verification(db_session):
+        """
+        � � � � � � � � � RuStore.
+        �, � � � � � �, � �
+        � � � 400 (sequential/concurrency), � � � �,
+        � � � � �.
+        """
+        transport = ASGITransport(app=app)
+        user_id = f"user_pb_concurrent_{uuid.uuid4()}"
+        purchase_id = f"purchase_{uuid.uuid4()}"
+        verify_payload = {
+            "user_id": user_id,
+            "purchase_id": purchase_id,
+            "product_id": "roomai_pro_monthly",
+            "purchase_token": "token_123"
+        }
+    
+        # � � � �
+        sub = UserSubscriptionDB(user_id=user_id, is_pro=0, free_generations_left=3)
+        db_session.add(sub)
+        await db_session.commit()
+    
+        # � 5 � �
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            tasks = [
+                ac.post("/api/v1/mobile/billing/verify", json=verify_payload)
+                for _ in range(5)
+            ]
+            responses = await asyncio.gather(*tasks, return_exceptions=True)
+    
+        # �, � � � � � � � (200)
+        success_count = sum(1 for r in responses if not isinstance(r, Exception) and r.status_code == 200)
+        error_400_count = sum(1 for r in responses if not isinstance(r, Exception) and r.status_code == 400)
+        error_500_count = sum(1 for r in responses if not isinstance(r, Exception) and r.status_code == 500)
+        integrity_error_count = sum(1 for r in responses if isinstance(r, Exception) and "UNIQUE constraint failed" in str(r))
+        exceptions = [r for r in responses if isinstance(r, Exception)]
+        other_statuses = [r.status_code for r in responses if not isinstance(r, Exception) and r.status_code not in (200, 400, 500)]
+    
+>       assert success_count == 1, f"Expected exactly 1 success, got {success_count}. Responses: {[r.status_code if not isinstance(r, Exception) else type(r) for r in responses]}"
+E       AssertionError: Expected exactly 1 success, got 2. Responses: [<class 'sqlalchemy.exc.IntegrityError'>, 200, <class 'sqlalchemy.exc.IntegrityError'>, 200, <class 'sqlalchemy.exc.IntegrityError'>]
+E       assert 2 == 1
+
+tests\test_billing_concurrency_forensic.py:77: AssertionError
+__________________ test_delete_project_cascades_and_orphans ___________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75C8048E0>
+
+    @pytest.mark.asyncio
+    async def test_delete_project_cascades_and_orphans(db_session):
+        transport = ASGITransport(app=app)
+        project_id = str(uuid.uuid4())
+        session_id = str(uuid.uuid4())
+        task_id = str(uuid.uuid4())
+        version_id = str(uuid.uuid4())
+        asset_id = str(uuid.uuid4())
+        checkpoint_id = str(uuid.uuid4())
+    
+        # 1. Create a dummy project and related records
+        db_proj = DBProject(id=project_id, name="Temp Project")
+        db_session.add(db_proj)
+    
+        db_sess = EditingSessionDB(id=session_id, project_id=project_id)
+        db_session.add(db_sess)
+    
+        # Let's use correct dict structure for payload
+        db_task = DBTask(
+            id=task_id,
+            project_id=project_id,
+            status="completed",
+            payload={"user_id": "test_user"},
+            result={"image_url": "dummy_path.png"}
+        )
+        db_session.add(db_task)
+    
+        db_ver = DBVersion(
+            id=version_id,
+            project_id=project_id,
+            task_id=task_id,
+            version_number=1,
+            name="v1 � test"
+        )
+        db_session.add(db_ver)
+    
+        # Create dummy local file to test physical deletion
+        asset_mgr = AssetManager.get_instance()
+        dummy_rel_path = f"projects/{project_id}/asset_{asset_id}.png"
+        dummy_abs_path = os.path.join(asset_mgr.storage_root, dummy_rel_path)
+        os.makedirs(os.path.dirname(dummy_abs_path), exist_ok=True)
+        with open(dummy_abs_path, "wb") as f:
+            f.write(b"fake image data")
+    
+        db_asset = DBAsset(id=asset_id, task_id=task_id, type="result", path=dummy_rel_path)
+        db_session.add(db_asset)
+    
+        db_checkpoint = CheckpointDB(id=checkpoint_id, task_id=task_id, stage="generation", payload={})
+        db_session.add(db_checkpoint)
+    
+        await db_session.commit()
+    
+        # Verify everything is written
+        assert os.path.exists(dummy_abs_path)
+    
+        # 2. Call DELETE /api/v1/projects/{project_id}
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            resp = await ac.delete(f"/api/v1/projects/{project_id}")
+>           assert resp.status_code == 200, f"Delete failed: {resp.text}"
+E           AssertionError: Delete failed: {"detail":"Project not found"}
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\test_delete_project_orphan_prevention.py:67: AssertionError
+_______________ test_session_commit_billing_dirty_flush_bypass ________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C77DE39990>
+
+    @pytest.mark.asyncio
+    async def test_session_commit_billing_dirty_flush_bypass(db_session):
+        """
+        � � Billing dirty-flush bypass: � � �
+        � � bulk-� � � �
+        � � � �, � � � SQLAlchemy.
+        """
+        transport = ASGITransport(app=app)
+        user_id = f"user_dirty_flush_{uuid.uuid4()}"
+        project_id = str(uuid.uuid4())
+    
+        # � �
+        db_session.add(DBProject(id=project_id, name="Dirty Flush Project"))
+    
+        # � PRO, � � � (� � if sub.is_pro == 1 and sub.expires_at < utcnow())
+        sub = UserSubscriptionDB(
+            user_id=user_id,
+            is_pro=1,
+            free_generations_left=3,
+            expires_at=datetime.utcnow() - timedelta(hours=1)
+        )
+        db_session.add(sub)
+        await db_session.commit()
+    
+        # 1. � � � API
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            res_create = await ac.post("/api/v1/sessions/", json={"project_id": project_id})
+            assert res_create.status_code == 200
+            session_id = res_create.json()["session_id"]
+    
+            # � �
+            await ac.post(
+                f"/api/v1/sessions/{session_id}/command",
+                json={
+                    "command_type": "remove_object",
+                    "payload": {"object_id": "obj_to_remove"}
+                }
+            )
+    
+            # 2. � � �, � � � � � sessions.py
+            res_commit = await ac.post(
+                f"/api/v1/sessions/{session_id}/commit",
+                json={
+                    "image_path": "uploads/img.png",
+                    "user_id": user_id
+                }
+            )
+>           assert res_commit.status_code == 200
+E           assert 402 == 200
+E            +  where 402 = <Response [402 Payment Required]>.status_code
+
+tests\test_dirty_flush_bypass.py:81: AssertionError
+__________________ test_geometry_validation_middleware_prod ___________________
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001C7B0EB8460>
+dialect = <sqlalchemy.dialects.sqlite.aiosqlite.SQLiteDialect_aiosqlite object at 0x000001C7513085B0>
+context = <sqlalchemy.dialects.sqlite.aiosqlite.SQLiteExecutionContext_aiosqlite object at 0x000001C7B0EE0BE0>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001C7B0EE1C60>
+parameters = [(None, None, 0, 0, None, None, ...)]
+
+    def _exec_single_context(
+        self,
+        dialect: Dialect,
+        context: ExecutionContext,
+        statement: Union[str, Compiled],
+        parameters: Optional[_AnyMultiExecuteParams],
+    ) -> CursorResult[Any]:
+        """continue the _execute_context() method for a single DBAPI
+        cursor.execute() or cursor.executemany() call.
+    
+        """
+        if dialect.bind_typing is BindTyping.SETINPUTSIZES:
+            generic_setinputsizes = context._prepare_set_input_sizes()
+    
+            if generic_setinputsizes:
+                try:
+                    dialect.do_set_input_sizes(
+                        context.cursor, generic_setinputsizes, context
+                    )
+                except BaseException as e:
+                    self._handle_dbapi_exception(
+                        e, str(statement), parameters, None, context
+                    )
+    
+        cursor, str_statement, parameters = (
+            context.cursor,
+            context.statement,
+            context.parameters,
+        )
+    
+        effective_parameters: Optional[_AnyExecuteParams]
+    
+        if not context.executemany:
+            effective_parameters = parameters[0]
+        else:
+            effective_parameters = parameters
+    
+        if self._has_events or self.engine._has_events:
+            for fn in self.dispatch.before_cursor_execute:
+                str_statement, effective_parameters = fn(
+                    self,
+                    cursor,
+                    str_statement,
+                    effective_parameters,
+                    context,
+                    context.executemany,
+                )
+    
+        if self._echo:
+            self._log_info(str_statement)
+    
+            stats = context._get_cache_stats()
+    
+            if not self.engine.hide_parameters:
+                self._log_info(
+                    "[%s] %r",
+                    stats,
+                    sql_util._repr_params(
+                        effective_parameters,
+                        batches=10,
+                        ismulti=context.executemany,
+                    ),
+                )
+            else:
+                self._log_info(
+                    "[%s] [SQL parameters hidden due to hide_parameters=True]",
+                    stats,
+                )
+    
+        evt_handled: bool = False
+        try:
+            if context.execute_style is ExecuteStyle.EXECUTEMANY:
+                effective_parameters = cast(
+                    "_CoreMultiExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_executemany:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_executemany(
+                        cursor,
+                        str_statement,
+                        effective_parameters,
+                        context,
+                    )
+            elif not effective_parameters and context.no_parameters:
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute_no_params:
+                        if fn(cursor, str_statement, context):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+                    self.dialect.do_execute_no_params(
+                        cursor, str_statement, context
+                    )
+            else:
+                effective_parameters = cast(
+                    "_CoreSingleExecuteParams", effective_parameters
+                )
+                if self.dialect._has_events:
+                    for fn in self.dialect.dispatch.do_execute:
+                        if fn(
+                            cursor,
+                            str_statement,
+                            effective_parameters,
+                            context,
+                        ):
+                            evt_handled = True
+                            break
+                if not evt_handled:
+>                   self.dialect.do_execute(
+                        cursor, str_statement, effective_parameters, context
+                    )
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1967: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\default.py:941: in do_execute
+    cursor.execute(statement, parameters)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:147: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:298: in _handle_exception
+    raise error
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:129: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\cursor.py:48: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\cursor.py:40: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\core.py:133: in _execute
+    return await future
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Connection(Thread-240, stopped daemon 24936)>
+
+    def run(self) -> None:
+        """
+        Execute function calls on a separate thread.
+    
+        :meta private:
+        """
+        while True:
+            # Continues running until all queue items are processed,
+            # even after connection is closed (so we can finalize all
+            # futures)
+            try:
+                future, function = self._tx.get(timeout=0.1)
+            except Empty:
+                if self._running:
+                    continue
+                break
+            try:
+                LOG.debug("executing %s", function)
+>               result = function()
+E               sqlite3.IntegrityError: NOT NULL constraint failed: user_subscriptions.user_id
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\core.py:106: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+mock_app = <fastapi.applications.FastAPI object at 0x000001C75C736770>
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C7B11402B0>
+
+    @pytest.mark.asyncio
+    async def test_geometry_validation_middleware_prod(mock_app, db_session):
+        # Set production environment mock
+        config = ConfigManager.get_instance()
+        orig_env = config.env
+        config.env = "prod"
+        os.environ["ENV"] = "prod"
+        os.environ["APP_ENV"] = "prod"
+    
+        with TestClient(mock_app) as client:
+            # Request without geometry: must be rejected with 400
+            payload_no_geo = {
+                "project_id": str(uuid.uuid4()),
+                "intent": "full_redesign",
+                "prompt": "redesign this room",
+                "params": {}
+            }
+    
+            response = client.post("/api/v1/tasks/", json=payload_no_geo)
+            assert response.status_code == 400
+            data = response.json()
+            assert data["error"]["code"] == "geometry_validation_error"
+            assert "GeometryValidationException" in data["error"]["message"]
+    
+            payload_with_mask = {
+                "project_id": str(uuid.uuid4()),
+                "intent": "replace_object",
+                "prompt": "replace the sofa",
+                "mask_path": "assets/mask.png",
+                "params": {"depth": "auto"}
+            }
+    
+            # We expect this request to not be blocked by GeometryValidationMiddleware
+>           response_with_mask = client.post("/api/v1/tasks/", json=payload_with_mask)
+
+tests\test_geometry_enforcement.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\testclient.py:546: in post
+    return super().post(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:1144: in post
+    return self.request(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\testclient.py:445: in request
+    return super().request(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:914: in send
+    response = self._send_handling_auth(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:942: in _send_handling_auth
+    response = self._send_handling_redirects(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:979: in _send_handling_redirects
+    response = self._send_single_request(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\httpx\_client.py:1014: in _send_single_request
+    response = transport.handle_request(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\testclient.py:348: in handle_request
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\testclient.py:345: in handle_request
+    portal.call(self.app, scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\anyio\from_thread.py:326: in call
+    return cast(T_Retval, self.start_task_soon(func, *args).result())
+..\..\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py:458: in result
+    return self.__get_result()
+..\..\AppData\Local\Programs\Python\Python310\lib\concurrent\futures\_base.py:403: in __get_result
+    raise self._exception
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\anyio\from_thread.py:257: in _call_func
+    retval = await retval_or_awaitable
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\applications.py:1135: in __call__
+    await super().__call__(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\applications.py:107: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\cors.py:85: in __call__
+    await self.app(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+..\..\AppData\Local\Programs\Python\Python310\lib\contextlib.py:153: in __exit__
+    self.gen.throw(typ, value, traceback)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_utils.py:85: in collapse_excgroups
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+api\middleware\geometry_validation.py:76: in dispatch
+    return await call_next(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+..\..\AppData\Local\Programs\Python\Python310\lib\contextlib.py:153: in __exit__
+    self.gen.throw(typ, value, traceback)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_utils.py:85: in collapse_excgroups
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+api\middleware\yc_hardening.py:135: in dispatch
+    response = await call_next(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+..\..\AppData\Local\Programs\Python\Python310\lib\contextlib.py:153: in __exit__
+    self.gen.throw(typ, value, traceback)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_utils.py:85: in collapse_excgroups
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+api\middleware\telemetry.py:26: in dispatch
+    raise e
+api\middleware\telemetry.py:16: in dispatch
+    response = await call_next(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:191: in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+..\..\AppData\Local\Programs\Python\Python310\lib\contextlib.py:153: in __exit__
+    self.gen.throw(typ, value, traceback)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_utils.py:85: in collapse_excgroups
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:193: in __call__
+    response = await self.dispatch_func(request, call_next)
+main.py:303: in add_cache_headers
+    response = await call_next(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:168: in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\base.py:144: in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\routing.py:716: in __call__
+    await self.middleware_stack(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\routing.py:736: in app
+    await route.handle(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\routing.py:290: in handle
+    await self.app(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py:117: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py:103: in app
+    response = await f(request)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py:424: in app
+    raw_response = await run_endpoint_function(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\fastapi\routing.py:310: in run_endpoint_function
+    return await dependant.call(**values)
+api\routes\tasks.py:304: in create_task
+    sub = await get_or_create_subscription(payload.user_id, db)
+api\routes\mobile.py:221: in get_or_create_subscription
+    await db.commit()
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\ext\asyncio\session.py:1009: in commit
+    await greenlet_spawn(self.sync_session.commit)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:2028: in commit
+    trans.commit(_to_root=True)
+<string>:2: in commit
+    ???
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py:139: in _go
+    ret_value = fn(self, *arg, **kw)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:1313: in commit
+    self._prepare_impl()
+<string>:2: in _prepare_impl
+    ???
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\state_changes.py:139: in _go
+    ret_value = fn(self, *arg, **kw)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:1288: in _prepare_impl
+    self.session.flush()
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:4352: in flush
+    self._flush(objects)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:4487: in _flush
+    with util.safe_reraise():
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\langhelpers.py:146: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\session.py:4448: in _flush
+    flush_context.execute()
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py:466: in execute
+    rec.execute(self)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\unitofwork.py:642: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\persistence.py:93: in save_obj
+    _emit_insert_statements(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\orm\persistence.py:1233: in _emit_insert_statements
+    result = connection.execute(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1418: in execute
+    return meth(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\sql\elements.py:515: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1640: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1846: in _execute_context
+    return self._exec_single_context(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1986: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:2355: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\base.py:1967: in _exec_single_context
+    self.dialect.do_execute(
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\engine\default.py:941: in do_execute
+    cursor.execute(statement, parameters)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:147: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:298: in _handle_exception
+    raise error
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:129: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\cursor.py:48: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\cursor.py:40: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\core.py:133: in _execute
+    return await future
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Connection(Thread-240, stopped daemon 24936)>
+
+    def run(self) -> None:
+        """
+        Execute function calls on a separate thread.
+    
+        :meta private:
+        """
+        while True:
+            # Continues running until all queue items are processed,
+            # even after connection is closed (so we can finalize all
+            # futures)
+            try:
+                future, function = self._tx.get(timeout=0.1)
+            except Empty:
+                if self._running:
+                    continue
+                break
+            try:
+                LOG.debug("executing %s", function)
+>               result = function()
+E               sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) NOT NULL constraint failed: user_subscriptions.user_id
+E               [SQL: INSERT INTO user_subscriptions (email, phone, is_pro, is_blocked, current_plan_id, expires_at, free_generations_left, notes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E               [parameters: (None, None, 0, 0, None, None, 3, None, '2026-06-22 14:40:37.080086', '2026-06-22 14:40:37.080086')]
+E               (Background on this error at: https://sqlalche.me/e/20/gkpj)
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\aiosqlite\core.py:106: IntegrityError
+_________________ test_session_consistency_optimistic_locking _________________
+
+    @pytest.mark.asyncio
+    async def test_session_consistency_optimistic_locking():
+        """� optimistic locking � scene_revision_id � � �."""
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            project_id = uuid.uuid4()
+    
+            # 1. � �
+            create_res = await ac.post("/api/v1/sessions/", json={"project_id": str(project_id)})
+>           assert create_res.status_code == 200
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\test_p25_hardening.py:43: AssertionError
+______________ test_session_commit_state_hash_optimistic_locking ______________
+
+    @pytest.mark.asyncio
+    async def test_session_commit_state_hash_optimistic_locking():
+        """� optimistic locking � scene_state_hash � � �."""
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            project_id = uuid.uuid4()
+    
+            # 1. � �
+            create_res = await ac.post("/api/v1/sessions/", json={"project_id": str(project_id)})
+>           assert create_res.status_code == 200
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\test_p25_hardening.py:177: AssertionError
+_______________________ test_p3_optimistic_locking_api ________________________
+
+    @pytest.mark.asyncio
+    async def test_p3_optimistic_locking_api():
+        """� stale scene rejection (409 Conflict) � API � � � �."""
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+            project_id = uuid.uuid4()
+    
+            # 1. � �
+            create_res = await ac.post("/api/v1/sessions/", json={"project_id": str(project_id)})
+>           assert create_res.status_code == 200
+E           assert 404 == 200
+E            +  where 404 = <Response [404 Not Found]>.status_code
+
+tests\test_p3_semantic_runtime.py:61: AssertionError
+_____________________ test_rustore_billing_prod_rejection _____________________
+
+    @pytest.mark.asyncio
+    async def test_rustore_billing_prod_rejection():
+        """
+        � � RuStore OAuth integration: � �
+        � � � � RuStore � � � 403,
+        � � OAuth2 � �.
+        """
+        transport = ASGITransport(app=app)
+        user_id = f"user_rustore_{uuid.uuid4()}"
+        purchase_id = f"purchase_{uuid.uuid4()}"
+    
+        # � � PYTEST_CURRENT_TEST � os.environ, � � � �
+        current_test = os.environ.pop("PYTEST_CURRENT_TEST", None)
+    
+        try:
+            async with AsyncClient(transport=transport, base_url="http://test") as ac:
+                res = await ac.post(
+                    "/api/v1/mobile/billing/verify",
+                    json={
+                        "user_id": user_id,
+                        "purchase_id": purchase_id,
+                        "product_id": "roomai_pro_monthly",
+                        "purchase_token": "prod_real_token_xyz"
+                    }
+                )
+    
+                # � � � OAuth2 � � � � 403 Forbidden
+>               assert res.status_code == 403
+E               assert 401 == 403
+E                +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_rustore_oauth_block.py:49: AssertionError
+______________ test_sponsored_injection_thresholds_in_production ______________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75C3DDB70>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C75C3DF250>
+
+    @pytest.mark.asyncio
+    async def test_sponsored_injection_thresholds_in_production(db_session, monkeypatch):
+        """
+        SCENARIO 12: � � min_visual / min_style � sponsored.py � production-�.
+        - � � � � � 0.75. � � � � � � � �.
+        """
+        # 1. � � � � "production"
+        from core.config.loader import get_config
+        config = get_config()
+        monkeypatch.setitem(config.config_dict, "app", {"env": "production"})
+    
+        # 2. � � � �
+        item1 = CatalogItemDB(product_id="sp_sofa", title="Sponsor Sofa", category="sofa", price=Decimal("1500.0"), source="partner_a")
+        db_session.add(item1)
+    
+        camp = SponsorCampaignDB(
+            campaign_id="camp_sofa",
+            partner_name="Partner Sofa",
+            category_target="sofa",
+            bid_per_click=100,
+            priority_weight=1,
+            status="active"
+        )
+        sp = SponsorProductDB(product_id="sp_sofa", campaign_id="camp_sofa")
+        db_session.add(camp)
+        db_session.add(sp)
+        await db_session.commit()
+    
+        # 3. � � � � � (0.60, � � � 0.75, � � � 0.55/0.60)
+        ranked_items_low = [
+            {"product_id": "natural_1", "category": "sofa", "visual_score": 0.8, "attribute_score": 0.8, "score": 0.8},
+            {"product_id": "natural_2", "category": "sofa", "visual_score": 0.7, "attribute_score": 0.7, "score": 0.7},
+            {"product_id": "natural_3", "category": "sofa", "visual_score": 0.6, "attribute_score": 0.6, "score": 0.6}
+        ]
+    
+        # � �. �, � � � � 2 � �, � � � � 0.60 < 0.75
+        result_low = await inject_sponsored_items(ranked_items_low, db_session, replace_from_position=2)
+>       assert "is_sponsored" not in result_low[2], "Sponsored item should not be injected when scores are below 0.75 in production"
+E       AssertionError: Sponsored item should not be injected when scores are below 0.75 in production
+E       assert 'is_sponsored' not in {'attribute_score': 0.6, 'campaign_id': 'camp_sofa', 'category': 'sofa', 'image': None, ...}
+
+tests\test_scenario12_sponsored_thresholds.py:45: AssertionError
+________________________ test_rustore_prod_name_error _________________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C75BF2FE50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001C7B4BAF8B0>
+
+    @pytest.mark.asyncio
+    async def test_rustore_prod_name_error(db_session, monkeypatch):
+        """
+        SCENARIO 18: � OAuth2 RuStore � � NameError � �.
+        � � � � �, � � oauth � purchases.
+        """
+        user_id = f"user_{uuid.uuid4().hex[:8]}"
+        purchase_id = f"pur_{uuid.uuid4().hex[:8]}"
+    
+        # � � � RuStore
+        config = ConfigManager.get_instance()
+        monkeypatch.setitem(config.config_dict, "app", {"env": "production"})
+        monkeypatch.setitem(config.config_dict, "rustore", {
+            "company_id": "comp_123",
+            "private_key": "key_123"
+        })
+    
+        # � bypass � � � verify_with_rustore
+        import os
+        monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    
+        # � httpx.AsyncClient.post � get
+        import httpx
+    
+        class MockResponse:
+            def __init__(self, json_data, status_code=200):
+                self._json_data = json_data
+                self.status_code = status_code
+            def json(self):
+                return self._json_data
+    
+        class MockAsyncClient:
+            def __init__(self, *args, **kwargs):
+                pass
+            async def __aenter__(self):
+                return self
+            async def __aexit__(self, exc_type, exc_val, exc_tb):
+                pass
+            async def post(self, url, json=None, **kwargs):
+                if "oauth" in url:
+                    return MockResponse({"jwe": "jwe_token_abc"})
+                return MockResponse({}, 404)
+            async def get(self, url, headers=None, **kwargs):
+                if f"purchases/{purchase_id}" in url:
+                    return MockResponse({"paymentStatus": "CONFIRMED"})
+                return MockResponse({}, 404)
+    
+        monkeypatch.setattr(httpx, "AsyncClient", MockAsyncClient)
+    
+        with TestClient(app) as client:
+            resp = client.post(
+                "/api/v1/mobile/billing/verify",
+                json={
+                    "user_id": user_id,
+                    "purchase_id": purchase_id,
+                    "product_id": "pro_month",
+                    "purchase_token": "prod_token_123"
+                }
+            )
+            # � � � � NameError, � � � 500 �.
+            # � NameError �, � 200 OK (� �).
+>           assert resp.status_code == 200, "OAuth2 flow should succeed without NameError"
+E           AssertionError: OAuth2 flow should succeed without NameError
+E           assert 401 == 200
+E            +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_scenario17_rustore_idempotency.py:112: AssertionError
+___________________ test_full_redesign_pipeline_validation ____________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C7B34194B0>
+
+    @pytest.mark.asyncio
+    async def test_full_redesign_pipeline_validation(db_session):
+        """
+        Validate the full redesign pipeline end-to-end.
+        """
+        dispatcher = EventDispatcher()
+    
+        # Mock session factory for the executor
+        mock_session_factory = MagicMock()
+        mock_session_factory.return_value.__aenter__.return_value = db_session
+    
+        registry = ProviderRegistry.get_instance()
+        registry.register(ProviderType.GENERATION, "diffusers", DiffusersProvider(), is_default=True)
+        executor = PipelineExecutor(dispatcher, session_factory=mock_session_factory)
+    
+        # Setup mock task
+        project_id = uuid.uuid4()
+        image_path = "uploads/test_room.jpg"
+    
+        from core.config.loader import get_config
+        storage_root = get_config().get("storage.root", "data")
+        full_image_path = os.path.join(storage_root, image_path)
+        os.makedirs(os.path.dirname(full_image_path), exist_ok=True)
+        if not os.path.exists(full_image_path):
+            import numpy as np
+            from PIL import Image
+            img = Image.fromarray(np.zeros((512, 512, 3), dtype=np.uint8))
+            img.save(full_image_path)
+    
+        payload = GenerationRequest(
+            project_id=project_id,
+            intent="full_redesign",
+            style="modern",
+            image_path=image_path,
+            request_analysis=True,
+            params={"steps": 5, "resolution": 384} # Speed up test
+        )
+    
+        task = TaskDTO(
+            id=uuid.uuid4(),
+            project_id=project_id,
+            type=TaskType.GENERATE,
+            trace_id=str(uuid.uuid4()),
+            payload=payload
+        )
+    
+        # Register in DB
+        db_session.add(DBProject(id=str(task.project_id), name="Test"))
+        db_session.add(DBTask(
+            id=str(task.id),
+            project_id=str(task.project_id),
+            status=task.status.value,
+            payload=task.payload.model_dump(mode='json'),
+            current_stage=task.current_stage.value,
+            trace_id=task.trace_id
+        ))
+        await db_session.commit()
+    
+        await executor.execute(task)
+    
+>       assert task.status == TaskStatus.COMPLETED
+E       AssertionError: assert <TaskStatus.FAILED: 'failed'> == <TaskStatus.C...: 'completed'>
+E         
+E         - completed
+E         + failed
+
+tests\validation\test_pipelines.py:213: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Device set to use cuda:0
+___________________ test_object_replace_pipeline_validation ___________________
+
+db_session = <sqlalchemy.orm.session.AsyncSession object at 0x000001C77DDE1AE0>
+
+    @pytest.mark.asyncio
+    async def test_object_replace_pipeline_validation(db_session):
+        """
+        Validate the replace object pipeline.
+        """
+        dispatcher = EventDispatcher()
+    
+        # Mock session factory for the executor
+        mock_session_factory = MagicMock()
+        mock_session_factory.return_value.__aenter__.return_value = db_session
+    
+        registry = ProviderRegistry.get_instance()
+        registry.register(ProviderType.GENERATION, "diffusers", DiffusersProvider(), is_default=True)
+        executor = PipelineExecutor(dispatcher, session_factory=mock_session_factory)
+    
+        project_id = uuid.uuid4()
+        image_path = "uploads/test_room.jpg"
+        mask_path = "masks/test_mask.png"
+    
+        from core.config.loader import get_config
+        storage_root = get_config().get("storage.root", "data")
+        full_mask_path = os.path.join(storage_root, mask_path)
+        os.makedirs(os.path.dirname(full_mask_path), exist_ok=True)
+        import numpy as np
+        from PIL import Image
+        mask = Image.fromarray(np.ones((512, 512), dtype=np.uint8) * 255)
+        mask.save(full_mask_path)
+    
+        payload = GenerationRequest(
+            project_id=project_id,
+            intent="replace_object",
+            style="scandinavian",
+            image_path=image_path,
+            mask_path=mask_path,
+            params={"steps": 5, "resolution": 384, "object_type": "sofa"}
+        )
+    
+        task = TaskDTO(
+            id=uuid.uuid4(),
+            project_id=project_id,
+            type=TaskType.GENERATE,
+            trace_id=str(uuid.uuid4()),
+            payload=payload
+        )
+    
+        # Register in DB
+        db_session.add(DBProject(id=str(task.project_id), name="Test"))
+        db_session.add(DBTask(
+            id=str(task.id),
+            project_id=str(task.project_id),
+            status=task.status.value,
+            payload=task.payload.model_dump(mode='json'),
+            current_stage=task.current_stage.value,
+            trace_id=task.trace_id
+        ))
+        await db_session.commit()
+        from core.config.manager import ConfigManager
+        from core.config.loader import get_config
+        config_mgr = ConfigManager.get_instance()
+        config_loader = get_config()
+    
+        orig_mock = config_mgr.config.setdefault("app", {}).get("mock_mode", False)
+        orig_allow = config_mgr.config.setdefault("generation", {}).get("allow_local_generation", False)
+    
+        config_mgr.config["app"]["mock_mode"] = False
+        config_mgr.config["generation"]["allow_local_generation"] = True
+        config_loader.config_dict.setdefault("app", {})["mock_mode"] = False
+        config_loader.config_dict.setdefault("generation", {})["allow_local_generation"] = True
+    
+        # Also synchronize executor context config
+        executor.ctx.config.config.setdefault("app", {})["mock_mode"] = False
+        executor.ctx.config.config.setdefault("generation", {})["allow_local_generation"] = True
+    
+        try:
+            await executor.execute(task)
+        finally:
+            config_mgr.config["app"]["mock_mode"] = orig_mock
+            config_mgr.config["generation"]["allow_local_generation"] = orig_allow
+            config_loader.config_dict["app"]["mock_mode"] = orig_mock
+            config_loader.config_dict["generation"]["allow_local_generation"] = orig_allow
+    
+>       assert task.status == TaskStatus.COMPLETED
+E       AssertionError: assert <TaskStatus.FAILED: 'failed'> == <TaskStatus.C...: 'completed'>
+E         
+E         - completed
+E         + failed
+
+tests\validation\test_pipelines.py:299: AssertionError
+---------------------------- Captured stderr call -----------------------------
+Device set to use cuda:0
+============================== warnings summary ===============================
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:241
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_config.py:291
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_config.py:291
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_config.py:291
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pytest_asyncio\plugin.py:255
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pytest_asyncio\plugin.py:255: PytestDeprecationWarning: cleanup_lifecycle_manager is asynchronous and explicitly requests the "event_loop" fixture. Asynchronous fixtures and test functions should use "asyncio.get_running_loop()" instead.
+    warnings.warn(
+
+tests\api\test_security.py:48
+  tests\api\test_security.py:48: PytestDeprecationWarning: test_queue_crash_recovery is asynchronous and explicitly requests the "event_loop" fixture. Asynchronous fixtures and test functions should use "asyncio.get_running_loop()" instead.
+    @pytest.mark.asyncio
+
+tests\api\test_security.py:112
+  tests\api\test_security.py:112: PytestDeprecationWarning: test_queue_graceful_shutdown_cancellation is asynchronous and explicitly requests the "event_loop" fixture. Asynchronous fixtures and test functions should use "asyncio.get_running_loop()" instead.
+    @pytest.mark.asyncio
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_fields.py:132
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_fields.py:132: UserWarning: Field "model_pinning_enabled" in ExecutionProfile has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+..\..\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_fields.py:132
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\_internal\_fields.py:132: UserWarning: Field "model_tier" in ExecutionProfile has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+tests/api/test_health.py::test_health_check
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pytest_asyncio\plugin.py:783: DeprecationWarning: The event_loop fixture provided by pytest-asyncio has been redefined in
+  C:\Users\1\Desktop\roomai\tests\conftest.py:47
+  Replacing the event_loop fixture with a custom implementation is deprecated
+  and will lead to errors in the future.
+  If you want to request an asyncio event loop with a scope other than function
+  scope, use the "scope" argument to the asyncio mark when marking the tests.
+  If you want to return different types of event loops, use the event_loop_policy
+  fixture.
+  
+    warnings.warn(
+
+tests/test_failure_injection.py: 1 warning
+tests/test_p1_visual_intelligence.py: 3 warnings
+tests/test_production_suite.py: 25 warnings
+tests/validation/test_modern_generation.py: 4 warnings
+tests/validation/test_pipelines.py: 2 warnings
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\image_processing_base.py:417: UserWarning: The following named arguments are not valid for `SegformerImageProcessor.__init__` and were ignored: 'reduce_labels'
+    image_processor = cls(**image_processor_dict)
+
+tests/test_failure_injection.py: 1 warning
+tests/test_p1_visual_intelligence.py: 3 warnings
+tests/test_production_suite.py: 75 warnings
+tests/validation/test_modern_generation.py: 12 warnings
+tests/validation/test_pipelines.py: 6 warnings
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\transformers\pipelines\image_segmentation.py:223: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+    mask = Image.fromarray(mask.astype(np.uint8), mode="L")
+
+tests/test_geometry_enforcement.py::test_geometry_validation_middleware_prod
+  sys:1: SAWarning: Column 'user_subscriptions.user_id' is marked as a member of the primary key for table 'user_subscriptions', but has no Python-side or server-side default generator indicated, nor does it indicate 'autoincrement=True' or 'nullable=True', and no explicit value is passed.  Primary key columns typically may not store NULL.
+
+tests/test_geometry_enforcement.py::test_contract_evolution
+  C:\Users\1\Desktop\roomai\core\pipeline\routing\contracts.py:17: PydanticDeprecatedSince20: Pydantic V1 style `@validator` validators are deprecated. You should migrate to Pydantic V2 style `@field_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/
+    @validator("params")
+
+tests/test_mobile_api.py::test_mobile_mask_optimize
+  C:\Users\1\Desktop\roomai\api\routes\mobile.py:926: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+    rgba_img = Image.fromarray(rgba_arr, "RGBA")
+
+tests/test_p1_visual_intelligence.py::test_advanced_visual_critic_scoring
+tests/test_p1_visual_intelligence.py::test_infinite_reroll_prevention
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\_core\fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+    return _methods._mean(a, axis=axis, dtype=dtype,
+
+tests/test_p1_visual_intelligence.py::test_advanced_visual_critic_scoring
+tests/test_p1_visual_intelligence.py::test_infinite_reroll_prevention
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\_core\_methods.py:145: RuntimeWarning: invalid value encountered in divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_p1_visual_intelligence.py::test_advanced_visual_critic_scoring
+tests/test_p1_visual_intelligence.py::test_infinite_reroll_prevention
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\numpy\_core\_methods.py:137: RuntimeWarning: invalid value encountered in divide
+    ret = um.true_divide(
+
+tests/test_user_impersonation_extra.py::test_smart_generate_and_commit_impersonation_protection
+tests/test_user_impersonation_extra.py::test_smart_generate_and_commit_impersonation_protection
+  C:\Users\1\AppData\Local\Programs\Python\Python310\lib\site-packages\pydantic\main.py:1086: PydanticDeprecatedSince20: The `__fields__` attribute is deprecated, use `model_fields` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

@@ -1,0 +1,453 @@
+--- TOP 50 GOD MODULES ---
+1. core/pipeline/stages/generation_stage.py | LOC: 1404 | CC: 201 | Fan-In: 44 | Fan-Out: 68 | Danger: 31889052
+2. core/scene_analysis/transformation_intelligence.py | LOC: 680 | CC: 94 | Fan-In: 37 | Fan-Out: 218 | Danger: 16363520
+3. core/product_intelligence/catalog.py | LOC: 446 | CC: 93 | Fan-In: 21 | Fan-Out: 261 | Danger: 11738274
+4. core/router/prompt_composer.py | LOC: 416 | CC: 74 | Fan-In: 168 | Fan-Out: 212 | Danger: 11728704
+5. api/routes/sessions.py | LOC: 691 | CC: 110 | Fan-In: 23 | Fan-Out: 130 | Danger: 11705540
+6. core/product_intelligence/visual_matching.py | LOC: 433 | CC: 108 | Fan-In: 21 | Fan-Out: 107 | Danger: 6032556
+7. core/product_intelligence/ranking_v2.py | LOC: 904 | CC: 108 | Fan-In: 20 | Fan-Out: 37 | Danger: 5662656
+8. core/generation/image_processing/mask_processor.py | LOC: 419 | CC: 49 | Fan-In: 44 | Fan-Out: 215 | Danger: 5338060
+9. api/routes/vision.py | LOC: 385 | CC: 61 | Fan-In: 23 | Fan-Out: 130 | Danger: 3616690
+10. core/database/repositories/session_repository.py | LOC: 362 | CC: 51 | Fan-In: 175 | Fan-Out: 19 | Danger: 3600090
+11. core/storage/asset_storage_adapter.py | LOC: 444 | CC: 62 | Fan-In: 19 | Fan-Out: 110 | Danger: 3578640
+12. core/knowledge/scene_dominance_engine.py | LOC: 240 | CC: 54 | Fan-In: 18 | Fan-Out: 212 | Danger: 2993760
+13. core/router/intent_expansion_layer.py | LOC: 351 | CC: 33 | Fan-In: 44 | Fan-Out: 212 | Danger: 2976831
+14. core/providers/ollama_design_reasoner.py | LOC: 260 | CC: 35 | Fan-In: 34 | Fan-Out: 212 | Danger: 2247700
+15. core/generation/lifecycle_manager.py | LOC: 320 | CC: 60 | Fan-In: 69 | Fan-Out: 26 | Danger: 1843200
+16. api/routes/tasks.py | LOC: 453 | CC: 69 | Fan-In: 6 | Fan-Out: 49 | Danger: 1750392
+17. benchmark_providers.py | LOC: 304 | CC: 36 | Fan-In: 0 | Fan-Out: 118 | Danger: 1302336
+18. core/pipeline/stages/mask_prepare.py | LOC: 321 | CC: 69 | Fan-In: 19 | Fan-Out: 38 | Danger: 1284642
+19. core/generation/session_manager.py | LOC: 282 | CC: 40 | Fan-In: 71 | Fan-Out: 38 | Danger: 1240800
+20. providers/generation/horde_provider.py | LOC: 278 | CC: 25 | Fan-In: 33 | Fan-Out: 127 | Danger: 1118950
+21. core/utils/translator.py | LOC: 440 | CC: 11 | Fan-In: 18 | Fan-Out: 212 | Danger: 1118040
+22. core/pipeline/stages/prompt_parse.py | LOC: 291 | CC: 46 | Fan-In: 20 | Fan-Out: 54 | Danger: 1003950
+23. core/pipeline/executor.py | LOC: 258 | CC: 39 | Fan-In: 38 | Fan-Out: 54 | Danger: 935766
+24. main.py | LOC: 408 | CC: 20 | Fan-In: 9 | Fan-Out: 101 | Danger: 905760
+25. api/routes/mobile.py | LOC: 253 | CC: 24 | Fan-In: 3 | Fan-Out: 130 | Danger: 813648
+26. core/product_intelligence/matching.py | LOC: 379 | CC: 64 | Fan-In: 20 | Fan-Out: 10 | Danger: 751936
+27. core/product_intelligence/composition.py | LOC: 151 | CC: 27 | Fan-In: 168 | Fan-Out: 8 | Danger: 721629
+28. core/generation/model_manager.py | LOC: 233 | CC: 39 | Fan-In: 64 | Fan-Out: 7 | Danger: 654264
+29. providers/vision/sam_provider.py | LOC: 270 | CC: 32 | Fan-In: 42 | Fan-Out: 28 | Danger: 613440
+30. providers/generation/fal_provider.py | LOC: 271 | CC: 34 | Fan-In: 22 | Fan-Out: 40 | Danger: 580482
+31. core/queue/manager.py | LOC: 261 | CC: 26 | Fan-In: 44 | Fan-Out: 27 | Danger: 488592
+32. core/product_intelligence/ranking.py | LOC: 286 | CC: 63 | Fan-In: 19 | Fan-Out: 7 | Danger: 486486
+33. providers/generation/huggingface_provider.py | LOC: 259 | CC: 28 | Fan-In: 26 | Fan-Out: 40 | Danger: 485884
+34. core/storage/asset_manager.py | LOC: 226 | CC: 29 | Fan-In: 55 | Fan-Out: 17 | Danger: 478442
+35. core/critic/reroll_orchestrator.py | LOC: 293 | CC: 31 | Fan-In: 20 | Fan-Out: 21 | Danger: 381486
+36. core/router/scene_aware_prompt_augmenter.py | LOC: 109 | CC: 15 | Fan-In: 19 | Fan-Out: 213 | Danger: 380955
+37. audit_phase12.py | LOC: 289 | CC: 24 | Fan-In: 0 | Fan-Out: 51 | Danger: 360672
+38. core/database/repositories/product_repository.py | LOC: 181 | CC: 11 | Fan-In: 174 | Fan-Out: 6 | Danger: 360371
+39. audit_steps_2_4.py | LOC: 305 | CC: 22 | Fan-In: 0 | Fan-Out: 52 | Danger: 355630
+40. providers/vision/segmentation_provider.py | LOC: 189 | CC: 27 | Fan-In: 37 | Fan-Out: 27 | Danger: 331695
+41. core/scene_analysis/scene_graph_engine.py | LOC: 188 | CC: 29 | Fan-In: 34 | Fan-Out: 21 | Danger: 305312
+42. core/generation/operations.py | LOC: 242 | CC: 21 | Fan-In: 39 | Fan-Out: 16 | Danger: 284592
+43. core/pipeline/stages/production_safety.py | LOC: 189 | CC: 19 | Fan-In: 38 | Fan-Out: 39 | Danger: 280098
+44. providers/storage/s3_provider.py | LOC: 118 | CC: 20 | Fan-In: 1 | Fan-Out: 116 | Danger: 278480
+45. core/router/commands.py | LOC: 239 | CC: 51 | Fan-In: 19 | Fan-Out: 2 | Danger: 268158
+46. verify_phase13.py | LOC: 228 | CC: 22 | Fan-In: 0 | Fan-Out: 51 | Danger: 260832
+47. core/storage/garbage_collector.py | LOC: 125 | CC: 36 | Fan-In: 18 | Fan-Out: 34 | Danger: 238500
+48. providers/generation/ic_light_provider.py | LOC: 157 | CC: 24 | Fan-In: 27 | Fan-Out: 31 | Danger: 222312
+49. api/routes/upload.py | LOC: 138 | CC: 14 | Fan-In: 2 | Fan-Out: 111 | Danger: 220248
+50. core/events/event_bus.py | LOC: 253 | CC: 30 | Fan-In: 21 | Fan-Out: 5 | Danger: 204930
+
+--- TEST COVERAGE ---
+TESTED PATHS:
+* api/dto/models.py
+* api/dto/products.py
+* api/middleware/geometry_validation.py
+* api/middleware/telemetry.py
+* api/middleware/yc_hardening.py
+* api/routes/__init__.py
+* api/routes/debug.py
+* api/routes/health.py
+* api/routes/logs.py
+* api/routes/mobile.py
+* api/routes/product_discovery.py
+* api/routes/products.py
+* api/routes/projects.py
+* api/routes/sessions.py
+* api/routes/system.py
+* api/routes/tasks.py
+* api/routes/upload.py
+* api/routes/versions.py
+* api/routes/vision.py
+* audit_design_intelligence.py
+* audit_direct_providers.py
+* audit_ic_light_standalone.py
+* audit_phase12.py
+* audit_steps_2_4.py
+* core/cache/service.py
+* core/config/loader.py
+* core/config/manager.py
+* core/critic/artifact_critic.py
+* core/critic/design_critic.py
+* core/critic/geometry_critic.py
+* core/critic/lighting_critic.py
+* core/critic/object_critic.py
+* core/critic/reroll_orchestrator.py
+* core/database/models.py
+* core/database/repositories/checkpoint_repository.py
+* core/database/repositories/event_repository.py
+* core/database/repositories/product_repository.py
+* core/database/repositories/session_repository.py
+* core/database/repository.py
+* core/database/session.py
+* core/database/version_repository.py
+* core/design_reasoning/layout_reasoner.py
+* core/design_reasoning/semantic_style_reasoner.py
+* core/events/dispatcher.py
+* core/events/event_bus.py
+* core/exceptions/__init__.py
+* core/exceptions/base.py
+* core/generation/__init__.py
+* core/generation/execution_planner.py
+* core/generation/gpu_runtime_state.py
+* core/generation/gpu_scheduler.py
+* core/generation/image_processing/mask_processor.py
+* core/generation/image_processing/service.py
+* core/generation/incremental_engine.py
+* core/generation/inference_reservation.py
+* core/generation/lifecycle_manager.py
+* core/generation/model_manager.py
+* core/generation/operations.py
+* core/generation/presets.py
+* core/generation/profile_manager.py
+* core/generation/runtime_cache.py
+* core/generation/session_manager.py
+* core/generation/vram_orchestrator.py
+* core/generation/vram_stabilizer.py
+* core/knowledge/concept_normalizer.py
+* core/knowledge/knowledge_base.py
+* core/knowledge/knowledge_enricher.py
+* core/knowledge/scene_dominance_engine.py
+* core/knowledge/semantic_deduplicator.py
+* core/knowledge/semantic_hierarchy_engine.py
+* core/logging/logger.py
+* core/materials/material_reasoner.py
+* core/observability/metrics.py
+* core/observability/metrics_registry.py
+* core/observability/runtime_telemetry.py
+* core/observability/structured_logger.py
+* core/observability/tracing_runtime.py
+* core/pipeline/context.py
+* core/pipeline/crash_recovery.py
+* core/pipeline/executor.py
+* core/pipeline/routing/contracts.py
+* core/pipeline/routing/observability.py
+* core/pipeline/routing/policy_engine.py
+* core/pipeline/routing/scheduler.py
+* core/pipeline/routing/simulator.py
+* core/pipeline/runtime_job_graph.py
+* core/pipeline/stages/__init__.py
+* core/pipeline/stages/base.py
+* core/pipeline/stages/complete.py
+* core/pipeline/stages/create_version.py
+* core/pipeline/stages/generation_stage.py
+* core/pipeline/stages/mask_prepare.py
+* core/pipeline/stages/postprocess.py
+* core/pipeline/stages/prepare_depth.py
+* core/pipeline/stages/preprocess.py
+* core/pipeline/stages/production_safety.py
+* core/pipeline/stages/prompt_parse.py
+* core/pipeline/stages/save_results.py
+* core/product_discovery/catalog.py
+* core/product_discovery/connectors.py
+* core/product_discovery/image_processor.py
+* core/product_discovery/service.py
+* core/product_intelligence/catalog.py
+* core/product_intelligence/composition.py
+* core/product_intelligence/interfaces.py
+* core/product_intelligence/learning.py
+* core/product_intelligence/manager.py
+* core/product_intelligence/matching.py
+* core/product_intelligence/ranking.py
+* core/product_intelligence/ranking_v2.py
+* core/product_intelligence/revenue.py
+* core/product_intelligence/style.py
+* core/product_intelligence/visual_matching.py
+* core/providers/claude_design_reasoner.py
+* core/providers/design_reasoner_provider.py
+* core/providers/gemini_design_reasoner.py
+* core/providers/health_manager.py
+* core/providers/ollama_design_reasoner.py
+* core/providers/openai_design_reasoner.py
+* core/providers/openrouter_design_reasoner.py
+* core/providers/registry.py
+* core/queue/base.py
+* core/queue/celery_queue.py
+* core/queue/distributed_executor.py
+* core/queue/heartbeat_manager.py
+* core/queue/manager.py
+* core/queue/task_claiming.py
+* core/queue/worker_pool.py
+* core/queue/worker_runtime.py
+* core/router/auto_prompt_builder.py
+* core/router/commands.py
+* core/router/delta_engine.py
+* core/router/design_llm_brain.py
+* core/router/intent_expansion_layer.py
+* core/router/object_tracking.py
+* core/router/presets.py
+* core/router/projection_engine.py
+* core/router/prompt_composer.py
+* core/router/renderers/base.py
+* core/router/scene_aware_prompt_augmenter.py
+* core/router/scene_specification.py
+* core/router/scene_specification_builder.py
+* core/router/service.py
+* core/router/video_specification.py
+* core/runtime/lifecycle_manager.py
+* core/runtime/mobile_sync.py
+* core/scene_analysis/analyzer.py
+* core/scene_analysis/reference_analyzer.py
+* core/scene_analysis/reflection_detector.py
+* core/scene_analysis/scene_classifier_provider.py
+* core/scene_analysis/scene_graph.py
+* core/scene_analysis/scene_graph_engine.py
+* core/scene_analysis/scene_graph_validator.py
+* core/scene_analysis/scene_inference.py
+* core/scene_analysis/scene_object_registry.py
+* core/scene_analysis/structural_detector.py
+* core/scene_analysis/transformation_intelligence.py
+* core/security/validator.py
+* core/storage/artifact_lifecycle.py
+* core/storage/artifact_registry.py
+* core/storage/asset_manager.py
+* core/storage/asset_storage_adapter.py
+* core/storage/garbage_collector.py
+* core/storage/service.py
+* core/utils/translator.py
+* core/versioning/__init__.py
+* core/versioning/service.py
+* core/vision/__init__.py
+* core/vision/masking/service.py
+* developer_debug_visualizer.py
+* main.py
+* migration_manager.py
+* providers/generation/__init__.py
+* providers/generation/base.py
+* providers/generation/controlnet_provider.py
+* providers/generation/diffusers_provider.py
+* providers/generation/external_api_provider.py
+* providers/generation/fal_provider.py
+* providers/generation/flux_provider.py
+* providers/generation/horde_provider.py
+* providers/generation/huggingface_provider.py
+* providers/generation/ic_light_provider.py
+* providers/generation/juggernaut_provider.py
+* providers/generation/local_basic_provider.py
+* providers/generation/openrouter_provider.py
+* providers/generation/realvis_provider.py
+* providers/generation/sdxl_inpaint_provider.py
+* providers/llm/base.py
+* providers/llm/fallback_provider.py
+* providers/llm/ollama_provider.py
+* providers/llm/openrouter_provider.py
+* providers/provider_registry.py
+* providers/provider_runtime.py
+* providers/storage/base.py
+* providers/storage/local_provider.py
+* providers/storage/s3_provider.py
+* providers/vision/__init__.py
+* providers/vision/base.py
+* providers/vision/depth_provider.py
+* providers/vision/object_detection/yolo_provider.py
+* providers/vision/sam_provider.py
+* providers/vision/scene_classifier_provider.py
+* providers/vision/segmentation_provider.py
+* providers/vision/style_provider.py
+* run_end_to_end.py
+* validate_intent_expansion.py
+* validate_phase13_final.py
+* validate_phase13_full.py
+* validate_prompt_composer.py
+* verify_ic_light.py
+* verify_images.py
+* verify_phase13.py
+
+UNTESTED PATHS:
+* api/__init__.py
+* api/dto/__init__.py
+* api/dto/mobile.py
+* audit_full.py
+* audit_part1.py
+* benchmark_providers.py
+* compare_styles.py
+* core/__init__.py
+* core/cache/__init__.py
+* core/config/__init__.py
+* core/critic/__init__.py
+* core/database/__init__.py
+* core/events/__init__.py
+* core/logging/__init__.py
+* core/observability/__init__.py
+* core/pipeline/__init__.py
+* core/product_discovery/__init__.py
+* core/product_discovery/interfaces.py
+* core/product_intelligence/__init__.py
+* core/providers/__init__.py
+* core/queue/__init__.py
+* core/queue/celery_app.py
+* core/router/__init__.py
+* core/router/intent_router.py
+* core/router/model_router.py
+* core/router/prompt_templates.py
+* core/router/renderers/__init__.py
+* core/router/renderers/flux.py
+* core/router/renderers/gpt.py
+* core/router/renderers/imagen.py
+* core/router/renderers/legacy.py
+* core/router/renderers/sdxl.py
+* core/router/room_program.py
+* core/router/style_profile.py
+* core/scene_analysis/__init__.py
+* core/security/__init__.py
+* core/storage/__init__.py
+* providers/__init__.py
+* providers/llm/__init__.py
+* providers/storage/__init__.py
+* run_audit.py
+* trace_style_path.py
+
+--- SECURITY FINDINGS ---
+File: audit_part1.py | Line: 39 | Risk: Medium | Type: os.getenv | Code: api_key = os.environ.get("AI_HORDE_API_KEY", "0000000000")
+File: benchmark_providers.py | Line: 52 | Risk: Medium | Type: os.getenv | Code: api_key = os.getenv("AI_HORDE_API_KEY") or "-nTVvLR4ArjHiC0wgqc_4Q"
+File: benchmark_providers.py | Line: 137 | Risk: Medium | Type: os.getenv | Code: api_key = os.getenv("DEEPINFRA_API_KEY")
+File: benchmark_providers.py | Line: 175 | Risk: Medium | Type: os.getenv | Code: api_key = os.getenv("FAL_KEY")
+File: benchmark_providers.py | Line: 214 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("HF_TOKEN")
+File: benchmark_providers.py | Line: 249 | Risk: Medium | Type: os.getenv | Code: api_key = os.getenv("GEMINI_API_KEY")
+File: scratch_forensic_metrics_v2.py | Line: 142 | Risk: Medium | Type: os.getenv | Code: # Поиск os.getenv
+File: scratch_forensic_metrics_v2.py | Line: 143 | Risk: Medium | Type: os.getenv | Code: if "os.getenv" in line or "os.environ" in line:
+File: scratch_forensic_metrics_v2.py | Line: 145 | Risk: Medium | Type: os.getenv | Code: "file": f, "line": idx, "type": "os.getenv", "risk": "Medium", "code": line.strip()
+File: scratch_forensic_metrics_v2.py | Line: 148 | Risk: High | Type: eval/exec | Code: if "eval(" in line or "exec(" in line:
+File: scratch_forensic_metrics_v2.py | Line: 153 | Risk: High | Type: subprocess | Code: # Поиск subprocess/shell
+File: scratch_forensic_metrics_v2.py | Line: 154 | Risk: High | Type: subprocess | Code: if "subprocess" in line or "os.system" in line:
+File: scratch_forensic_metrics_v2.py | Line: 156 | Risk: High | Type: subprocess | Code: "file": f, "line": idx, "type": "subprocess", "risk": "High", "code": line.strip()
+File: scratch_forensic_metrics_v2.py | Line: 159 | Risk: High | Type: raw_sql | Code: if "execute(" in line and ("select " in line.lower() or "insert " in line.lower() or "update " in line.lower()):
+File: scratch_openrouter_audit.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: env_key = os.getenv("OPENROUTER_API_KEY")
+File: scratch_openrouter_audit.py | Line: 19 | Risk: Medium | Type: os.getenv | Code: print(f"Key in os.environ: {'FOUND' if 'OPENROUTER_API_KEY' in os.environ else 'NOT FOUND'}")
+File: scratch_openrouter_audit.py | Line: 21 | Risk: Medium | Type: os.getenv | Code: active_key = env_key or yaml_key or os.getenv("OPENROUTER_API_KEY")
+File: scratch_run_forensic_investigation.py | Line: 3 | Risk: High | Type: subprocess | Code: import subprocess
+File: scratch_run_forensic_investigation.py | Line: 35 | Risk: High | Type: subprocess | Code: server_process = subprocess.Popen(
+File: scratch_test_fal.py | Line: 8 | Risk: Medium | Type: os.getenv | Code: fal_key = os.getenv("FAL_KEY")
+File: scratch_test_hf.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("HF_TOKEN")
+File: scratch_test_hf_all_models.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("HF_TOKEN")
+File: scratch_test_hf_inpaint.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("HF_TOKEN")
+File: scratch_test_hf_t2i.py | Line: 7 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("HF_TOKEN")
+File: scratch_test_openrouter.py | Line: 7 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("OPENROUTER_API_KEY")
+File: scratch_test_or_image.py | Line: 7 | Risk: Medium | Type: os.getenv | Code: token = os.getenv("OPENROUTER_API_KEY")
+File: test_horde_connection.py | Line: 17 | Risk: Medium | Type: os.getenv | Code: API_KEY = os.getenv("AI_HORDE_API_KEY", "0000000000")
+File: api/middleware/geometry_validation.py | Line: 18 | Risk: Medium | Type: os.getenv | Code: is_production = self.config.env in ("prod", "production") or os.getenv("ENV") in ("prod", "production")
+File: api/middleware/yc_hardening.py | Line: 13 | Risk: Medium | Type: os.getenv | Code: self.max_concurrency = int(os.getenv("YC_MAX_CONCURRENCY", max_concurrency))
+File: api/middleware/yc_hardening.py | Line: 14 | Risk: Medium | Type: os.getenv | Code: self.rate_limit_window = float(os.getenv("YC_RATE_LIMIT_WINDOW", rate_limit_window))
+File: api/middleware/yc_hardening.py | Line: 15 | Risk: Medium | Type: os.getenv | Code: self.max_requests_per_window = int(os.getenv("YC_RATE_LIMIT_MAX_REQ", max_requests_per_window))
+File: api/middleware/yc_hardening.py | Line: 18 | Risk: Medium | Type: os.getenv | Code: self.max_queue_size = int(os.getenv("YC_MAX_QUEUE_SIZE", 50))
+File: api/middleware/yc_hardening.py | Line: 19 | Risk: Medium | Type: os.getenv | Code: self.queue_timeout = float(os.getenv("YC_QUEUE_TIMEOUT", 2.0))
+File: api/routes/products.py | Line: 58 | Risk: Medium | Type: os.getenv | Code: salt = os.getenv("RPIL_SECURE_SALT", "RPIL_RUSSIA_SECURE_SALT_2026")
+File: core/config/loader.py | Line: 27 | Risk: Medium | Type: os.getenv | Code: hf_token = os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACEHUB_API_TOKEN")
+File: core/config/manager.py | Line: 33 | Risk: Medium | Type: os.getenv | Code: env = os.getenv("APP_ENV", "local")
+File: core/config/manager.py | Line: 52 | Risk: Medium | Type: os.getenv | Code: hf_token = os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACEHUB_API_TOKEN")
+File: core/config/manager.py | Line: 58 | Risk: Medium | Type: os.getenv | Code: openrouter_key = os.getenv("OPENROUTER_API_KEY")
+File: core/config/manager.py | Line: 64 | Risk: Medium | Type: os.getenv | Code: if os.getenv("MINIMAL_PIPELINE_DEBUG") == "true":
+File: core/database/session.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: DATABASE_REPLICA_URL = os.getenv("DATABASE_REPLICA_URL", None)
+File: core/pipeline/stages/generation_stage.py | Line: 90 | Risk: Medium | Type: os.getenv | Code: is_production = ctx.config.get("app.env", "dev") == "prod" or os.getenv("ENV") == "prod" or os.getenv("APP_ENV") == "prod"
+File: core/pipeline/stages/generation_stage.py | Line: 344 | Risk: Medium | Type: os.getenv | Code: is_production = get_config().get("app.env", "dev") == "prod" or os.getenv("ENV") == "prod" or os.getenv("APP_ENV") == "prod"
+File: core/pipeline/stages/prompt_parse.py | Line: 267 | Risk: Medium | Type: os.getenv | Code: if os.getenv("PROMPT_TRACE", "false").lower() == "true":
+File: core/product_intelligence/learning.py | Line: 31 | Risk: Medium | Type: os.getenv | Code: self.s3_offload = os.getenv("S3_LOG_OFFLOAD", "false").lower() == "true"
+File: core/product_intelligence/learning.py | Line: 32 | Risk: Medium | Type: os.getenv | Code: self.s3_bucket = os.getenv("S3_LOGS_BUCKET", "roomai-logs")
+File: core/product_intelligence/learning.py | Line: 39 | Risk: Medium | Type: os.getenv | Code: aws_access_key_id=os.getenv("S3_ACCESS_KEY_ID"),
+File: core/product_intelligence/learning.py | Line: 40 | Risk: Medium | Type: os.getenv | Code: aws_secret_access_key=os.getenv("S3_SECRET_ACCESS_KEY"),
+File: core/product_intelligence/learning.py | Line: 41 | Risk: Medium | Type: os.getenv | Code: endpoint_url=os.getenv("S3_ENDPOINT_URL", "https://storage.yandexcloud.net"),
+File: core/product_intelligence/learning.py | Line: 42 | Risk: Medium | Type: os.getenv | Code: region_name=os.getenv("S3_REGION_NAME", "ru-central1")
+File: core/product_intelligence/ranking_v2.py | Line: 607 | Risk: Medium | Type: os.getenv | Code: redis_host = os.getenv("REDIS_HOST", "localhost")
+File: core/product_intelligence/ranking_v2.py | Line: 608 | Risk: Medium | Type: os.getenv | Code: redis_port = int(os.getenv("REDIS_PORT", 6379))
+File: core/product_intelligence/ranking_v2.py | Line: 609 | Risk: Medium | Type: os.getenv | Code: redis_password = os.getenv("REDIS_PASSWORD", None)
+File: core/product_intelligence/ranking_v2.py | Line: 612 | Risk: Medium | Type: os.getenv | Code: self.use_redis = os.getenv("USE_REDIS", "false").lower() == "true" and "pytest" not in sys.modules
+File: core/storage/asset_manager.py | Line: 36 | Risk: Medium | Type: os.getenv | Code: bucket_name = self.config.get("storage.s3.bucket_name") or os.getenv("S3_BUCKET_NAME") or "roomai-assets"
+File: core/storage/asset_manager.py | Line: 37 | Risk: Medium | Type: os.getenv | Code: region_name = self.config.get("storage.s3.region_name") or os.getenv("S3_REGION_NAME") or "us-east-1"
+File: core/storage/asset_manager.py | Line: 38 | Risk: Medium | Type: os.getenv | Code: endpoint_url = self.config.get("storage.s3.endpoint_url") or os.getenv("S3_ENDPOINT_URL")
+File: core/storage/asset_manager.py | Line: 46 | Risk: Medium | Type: os.getenv | Code: account_id = self.config.get("storage.r2.account_id") or os.getenv("R2_ACCOUNT_ID")
+File: core/storage/asset_manager.py | Line: 47 | Risk: Medium | Type: os.getenv | Code: bucket_name = self.config.get("storage.r2.bucket_name") or os.getenv("R2_BUCKET_NAME") or "roomai-assets"
+File: core/storage/asset_storage_adapter.py | Line: 184 | Risk: Medium | Type: os.getenv | Code: key_id = aws_access_key_id or os.getenv("AWS_ACCESS_KEY_ID") or os.getenv("S3_ACCESS_KEY_ID")
+File: core/storage/asset_storage_adapter.py | Line: 185 | Risk: Medium | Type: os.getenv | Code: secret_key = aws_secret_access_key or os.getenv("AWS_SECRET_ACCESS_KEY") or os.getenv("S3_SECRET_ACCESS_KEY")
+File: core/storage/asset_storage_adapter.py | Line: 186 | Risk: Medium | Type: os.getenv | Code: ep_url = endpoint_url or os.getenv("S3_ENDPOINT_URL")
+File: core/storage/asset_storage_adapter.py | Line: 187 | Risk: Medium | Type: os.getenv | Code: reg_name = region_name or os.getenv("S3_REGION_NAME") or "us-east-1"
+File: core/storage/asset_storage_adapter.py | Line: 434 | Risk: Medium | Type: os.getenv | Code: if account_id or os.getenv("R2_ACCOUNT_ID"):
+File: core/storage/asset_storage_adapter.py | Line: 435 | Risk: Medium | Type: os.getenv | Code: acc_id = account_id or os.getenv("R2_ACCOUNT_ID")
+File: core/storage/asset_storage_adapter.py | Line: 441 | Risk: Medium | Type: os.getenv | Code: aws_access_key_id=aws_access_key_id or os.getenv("R2_ACCESS_KEY_ID"),
+File: core/storage/asset_storage_adapter.py | Line: 442 | Risk: Medium | Type: os.getenv | Code: aws_secret_access_key=aws_secret_access_key or os.getenv("R2_SECRET_ACCESS_KEY"),
+File: providers/generation/fal_provider.py | Line: 23 | Risk: Medium | Type: os.getenv | Code: self.api_key = api_key or self.config.get("generation.fal.api_key") or os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY")
+File: providers/generation/horde_provider.py | Line: 36 | Risk: Medium | Type: os.getenv | Code: self.api_key: str = os.getenv("AI_HORDE_API_KEY", "0000000000")
+File: providers/generation/huggingface_provider.py | Line: 35 | Risk: Medium | Type: os.getenv | Code: or os.getenv("HF_PROXY")
+File: providers/generation/huggingface_provider.py | Line: 36 | Risk: Medium | Type: os.getenv | Code: or os.getenv("HTTPS_PROXY")
+File: providers/generation/huggingface_provider.py | Line: 37 | Risk: Medium | Type: os.getenv | Code: or os.getenv("HTTP_PROXY")
+File: providers/generation/huggingface_provider.py | Line: 56 | Risk: Medium | Type: os.getenv | Code: os.getenv("HF_TOKEN")
+File: providers/generation/huggingface_provider.py | Line: 57 | Risk: Medium | Type: os.getenv | Code: or os.getenv("HUGGINGFACEHUB_API_TOKEN")
+File: providers/generation/openrouter_provider.py | Line: 22 | Risk: Medium | Type: os.getenv | Code: self.api_key = api_key or self.config.get("llm.openrouter.api_key") or os.getenv("OPENROUTER_API_KEY")
+File: providers/llm/openrouter_provider.py | Line: 18 | Risk: Medium | Type: os.getenv | Code: self.api_key = api_key or self.config.get("llm.openrouter.api_key") or os.getenv("OPENROUTER_API_KEY")
+File: scripts/enrichment_audit.py | Line: 11 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/model_audit.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase153_validation.py | Line: 8 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase154_benchmark.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase166_validation.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase16_test.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase17_validation.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/phase18_validation.py | Line: 7 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/quick_audit.py | Line: 3 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/quick_test.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/runtime_validator.py | Line: 95 | Risk: Medium | Type: os.getenv | Code: api_key = os.environ.get("AI_HORDE_API_KEY", "")
+File: scripts/runtime_validator.py | Line: 149 | Risk: Medium | Type: os.getenv | Code: hf_token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_KEY")
+File: scripts/run_validation.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/test_ollama.py | Line: 4 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/trace_audit.py | Line: 9 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: scripts/validate_llm_brain.py | Line: 10 | Risk: Medium | Type: os.getenv | Code: os.environ.pop(k, None)
+File: tests/test_geometry_enforcement.py | Line: 29 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 30 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 61 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = orig_env
+File: tests/test_geometry_enforcement.py | Line: 62 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = orig_env
+File: tests/test_geometry_enforcement.py | Line: 77 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 78 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 108 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = orig_env
+File: tests/test_geometry_enforcement.py | Line: 109 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = orig_env
+File: tests/test_geometry_enforcement.py | Line: 130 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 131 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = "prod"
+File: tests/test_geometry_enforcement.py | Line: 181 | Risk: Medium | Type: os.getenv | Code: os.environ["ENV"] = orig_env
+File: tests/test_geometry_enforcement.py | Line: 182 | Risk: Medium | Type: os.getenv | Code: os.environ["APP_ENV"] = orig_env
+File: tests/core/test_prompt_refactor.py | Line: 69 | Risk: Medium | Type: os.getenv | Code: os.environ["PROMPT_TRACE"] = "true"
+File: tests/core/test_prompt_refactor.py | Line: 116 | Risk: Medium | Type: os.getenv | Code: os.environ["PROMPT_TRACE"] = "false"
+
+--- PRODUCTION READINESS ---
+RETRY: benchmark_providers.py, scratch_forensic_metrics_v2.py, api/routes/debug.py, core/database/models.py, core/exceptions/base.py, core/pipeline/executor.py, core/pipeline/runtime_job_graph.py, core/pipeline/stages/generation_stage.py, core/product_intelligence/ranking_v2.py, core/providers/ollama_design_reasoner.py, core/queue/distributed_executor.py, core/queue/task_claiming.py, providers/generation/huggingface_provider.py, tests/test_p35_runtime_isolation.py, tests/test_p4_distributed_runtime.py, tests/validation/test_failures.py
+CIRCUIT_BREAKER: scratch_forensic_metrics_v2.py, core/pipeline/stages/production_safety.py, core/product_intelligence/matching.py, core/product_intelligence/ranking_v2.py, core/providers/health_manager.py, tests/test_rpil.py, tests/providers/test_health_and_openrouter.py
+IDEMPOTENCY: scratch_forensic_metrics_v2.py, core/pipeline/stages/production_safety.py, core/queue/task_claiming.py
+BACKPRESSURE: scratch_forensic_metrics_v2.py, api/middleware/yc_hardening.py, api/routes/products.py, core/database/repositories/product_repository.py, core/generation/execution_planner.py, core/generation/lifecycle_manager.py, core/generation/profile_manager.py, core/generation/vram_orchestrator.py, core/generation/vram_stabilizer.py, core/pipeline/routing/policy_engine.py, core/pipeline/routing/scheduler.py, core/pipeline/stages/generation_stage.py, core/pipeline/stages/production_safety.py, core/product_intelligence/ranking.py, core/queue/celery_app.py, core/queue/manager.py, core/runtime/mobile_sync.py, core/security/validator.py, core/storage/artifact_lifecycle.py, providers/generation/huggingface_provider.py, providers/vision/segmentation_provider.py, scripts/test_hf_connection.py, tests/test_geometry_enforcement.py, tests/test_long_session_stabilization.py, tests/test_p25_hardening.py, tests/test_p35_runtime_isolation.py, tests/core/generation/test_execution_profiles.py, tests/validation/test_stability_stress.py
+OBSERVABILITY: audit_design_intelligence.py, audit_direct_providers.py, audit_ic_light_standalone.py, audit_phase12.py, audit_steps_2_4.py, main.py, run_end_to_end.py, scratch_forensic_audit_v2.py, scratch_forensic_metrics_v2.py, scratch_generate_deep_audit.py, scratch_smoke_test.py, trace_style_path.py, validate_intent_expansion.py, validate_phase13_final.py, validate_phase13_full.py, verify_ic_light.py, verify_phase13.py, alembic/versions/b94335018756_initial_schema.py, api/dto/models.py, api/middleware/telemetry.py, api/middleware/yc_hardening.py, api/routes/mobile.py, api/routes/sessions.py, api/routes/tasks.py, core/critic/reroll_orchestrator.py, core/database/models.py, core/database/repository.py, core/design_reasoning/semantic_style_reasoner.py, core/events/dispatcher.py, core/knowledge/concept_normalizer.py, core/knowledge/knowledge_base.py, core/knowledge/scene_dominance_engine.py, core/knowledge/semantic_hierarchy_engine.py, core/logging/logger.py, core/observability/metrics.py, core/observability/metrics_registry.py, core/observability/runtime_telemetry.py, core/observability/structured_logger.py, core/observability/tracing_runtime.py, core/pipeline/context.py, core/pipeline/crash_recovery.py, core/pipeline/executor.py, core/pipeline/routing/contracts.py, core/pipeline/routing/observability.py, core/pipeline/stages/create_version.py, core/pipeline/stages/generation_stage.py, core/pipeline/stages/preprocess.py, core/pipeline/stages/prompt_parse.py, core/product_intelligence/matching.py, core/product_intelligence/ranking_v2.py, core/providers/ollama_design_reasoner.py, core/queue/celery_queue.py, core/queue/distributed_executor.py, core/queue/manager.py, core/router/presets.py, core/router/prompt_composer.py, core/router/scene_aware_prompt_augmenter.py, core/router/style_profile.py, core/scene_analysis/scene_graph_engine.py, core/scene_analysis/transformation_intelligence.py, providers/generation/ic_light_provider.py, providers/llm/fallback_provider.py, scripts/ai_selftest.py, scripts/compile_final_report.py, scripts/compile_prompt_report.py, scripts/enrichment_audit.py, scripts/model_audit.py, scripts/phase153_validation.py, scripts/phase154_benchmark.py, scripts/phase166_validation.py, scripts/phase16_test.py, scripts/phase17_validation.py, scripts/phase18_validation.py, scripts/quick_test.py, scripts/run_intent_audit.py, scripts/run_production_audit.py, scripts/run_prompt_quality_audit.py, scripts/run_runtime_validation.py, scripts/run_validation.py, scripts/run_visual_benchmark.py, scripts/trace_audit.py, scripts/validate_design_brain.py, scripts/validate_llm_brain.py, tests/test_failure_injection.py, tests/test_geometry_enforcement.py, tests/test_long_session_stabilization.py, tests/test_p0_features.py, tests/test_p1_visual_intelligence.py, tests/test_p25_hardening.py, tests/test_p4_distributed_runtime.py, tests/test_production_suite.py, tests/test_version_restore.py, tests/api/test_security.py, tests/core/test_pipeline.py, tests/core/test_prompt_refactor.py, tests/core/test_version_repository.py, tests/validation/test_design_intelligence.py, tests/validation/test_failures.py, tests/validation/test_modern_generation.py, tests/validation/test_pipelines.py, tests/validation/test_stability_stress.py
+HEALTH_CHECKS: main.py, scratch_forensic_audit_v2.py, scratch_forensic_metrics_v2.py, scratch_generate_deep_audit.py, scratch_run_forensic_investigation.py, alembic/env.py, alembic/versions/b94335018756_initial_schema.py, api/dto/mobile.py, api/dto/models.py, api/dto/products.py, api/routes/debug.py, api/routes/health.py, api/routes/products.py, api/routes/product_discovery.py, api/routes/projects.py, api/routes/sessions.py, api/routes/system.py, api/routes/vision.py, core/cache/service.py, core/config/loader.py, core/config/manager.py, core/critic/design_critic.py, core/critic/geometry_critic.py, core/critic/object_critic.py, core/critic/reroll_orchestrator.py, core/database/session.py, core/database/repositories/checkpoint_repository.py, core/database/repositories/event_repository.py, core/database/repositories/product_repository.py, core/database/repositories/session_repository.py, core/design_reasoning/layout_reasoner.py, core/design_reasoning/semantic_style_reasoner.py, core/events/dispatcher.py, core/events/event_bus.py, core/exceptions/base.py, core/generation/execution_planner.py, core/generation/gpu_runtime_state.py, core/generation/gpu_scheduler.py, core/generation/incremental_engine.py, core/generation/lifecycle_manager.py, core/generation/model_manager.py, core/generation/operations.py, core/generation/presets.py, core/generation/profile_manager.py, core/generation/runtime_cache.py, core/generation/session_manager.py, core/generation/vram_orchestrator.py, core/knowledge/concept_normalizer.py, core/knowledge/knowledge_base.py, core/knowledge/knowledge_enricher.py, core/knowledge/scene_dominance_engine.py, core/knowledge/semantic_deduplicator.py, core/knowledge/semantic_hierarchy_engine.py, core/logging/logger.py, core/materials/material_reasoner.py, core/observability/metrics.py, core/observability/metrics_registry.py, core/observability/runtime_telemetry.py, core/observability/structured_logger.py, core/observability/tracing_runtime.py, core/pipeline/context.py, core/pipeline/crash_recovery.py, core/pipeline/executor.py, core/pipeline/runtime_job_graph.py, core/pipeline/routing/contracts.py, core/pipeline/routing/observability.py, core/pipeline/routing/policy_engine.py, core/pipeline/routing/scheduler.py, core/pipeline/routing/simulator.py, core/pipeline/stages/generation_stage.py, core/pipeline/stages/production_safety.py, core/product_discovery/catalog.py, core/product_discovery/connectors.py, core/product_discovery/image_processor.py, core/product_discovery/interfaces.py, core/product_discovery/service.py, core/product_intelligence/catalog.py, core/product_intelligence/composition.py, core/product_intelligence/interfaces.py, core/product_intelligence/learning.py, core/product_intelligence/manager.py, core/product_intelligence/matching.py, core/product_intelligence/ranking.py, core/product_intelligence/ranking_v2.py, core/product_intelligence/revenue.py, core/product_intelligence/style.py, core/product_intelligence/visual_matching.py, core/product_intelligence/__init__.py, core/providers/claude_design_reasoner.py, core/providers/design_reasoner_provider.py, core/providers/gemini_design_reasoner.py, core/providers/health_manager.py, core/providers/ollama_design_reasoner.py, core/providers/openai_design_reasoner.py, core/providers/openrouter_design_reasoner.py, core/providers/registry.py, core/queue/distributed_executor.py, core/queue/heartbeat_manager.py, core/queue/manager.py, core/queue/task_claiming.py, core/queue/worker_runtime.py, core/router/commands.py, core/router/delta_engine.py, core/router/design_llm_brain.py, core/router/intent_expansion_layer.py, core/router/intent_router.py, core/router/object_tracking.py, core/router/presets.py, core/router/projection_engine.py, core/router/prompt_composer.py, core/router/room_program.py, core/router/scene_aware_prompt_augmenter.py, core/router/scene_specification.py, core/router/scene_specification_builder.py, core/router/style_profile.py, core/router/video_specification.py, core/router/renderers/base.py, core/router/renderers/flux.py, core/router/renderers/gpt.py, core/router/renderers/imagen.py, core/router/renderers/legacy.py, core/router/renderers/sdxl.py, core/runtime/mobile_sync.py, core/scene_analysis/analyzer.py, core/scene_analysis/reference_analyzer.py, core/scene_analysis/reflection_detector.py, core/scene_analysis/scene_classifier_provider.py, core/scene_analysis/scene_graph.py, core/scene_analysis/scene_graph_engine.py, core/scene_analysis/scene_inference.py, core/scene_analysis/scene_object_registry.py, core/scene_analysis/structural_detector.py, core/scene_analysis/transformation_intelligence.py, core/storage/artifact_lifecycle.py, core/storage/asset_manager.py, core/storage/asset_storage_adapter.py, core/storage/service.py, providers/provider_registry.py, providers/provider_runtime.py, providers/generation/base.py, providers/generation/controlnet_provider.py, providers/generation/diffusers_provider.py, providers/generation/external_api_provider.py, providers/generation/fal_provider.py, providers/generation/flux_provider.py, providers/generation/horde_provider.py, providers/generation/huggingface_provider.py, providers/generation/ic_light_provider.py, providers/generation/juggernaut_provider.py, providers/generation/local_basic_provider.py, providers/generation/openrouter_provider.py, providers/generation/realvis_provider.py, providers/generation/sdxl_inpaint_provider.py, providers/llm/base.py, providers/llm/fallback_provider.py, providers/llm/ollama_provider.py, providers/llm/openrouter_provider.py, providers/storage/base.py, providers/storage/local_provider.py, providers/storage/s3_provider.py, providers/vision/base.py, providers/vision/depth_provider.py, providers/vision/sam_provider.py, providers/vision/segmentation_provider.py, providers/vision/style_provider.py, providers/vision/object_detection/yolo_provider.py, scripts/compile_final_report.py, scripts/run_intent_audit.py, scripts/run_production_audit.py, scripts/validate_design_brain.py, tests/test_end_to_end_loop.py, tests/test_p35_runtime_isolation.py, tests/test_rpil.py, tests/api/test_health.py, tests/core/test_interactive_editing.py, tests/providers/test_health_and_openrouter.py, tests/providers/test_sam_cache.py, tests/validation/test_phase2_scenarios.py
+GRACEFUL_SHUTDOWN: benchmark_providers.py, main.py, scratch_forensic_metrics_v2.py, scratch_test_fal.py, core/generation/inference_reservation.py, core/queue/manager.py, scripts/compile_final_report.py, scripts/compile_prompt_report.py, scripts/runtime_validator.py, scripts/validate_design_brain.py, tests/api/test_security.py, tests/api/test_vision_routes.py, tests/core/test_scene_inference.py
+RECOVERY: main.py, run_audit.py, scratch_forensic_metrics_v2.py, api/routes/debug.py, api/routes/products.py, core/database/models.py, core/database/repositories/checkpoint_repository.py, core/events/event_bus.py, core/generation/session_manager.py, core/observability/metrics_registry.py, core/pipeline/crash_recovery.py, core/pipeline/executor.py, core/pipeline/runtime_job_graph.py, core/pipeline/stages/generation_stage.py, core/pipeline/stages/production_safety.py, core/product_intelligence/matching.py, core/product_intelligence/ranking_v2.py, core/queue/manager.py, core/scene_analysis/scene_graph_validator.py, core/storage/garbage_collector.py, providers/vision/sam_provider.py, scripts/runtime_validator.py, tests/test_failure_injection.py, tests/test_long_session_stabilization.py, tests/test_p1_visual_intelligence.py, tests/test_p25_hardening.py, tests/test_p35_runtime_isolation.py, tests/test_p4_distributed_runtime.py, tests/test_rpil.py, tests/api/test_security.py, tests/core/storage/test_garbage_collector.py, tests/validation/test_failures.py
+
+--- DATABASE AUDIT ---
+Model: Session
+  Reads: core/database/repositories/session_repository.py, core/generation/execution_planner.py, api/routes/sessions.py, core/generation/session_manager.py, core/pipeline/stages/generation_stage.py
+  Writes: core/database/repositories/session_repository.py
+  Updates: api/routes/sessions.py, core/pipeline/stages/generation_stage.py, core/database/repositories/session_repository.py, core/generation/session_manager.py
+Model: Task
+  Reads: api/routes/mobile.py, api/routes/tasks.py, core/queue/manager.py, core/pipeline/crash_recovery.py, core/queue/distributed_executor.py, core/generation/session_manager.py, core/database/repository.py, core/events/event_bus.py, core/queue/worker_pool.py, run_end_to_end.py, core/product_intelligence/ranking_v2.py, core/queue/task_claiming.py, core/storage/garbage_collector.py, core/queue/worker_runtime.py, api/routes/upload.py, core/pipeline/executor.py, core/observability/runtime_telemetry.py, core/pipeline/stages/generation_stage.py
+  Writes: core/queue/task_claiming.py, core/database/repository.py, run_end_to_end.py
+  Updates: api/routes/mobile.py, api/routes/tasks.py, core/queue/manager.py, core/pipeline/crash_recovery.py, core/generation/session_manager.py, core/database/repository.py, core/product_intelligence/ranking_v2.py, core/queue/task_claiming.py, core/queue/worker_runtime.py, core/pipeline/executor.py, core/pipeline/stages/generation_stage.py
+Model: Checkpoint
+  Reads: None
+  Writes: None
+  Updates: None
+Model: Event
+  Reads: api/routes/sessions.py, core/events/event_bus.py, api/middleware/yc_hardening.py, core/product_intelligence/ranking_v2.py
+  Writes: None
+  Updates: api/routes/sessions.py, core/product_intelligence/ranking_v2.py
+Model: CatalogItem
+  Reads: None
+  Writes: None
+  Updates: None
+Model: UserProductFeedback
+  Reads: None
+  Writes: None
+  Updates: None

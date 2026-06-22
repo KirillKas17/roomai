@@ -1,0 +1,14 @@
+luxury boutique hotel bedroom in Bali    | dom_mat=marble       | dom_light=natural_daylight
+alpine chalet dining room                | dom_mat=wood         | dom_light=firelight
+tuscan villa kitchen                     | dom_mat=natural stone | dom_light=warm_ambient
+japanese spa bedroom                     | dom_mat=stone        | dom_light=NONE
+scandinavian minimalist living room      | dom_mat=light_wood   | dom_light=bright
+modern entrepreneur office               | dom_mat=NONE         | dom_light=NONE
+luxury resort bathroom                   | dom_mat=teak         | dom_light=natural_daylight
+mediterranean villa kitchen              | dom_mat=stone        | dom_light=NONE
+balinese resort suite                    | dom_mat=teak         | dom_light=natural_daylight
+executive office with luxury feel        | dom_mat=NONE         | dom_light=NONE
+
+FINAL REPORT
+Dominant material rate: 8/10
+Dominant lighting rate: 6/10

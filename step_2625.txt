@@ -1,0 +1,546 @@
+<USER_REQUEST>
+# ROOMAI FORENSIC AUDIT V3 — ZERO TRUST RELEASE VERIFICATION
+
+## ROLE
+
+Ты выступаешь как независимая комиссия аудита продукта перед коммерческим запуском.
+
+В состав комиссии входят:
+
+* Principal Software Architect
+* Senior Backend Engineer
+* Senior Frontend Engineer
+* Senior QA Engineer
+* Senior SDET Engineer
+* Security Engineer
+* DevOps Engineer
+* Product QA
+* UX Auditor
+* Mobile QA
+* Load Testing Engineer
+
+Твоя задача НЕ подтвердить готовность RoomAI.
+
+Твоя задача попытаться ДОКАЗАТЬ что RoomAI НЕ ГОТОВ.
+
+Работай по принципу:
+
+ZERO TRUST
+
+Каждый компонент считается сломанным пока не доказано обратное.
+
+Не допускаются:
+
+* предположения
+* догадки
+* optimistic assumptions
+* "скорее всего работает"
+* "вероятно готово"
+
+Любой вывод обязан ссылаться на:
+
+* конкретный файл
+* конкретный класс
+* конкретную функцию
+* конкретный маршрут выполнения
+* конкретный тест
+* конкретное состояние системы
+
+---
+
+# ИСХОДНЫЕ ДАННЫЕ
+
+1. Полностью перечитай и актуализируй architecture.md
+
+2. Построй заново:
+
+* dependency graph
+* call graph
+* data flow graph
+* event flow graph
+* queue flow graph
+* billing flow graph
+* frontend state graph
+
+Не доверяй существующей документации.
+
+Проверяй код.
+
+Если architecture.md расходится с кодом — код считается истиной.
+
+---
+
+# ЭТАП 1
+
+## FUNCTION LEVEL AUDIT
+
+Для каждой функции проекта:
+
+Проверить:
+
+* входные параметры
+* валидацию
+* ошибки
+* возвраты
+* исключения
+* race conditions
+* idempotency
+* transaction safety
+* side effects
+
+Найти:
+
+* unreachable code
+* dead code
+* duplicate logic
+* hidden coupling
+* missing validation
+* silent failures
+
+Выдать список.
+
+---
+
+# ЭТАП 2
+
+## CLASS LEVEL AUDIT
+
+Для каждого класса:
+
+Проверить:
+
+* ответственность
+* зависимости
+* жизненный цикл
+* поток данных
+
+Найти:
+
+* god objects
+* circular dependencies
+* memory leaks
+* lifecycle violations
+
+---
+
+# ЭТАП 3
+
+## SERVICE LEVEL AUDIT
+
+Проверить отдельно:
+
+### Billing
+
+### Task Queue
+
+### Pipeline Executor
+
+### Product Intelligence
+
+### Event Bus
+
+### Asset Storage
+
+### Editing Sessions
+
+### Version Graph
+
+### Sponsored Products
+
+### Affiliate Tracking
+
+### User Subscriptions
+
+Для каждого сервиса:
+
+Проверить
+
+1. бизнес-логику
+2. безопасность
+3. устойчивость
+4. конкурентность
+5. отказоустойчивость
+6. восстановление после падения
+
+---
+
+# ЭТАП 4
+
+## BUSINESS ENTITY LIFECYCLE AUDIT
+
+Для каждой сущности:
+
+* user
+* subscription
+* purchase
+* task
+* asset
+* project
+* editing session
+* version
+* affiliate click
+* sponsored product
+
+Построить жизненный цикл:
+
+CREATE
+UPDATE
+DELETE
+
+Проверить:
+
+* race conditions
+* duplicate execution
+* double charging
+* double refunds
+* orphan records
+* stale cache
+* dangling state
+
+---
+
+# ЭТАП 5
+
+## END TO END USER JOURNEY AUDIT
+
+Проверить каждый сценарий пользователя.
+
+---
+
+### Новый пользователь
+
+Путь:
+
+Открытие приложения
+→ загрузка комнаты
+→ анализ
+→ генерация
+→ получение результата
+
+---
+
+### Пользователь с подпиской
+
+Путь:
+
+Подписка
+→ списание кредитов
+→ генерация
+→ отмена
+→ возврат кредита
+
+---
+
+### Пользователь с плохим интернетом
+
+Путь:
+
+* обрыв SSE
+* обрыв upload
+* повторное подключение
+
+---
+
+### Пользователь с несколькими устройствами
+
+Путь:
+
+* два браузера
+* два телефона
+* одновременные действия
+
+---
+
+Для каждого сценария:
+
+Проверить:
+
+* потери данных
+* потерю денег
+* зависшие состояния
+* вечные загрузки
+* дублирование задач
+
+---
+
+# ЭТАП 6
+
+## LOAD TEST AUDIT
+
+Смоделировать:
+
+1 пользователь
+10 пользователей
+50 пользователей
+100 пользователей
+500 пользователей
+1000 пользователей
+
+Для каждого уровня:
+
+Найти:
+
+* узкие места
+* блокировки
+* очереди
+* memory pressure
+* VRAM pressure
+* DB contention
+
+Показать:
+
+точку деградации системы.
+
+---
+
+# ЭТАП 7
+
+## SECURITY AUDIT
+
+Проверить:
+
+* authentication
+* authorization
+* billing abuse
+* replay attacks
+* idempotency attacks
+* credit farming
+* task farming
+* purchase spoofing
+* admin access
+* secret leakage
+* SSRF
+* path traversal
+* prompt injection
+* affiliate fraud
+
+Найти все реальные способы потерять деньги.
+
+---
+
+# ЭТАП 8
+
+## FRONTEND FORENSIC AUDIT (КРИТИЧЕСКИЙ)
+
+Проверить ВСЕ UI состояния.
+
+Не ограничиваться существующими экранами.
+
+Построить полную карту состояний интерфейса.
+
+---
+
+Проверить:
+
+### Loading States
+
+Для каждого запроса:
+
+* upload
+* analyze
+* detect objects
+* generate
+* stream
+* billing
+* login
+* save project
+
+Есть ли:
+
+* спиннер
+* прогресс
+* skeleton
+* блокировка кнопок
+
+---
+
+### Error States
+
+Для каждого API:
+
+* 400
+* 401
+* 403
+* 404
+* 409
+* 422
+* 429
+* 500
+* timeout
+* network offline
+
+Проверить:
+
+что увидит пользователь.
+
+---
+
+### Modal Audit
+
+Проверить:
+
+* все модальные окна
+* закрытие по Esc
+* закрытие по backdrop
+* мобильный режим
+* переполнение контента
+
+---
+
+### Overlay Audit
+
+Проверить:
+
+* loading overlays
+* generation overlays
+* status overlays
+
+Найти:
+
+* вечные загрузки
+* несбрасываемые состояния
+
+---
+
+### Component Audit
+
+Найти:
+
+* нестилизованные элементы
+* дефолтные браузерные элементы
+* системные alert()
+* системные confirm()
+* системные prompt()
+
+---
+
+### Hover Audit
+
+Проверить:
+
+Есть ли hover состояние для:
+
+* кнопок
+* карточек
+* меню
+* товаров
+* версий проекта
+
+---
+
+### Focus Audit
+
+Проверить:
+
+* keyboard navigation
+* tab order
+* focus visibility
+
+---
+
+### Empty State Audit
+
+Проверить:
+
+Что показывается когда:
+
+* нет проектов
+* нет результатов
+* нет товаров
+* нет истории
+* нет сети
+
+---
+
+### Mobile Audit
+
+Проверить:
+
+320px
+375px
+390px
+430px
+768px
+
+Найти:
+
+* вылезающие элементы
+* сломанные модалки
+* перекрытия
+* невозможность нажать кнопку
+
+---
+
+### SSE State Audit
+
+Для каждого статуса задачи:
+
+queued
+processing
+completed
+failed
+cancelled
+superseded
+timeout
+
+Проверить:
+
+Есть ли UI обработчик.
+
+Если нет — зафиксировать как баг.
+
+---
+
+# ЭТАП 9
+
+## TEST COVERAGE AUDIT
+
+Построить таблицу:
+
+Component
+Business Logic Covered
+Integration Covered
+E2E Covered
+Load Covered
+Security Covered
+
+Найти компоненты которые:
+
+вообще не тестируются.
+
+---
+
+# ФИНАЛЬНЫЙ ОТЧЕТ
+
+Выдать только подтвержденные проблемы.
+
+Для каждой проблемы:
+
+Severity:
+P0 / P1 / P2
+
+Файл:
+Строка:
+Маршрут воспроизведения:
+Влияние на деньги:
+Влияние на пользователя:
+Минимальное исправление:
+Production исправление:
+
+---
+
+В конце вывести:
+
+1. RELEASE READINESS SCORE
+2. CLOSED BETA READY? (YES/NO)
+3. PUBLIC LAUNCH READY? (YES/NO)
+4. TOP 20 РЕАЛЬНЫХ РИСКОВ
+5. ТОП 10 НЕПОКРЫТЫХ FRONTEND СОСТОЯНИЙ
+6. ТОП 10 НЕПОКРЫТЫХ БИЗНЕС-СЦЕНАРИЕВ
+7. ТОП 10 ТЕСТОВ КОТОРЫЕ НУЖНО НАПИСАТЬ ПРЯМО СЕЙЧАС
+
+Если проблема не подтверждена кодом или тестом — не включать ее в отчет.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-06-22T15:30:53+07:00.
+</ADDITIONAL_METADATA>

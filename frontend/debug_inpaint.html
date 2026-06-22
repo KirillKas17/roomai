@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RoomAI — Debug Inpaint Pipeline</title>
+    <style>
+        body { font-family: monospace; background: #1a1a1a; color: #00ff00; padding: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .card { border: 1px solid #333; padding: 15px; background: #222; }
+        input, textarea, button { width: 100%; background: #333; color: #fff; border: 1px solid #444; padding: 8px; margin: 5px 0; }
+        button { background: #005500; cursor: pointer; font-weight: bold; }
+        button:hover { background: #007700; }
+        button:disabled { background: #333; color: #666; }
+        #log-panel { height: 300px; overflow-y: scroll; background: #000; padding: 10px; font-size: 12px; border: 1px solid #00ff00; }
+        img { max-width: 100%; border: 1px solid #444; margin-top: 10px; }
+        .error { color: #ff0000; font-weight: bold; }
+        .success { color: #00ff00; }
+    </style>
+</head>
+<body>
+    <h1>[ RoomAI DEBUG RUNTIME ] — Simple Inpaint</h1>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>1. Upload Assets</h3>
+            <label>Base Image:</label>
+            <input type="file" id="image-file" accept="image/*">
+            <label>Mask Image (Grayscale):</label>
+            <input type="file" id="mask-file" accept="image/*">
+            
+            <hr>
+            
+            <h3>2. Parameters</h3>
+            <textarea id="prompt" placeholder="Prompt">modern luxury living room, hyperrealistic</textarea>
+            <textarea id="negative_prompt" placeholder="Negative Prompt">blurry, low quality, distorted</textarea>
+            
+            <label>Steps:</label>
+            <input type="number" id="steps" value="20">
+            
+            <label>CFG Scale:</label>
+            <input type="number" id="cfg" value="7.5" step="0.5">
+            
+            <label>Seed (-1 for random):</label>
+            <input type="number" id="seed" value="-1">
+            
+            <label>Resolution:</label>
+            <input type="number" id="res" value="512">
+            
+            <button id="gen-btn">RUN DEBUG GENERATION</button>
+        </div>
+        
+        <div class="card">
+            <h3>3. Runtime Output</h3>
+            <div id="status">Ready.</div>
+            <div id="log-panel"></div>
+            
+            <div id="result-container" style="display:none;">
+                <h3 class="success">RESULT:</h3>
+                <img id="result-img" src="">
+                <div id="result-meta"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const logs = document.getElementById('log-panel');
+        const status = document.getElementById('status');
+        const genBtn = document.getElementById('gen-btn');
+
+        function addLog(msg, type = '') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            logs.appendChild(div);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        async function uploadFile(file, endpoint = '/api/v1/upload/') {
+            const formData = new FormData();
+            formData.append('file', file);
+            const resp = await fetch(endpoint, { method: 'POST', body: formData });
+            if (!resp.ok) throw new Error(`Upload failed for ${file.name}`);
+            return await resp.json();
+        }
+
+        genBtn.onclick = async () => {
+            try {
+                const imgFile = document.getElementById('image-file').files[0];
+                const maskFile = document.getElementById('mask-file').files[0];
+
+                if (!imgFile || !maskFile) {
+                    alert("Please select both image and mask files!");
+                    return;
+                }
+
+                genBtn.disabled = true;
+                status.innerText = "Processing...";
+                addLog("Starting debug workflow...");
+
+                // 1. Upload
+                addLog("Uploading base image...");
+                const imgData = await uploadFile(imgFile);
+                addLog(`Base image uploaded: ${imgData.path}`);
+
+                addLog("Uploading mask image...");
+                const maskData = await uploadFile(maskFile, '/api/v1/upload/mask');
+                addLog(`Mask uploaded: ${maskData.path}`);
+
+                // 2. Generate
+                addLog("Calling synchronous debug pipeline...");
+                const payload = {
+                    image_path: imgData.path,
+                    mask_path: maskData.path,
+                    prompt: document.getElementById('prompt').value,
+                    negative_prompt: document.getElementById('negative_prompt').value,
+                    steps: parseInt(document.getElementById('steps').value),
+                    guidance_scale: parseFloat(document.getElementById('cfg').value),
+                    seed: parseInt(document.getElementById('seed').value),
+                    resolution: parseInt(document.getElementById('res').value)
+                };
+
+                const start = Date.now();
+                const resp = await fetch('/api/v1/debug/simple_inpaint', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await resp.json();
+                const duration = ((Date.now() - start) / 1000).toFixed(2);
+
+                if (result.success) {
+                    addLog(`SUCCESS! Generation took ${duration}s`, 'success');
+                    document.getElementById('result-container').style.display = 'block';
+                    document.getElementById('result-img').src = result.image_url;
+                    document.getElementById('result-meta').innerText = JSON.stringify(result.metadata, null, 2);
+                    status.innerText = "Complete!";
+                } else {
+                    addLog(`ERROR: ${result.error}`, 'error');
+                    console.error(result.traceback);
+                    status.innerText = "Failed.";
+                    alert("Generation failed! See logs for traceback.");
+                }
+
+            } catch (err) {
+                addLog(`FATAL ERROR: ${err.message}`, 'error');
+                status.innerText = "Error.";
+            } finally {
+                genBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

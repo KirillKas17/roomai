@@ -1,0 +1,26 @@
+{
+  "budget": {
+    "materials": ["laminate", "basic_fabrics", "paint", "simple_metal", "particle_board"],
+    "finishes": ["matte", "basic", "utilitarian"],
+    "furniture_quality": ["functional", "basic", "mass_market"],
+    "architectural_complexity": ["straight_lines", "simple_forms", "basic_layouts"]
+  },
+  "premium": {
+    "materials": ["hardwood", "quality_fabrics", "brushed_metal", "glass", "stone_accents"],
+    "finishes": ["brushed", "textured", "quality_paint"],
+    "furniture_quality": ["mid_range_designer", "quality_basics", "comfortable"],
+    "architectural_complexity": ["moderate_details", "some_character", "thoughtful_layouts"]
+  },
+  "luxury": {
+    "materials": ["marble", "velvet", "polished_brass", "exotic_woods", "natural_stone"],
+    "finishes": ["polished", "handcrafted", "premium_textures"],
+    "furniture_quality": ["designer", "quality_custom", "statement_pieces"],
+    "architectural_complexity": ["custom_details", "architectural_features", "considered_proportions"]
+  },
+  "ultra_luxury": {
+    "materials": ["calacatta_marble", "silk", "24k_gold", "exotic_stones", "rare_woods"],
+    "finishes": ["hand_polished", "artisan", "museum_quality"],
+    "furniture_quality": ["bespoke", "antique", "commissioned"],
+    "architectural_complexity": ["monumental", "custom_every_element", "architectural_art"]
+  }
+}
